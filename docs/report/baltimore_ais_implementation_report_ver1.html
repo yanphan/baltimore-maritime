@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo cáo kết quả chạy thử nghiệm hệ thống AIS cảng Baltimore</title>
+  <style>
+    :root { --navy: #0f2942; --teal: #0e7490; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; }
+    .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar { position: sticky; top: 0; height: 100vh; background: var(--navy); color: #e2e8f0; padding: 28px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .brand-eyebrow { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #67e8f9; margin-bottom: 8px; }
+    .brand-title { font-size: 16px; line-height: 1.4; color: #fff; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .nav-list a { display: block; padding: 8px 12px; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 14px; }
+    .nav-list a:hover { background: rgba(255,255,255,0.09); color: #fff; }
+    .sidebar-footer { font-size: 12px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; }
+    .main { padding: 38px 44px 64px; max-width: 1100px; width: 100%; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, #164e63 100%); color: #fff; padding: 32px 36px; border-radius: 16px; margin-bottom: 24px; }
+    .hero-eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #67e8f9; margin-bottom: 8px; }
+    .hero h1 { font-size: 25px; font-weight: 600; margin-bottom: 10px; }
+    .hero p { color: #e2e8f0; font-size: 15px; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 26px; }
+    .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .metric-label { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    .metric-value { font-size: 22px; font-weight: 600; color: var(--navy); }
+    .metric-sub { font-size: 12px; color: var(--teal); margin-top: 4px; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin-bottom: 24px; }
+    .section h2 { font-size: 20px; font-weight: 600; color: var(--navy); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .section p { margin-bottom: 12px; text-align: justify; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    thead th { background: #f1f5f9; color: var(--navy); font-weight: 600; padding: 11px 13px; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: #f1f5f9; padding: 2px 6px; border-radius: 5px; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .sidebar { position: relative; height: auto; } .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-eyebrow">Kết quả thực nghiệm</div>
+        <div class="brand-title">Hệ thống phân tích AIS cảng Baltimore</div>
+        <ul class="nav-list">
+          <li><a href="#spark">1. Benchmark Apache Spark</a></li>
+          <li><a href="#nosql">2. So sánh Parquet &amp; NoSQL</a></li>
+          <li><a href="#dich-vu">3. Dịch vụ đang chạy</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">Phiên bản: ver2</div>
+    </aside>
+    <main class="main">
+      <header class="hero">
+        <div class="hero-eyebrow">Hoàn thành chạy thử nghiệm 7 ngày</div>
+        <h1>Báo cáo kết quả đo đạc HDFS, Apache Spark, MongoDB, Cassandra và Dashboard</h1>
+        <p>Toàn bộ số liệu dưới đây được đo trực tiếp trên cụm Docker tại máy chủ Intel Core i5-12450H (8 nhân, 15,73 GB RAM) với tập dữ liệu AIS 7 ngày (50.873.091 bản ghi đầu vào).</p>
+      </header>
+      <section class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Dữ liệu 7 ngày đầu vào</div><div class="metric-value">50.873.091</div><div class="metric-sub">285.540 điểm sạch, 148 hành trình</div></div>
+        <div class="metric-card"><div class="metric-label">Spark 7 ngày (3 executor)</div><div class="metric-value">56,084 giây</div><div class="metric-sub">907.082,60 dòng/giây</div></div>
+        <div class="metric-card"><div class="metric-label">MongoDB Q1 / Q2 trung vị</div><div class="metric-value">1,94 / 0,49 ms</div><div class="metric-sub">Nạp 6,153 giây (19,11 MB)</div></div>
+        <div class="metric-card"><div class="metric-label">Cassandra Q1 / Q2 trung vị</div><div class="metric-value">3,85 / 1,93 ms</div><div class="metric-sub">Nạp 145,774 giây</div></div>
+      </section>
+      <section id="spark" class="section">
+        <h2>1. Kết quả benchmark Apache Spark</h2>
+        <p>Đầu ra của cả ba cấu hình 1, 2 và 3 executor đều khớp nhau hoàn toàn. Trên dữ liệu 3 ngày, cấu hình 2 executor đạt tốc độ nhanh nhất (27,964 giây). Ngoài ra, đối chiếu hành trình thật của tàu <code>246519000</code> ghi nhận 716 điểm gốc ngày 1, 1.891 điểm sạch trong 7 ngày và 45 sự kiện.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tập dữ liệu</th><th>Executor</th><th>Dòng vào</th><th>Dòng sạch</th><th>Trung vị (giây)</th><th>Tốc độ (dòng/giây)</th></tr></thead>
+            <tbody>
+              <tr><td>1 ngày</td><td>1 executor</td><td>7.293.408</td><td>36.961</td><td>19,969</td><td>365.242,34</td></tr>
+              <tr><td>1 ngày</td><td>2 executor</td><td>7.293.408</td><td>36.961</td><td>21,502</td><td>339.192,10</td></tr>
+              <tr><td>1 ngày</td><td>3 executor</td><td>7.293.408</td><td>36.961</td><td>23,307</td><td>312.930,67</td></tr>
+              <tr><td>3 ngày</td><td>1 executor</td><td>21.873.664</td><td>122.160</td><td>34,038</td><td>642.632,67</td></tr>
+              <tr><td>3 ngày</td><td>2 executor</td><td>21.873.664</td><td>122.160</td><td>27,964</td><td>782.221,00</td></tr>
+              <tr><td>3 ngày</td><td>3 executor</td><td>21.873.664</td><td>122.160</td><td>30,036</td><td>728.254,30</td></tr>
+              <tr><td>7 ngày</td><td>3 executor</td><td>50.873.091</td><td>285.540</td><td>56,084</td><td>907.082,60</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="nosql" class="section">
+        <h2>2. So sánh Apache Parquet, MongoDB và Cassandra</h2>
+        <p>Cùng 285.540 điểm sạch và 1.677 sự kiện được nạp vào MongoDB và Cassandra với ID ổn định; kết quả đếm của cả 20 truy vấn Q1 và 20 truy vấn Q2 khớp 100% giữa ba hệ thống.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Hệ thống</th><th>Nạp (giây)</th><th>Q1 trung vị (ms)</th><th>Q1 P95 (ms)</th><th>Q2 trung vị (ms)</th><th>Q2 P95 (ms)</th></tr></thead>
+            <tbody>
+              <tr><td>Apache Parquet (Spark ấm)</td><td>Mốc HDFS</td><td>200,10</td><td>241,76</td><td>137,27</td><td>173,30</td></tr>
+              <tr><td>MongoDB 7.0.37</td><td>6,153</td><td>1,94</td><td>3,33</td><td>0,49</td><td>0,97</td></tr>
+              <tr><td>Cassandra 4.1.12</td><td>145,774</td><td>3,85</td><td>6,46</td><td>1,93</td><td>2,82</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="dich-vu" class="section">
+        <h2>3. Dịch vụ đang chạy</h2>
+        <p>Dashboard Streamlit đang hoạt động tại <code>http://localhost:8501</code>, Spark Master UI tại <code>http://localhost:8080</code>, Spark History Server tại <code>http://localhost:18080</code> và HDFS NameNode tại <code>http://localhost:9870</code>.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

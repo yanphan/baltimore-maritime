@@ -1,0 +1,27 @@
+{
+  "run_id": "3d_e2_r1",
+  "warmup": false,
+  "app_id": "app-20261215022353-0018",
+  "dates": [
+    "2024-01-01",
+    "2024-01-02",
+    "2024-01-03"
+  ],
+  "executors_requested": 2,
+  "executors_active": 2,
+  "executor_cores": 2,
+  "executor_memory": "1536m",
+  "total_cores": 4,
+  "host_info": {
+    "physical_machines": 1,
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H (8C/12T)",
+    "ram_gb": 15.73
+  },
+  "input_rows": 21873664,
+  "clean_rows": 122160,
+  "trajectory_rows": 100,
+  "event_rows": 691,
+  "duration_sec": 27.915,
+  "rows_per_sec": 783573.78,
+  "output_path": "hdfs://namenode:9000/ais/processed/3d_e2"
+}

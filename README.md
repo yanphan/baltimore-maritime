@@ -1,0 +1,117 @@
+# baltimore-maritime-bigdata
+
+**Đề tài:** Phân tích dữ liệu AIS và tối ưu thứ tự tàu hàng qua luồng tại cảng Baltimore.
+
+## Cấu trúc dự án
+
+- `configs/pipeline.json` — Cấu hình tập dữ liệu 7 ngày, HDFS, khung tọa độ Baltimore–Virginia, vùng geofence, tham số Spark, NoSQL và mô phỏng chuyển cảng.
+- `docker/` — `docker-compose.yml`, `hadoop.env`, `Dockerfile.python` (HDFS 3.4.2, Spark 3.5.8, MongoDB 7.0.37, Cassandra 4.1.12, Python 3.11.15).
+- `src/ingestion/upload_hdfs.py` — Giải nén `.csv.zst` tạm thời và nạp CSV theo ngày lên HDFS qua WebHDFS.
+- `src/processing/ais_etl.py` — PySpark ETL làm sạch, lọc Baltimore–Virginia và `vessel_type` 70–79, tái tạo hành trình, sự kiện và ghi Parquet lên HDFS.
+- `src/processing/parse_spark_events.py` — Đọc Spark event log từ HDFS để lấy timeline task và thông số stage.
+- `src/processing/audit_trajectory.py` — Đối chiếu 1 hành trình tàu thật giữa AIS gốc, Parquet sạch và sự kiện Spark.
+- `src/modeling/parquet_baseline.py` — Chạy mốc chuẩn truy vấn trên HDFS Parquet bằng một phiên Spark ấm.
+- `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95.
+- `src/simulation/diversion.py` — Mô phỏng quyết định chờ Baltimore hoặc chuyển Virginia với giao diện thuật toán tối ưu mở.
+- `src/visualization/server.py` & `static/index.html` — Dashboard web FastAPI + Plotly.js 4 màn hình (chạy bằng uvicorn, cổng 8501).
+- `scripts/` — Script PowerShell tự động chạy benchmark Spark (`run_spark_benchmark.ps1`) và NoSQL (`run_nosql_benchmark.ps1`).
+- `tests/test_core_logic.py` — Kiểm thử logic thuần Python.
+
+## Yêu cầu môi trường
+
+- Docker Desktop (hoặc Docker Engine) có Docker Compose v2. Cụm gồm HDFS, Spark (1 master, 3 worker, mỗi worker 2 nhân và 2 GB), MongoDB (giới hạn 2 GB) và Cassandra (giới hạn 2,5 GB), nên cần cấp cho Docker nhiều RAM. Mức tối thiểu chưa đo.
+- Windows PowerShell để chạy các script `.ps1`. Trên Mac hoặc Linux, chạy trực tiếp các lệnh `docker compose` trong script.
+- Dung lượng ổ đĩa trống: dữ liệu thô 31 ngày khoảng 6,3 GB, chưa tính HDFS và Parquet.
+
+## Dữ liệu đầu vào
+
+Thư mục `data/raw/` không được commit lên Git (xem `.gitignore`). Cần tự đặt các tệp AIS theo ngày với đúng tên `ais-YYYY-MM-DD.csv.zst` vào `data/raw/`:
+
+- 7 ngày `ais-2024-01-01` đến `ais-2024-01-07` cho tập con `7d` (đủ để chạy toàn bộ các bước bên dưới).
+- Tùy chọn: `ais-2024-01-08` đến `ais-2024-01-31` cho tập `31d`, và `ais-2024-03-25` đến `ais-2024-03-27` cho tập `mar_sample`.
+
+Tên tệp khớp định dạng dữ liệu AIS công khai của NOAA theo ngày, nhưng nguồn tải chính xác cần được nhóm xác nhận. CẦN BỔ SUNG: đường dẫn tải.
+
+## Chạy nhanh từ đầu (Windows PowerShell)
+
+Chạy tại thư mục gốc của dự án.
+
+```powershell
+# 1. Khởi động HDFS + Spark
+docker compose -f docker/docker-compose.yml --profile core up -d
+
+# 2. Build image Python và nạp 7 ngày dữ liệu lên HDFS
+docker compose -f docker/docker-compose.yml --profile app build app
+docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app python src/ingestion/upload_hdfs.py --subset 7d
+
+# 3. Chạy Spark ETL và benchmark 1, 2, 3 executor
+.\scripts\run_spark_benchmark.ps1 -Subset 7d -MeasuredRuns 3
+
+# 4. Khởi động MongoDB, Cassandra và chạy benchmark NoSQL
+docker compose -f docker/docker-compose.yml --profile nosql up -d
+.\scripts\run_nosql_benchmark.ps1
+
+# 5. Mở Dashboard
+docker compose -f docker/docker-compose.yml --profile app up -d app
+```
+
+Địa chỉ giao diện:
+
+- `http://localhost:8501` Dashboard
+- `http://localhost:8080` Spark Master UI
+- `http://localhost:18080` Spark History Server
+- `http://localhost:9870` HDFS NameNode
+
+Kiểm tra trạng thái và dừng cụm:
+
+```powershell
+docker ps -a --format "table {{.Names}}\t{{.Status}}"
+docker compose -f docker/docker-compose.yml --profile core --profile nosql --profile app stop
+```
+
+Lệnh `stop` giữ nguyên volume. Không dùng `down -v` nếu muốn giữ dữ liệu HDFS, MongoDB và Cassandra.
+
+## Chi tiết từng giai đoạn
+
+### 1. Khởi động cụm HDFS + Spark
+```powershell
+docker compose -f docker/docker-compose.yml --profile core up -d
+```
+
+### 2. Build image Python và nạp dữ liệu AIS lên HDFS
+```powershell
+docker compose -f docker/docker-compose.yml --profile app build app
+docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app python src/ingestion/upload_hdfs.py --subset 7d
+```
+
+### 3. Chạy thử Spark ETL và benchmark 1, 2, 3 executor
+```powershell
+.\scripts\run_spark_benchmark.ps1 -Subset 1d -MeasuredRuns 3
+.\scripts\run_spark_benchmark.ps1 -Subset 3d -MeasuredRuns 3
+.\scripts\run_spark_benchmark.ps1 -Subset 7d -MeasuredRuns 3
+```
+Script chỉ nhận `-Subset` là `1d`, `3d` hoặc `7d`, và cần nạp đúng tập con tương ứng lên HDFS ở bước 2 trước.
+
+### 4. Khởi động MongoDB & Cassandra và chạy benchmark NoSQL
+```powershell
+docker compose -f docker/docker-compose.yml --profile nosql up -d
+.\scripts\run_nosql_benchmark.ps1
+```
+
+### 5. Đối chiếu 1 hành trình thật và mở Dashboard
+```powershell
+docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app python src/processing/audit_trajectory.py
+docker compose -f docker/docker-compose.yml --profile app up -d app
+```
+
+### Kiểm thử logic thuần Python
+Test dùng `unittest` và chỉ cần thư viện chuẩn của Python. Chạy trên máy host (Python 3.11 trở lên), không qua container vì container `app` không mount thư mục `tests/`:
+```powershell
+python -m unittest discover -s tests -t .
+```
+
+## Lỗi thường gặp
+
+- `FileNotFoundError: Missing raw AIS file`: thiếu tệp trong `data/raw/`, xem mục Dữ liệu đầu vào.
+- `ais_spark_history` thoát ngay với lỗi kết nối socket: nó khởi động trước khi NameNode sẵn sàng. Chờ vài chục giây rồi chạy `docker start ais_spark_history`.
+- Cổng 9870, 9000, 8080, 7077, 8501, 27017, 9042 đã bị chương trình khác dùng: tắt chương trình đó hoặc đổi cổng trong `docker/docker-compose.yml`.

@@ -1,0 +1,167 @@
+services:
+  namenode:
+    image: apache/hadoop:3.4.2
+    container_name: ais_namenode
+    user: "0:0"
+    profiles: ["core"]
+    command: ["hdfs", "namenode"]
+    env_file:
+      - ./hadoop.env
+    environment:
+      - ENSURE_NAMENODE_DIR=/tmp/hadoop-root/dfs/name
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    volumes:
+      - hdfs_namenode:/tmp/hadoop-root/dfs/name
+    networks:
+      - ais_net
+
+  datanode:
+    image: apache/hadoop:3.4.2
+    container_name: ais_datanode
+    user: "0:0"
+    profiles: ["core"]
+    command: ["hdfs", "datanode"]
+    env_file:
+      - ./hadoop.env
+    depends_on:
+      - namenode
+    ports:
+      - "9864:9864"
+    volumes:
+      - hdfs_datanode:/tmp/hadoop-root/dfs/data
+    networks:
+      - ais_net
+
+  spark-master:
+    image: apache/spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: ais_spark_master
+    profiles: ["core"]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    networks:
+      - ais_net
+
+  spark-worker-1:
+    image: apache/spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: ais_spark_worker_1
+    profiles: ["core"]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--cores", "2", "--memory", "2g", "--webui-port", "8081"]
+    depends_on:
+      - spark-master
+    ports:
+      - "8081:8081"
+    networks:
+      - ais_net
+
+  spark-worker-2:
+    image: apache/spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: ais_spark_worker_2
+    profiles: ["core"]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--cores", "2", "--memory", "2g", "--webui-port", "8082"]
+    depends_on:
+      - spark-master
+    ports:
+      - "8082:8082"
+    networks:
+      - ais_net
+
+  spark-worker-3:
+    image: apache/spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: ais_spark_worker_3
+    profiles: ["core"]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--cores", "2", "--memory", "2g", "--webui-port", "8083"]
+    depends_on:
+      - spark-master
+    ports:
+      - "8083:8083"
+    networks:
+      - ais_net
+
+  spark-history:
+    image: apache/spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: ais_spark_history
+    profiles: ["core"]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.history.HistoryServer"]
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+      - SPARK_HISTORY_OPTS=-Dspark.history.fs.logDirectory=hdfs://namenode:9000/spark-events
+    depends_on:
+      - namenode
+    ports:
+      - "18080:18080"
+    networks:
+      - ais_net
+
+  spark-submit:
+    image: apache/spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: ais_spark_submit
+    profiles: ["tools"]
+    working_dir: /workspace
+    volumes:
+      - ../src:/workspace/src
+      - ../configs:/workspace/configs
+      - ../data:/workspace/data
+    environment:
+      - PYTHONPATH=/workspace
+    networks:
+      - ais_net
+
+  mongodb:
+    image: mongo:7.0.37
+    container_name: ais_mongodb
+    profiles: ["nosql"]
+    mem_limit: 2g
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - ais_net
+
+  cassandra:
+    image: cassandra:4.1.12
+    container_name: ais_cassandra
+    profiles: ["nosql"]
+    mem_limit: 2500m
+    environment:
+      - MAX_HEAP_SIZE=1536M
+      - HEAP_NEWSIZE=256M
+    ports:
+      - "9042:9042"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    networks:
+      - ais_net
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.python
+    container_name: ais_python_app
+    profiles: ["app"]
+    working_dir: /workspace
+    command: ["uvicorn", "src.visualization.server:app", "--host", "0.0.0.0", "--port", "8501"]
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../src:/workspace/src
+      - ../configs:/workspace/configs
+      - ../data:/workspace/data
+    networks:
+      - ais_net
+
+networks:
+  ais_net:
+    driver: bridge
+
+volumes:
+  hdfs_namenode:
+  hdfs_datanode:
+  mongo_data:
+  cassandra_data:

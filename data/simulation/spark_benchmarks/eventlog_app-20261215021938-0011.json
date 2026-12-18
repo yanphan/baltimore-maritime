@@ -1,0 +1,1332 @@
+{
+  "app_id": "app-20261215021938-0011",
+  "stages": [
+    {
+      "stage_id": 0,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 6,
+      "duration_ms": 3019,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 353
+    },
+    {
+      "stage_id": 2,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 245,
+      "shuffle_read_bytes": 353,
+      "shuffle_write_bytes": 0
+    },
+    {
+      "stage_id": 3,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 6,
+      "duration_ms": 4441,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 2186227
+    },
+    {
+      "stage_id": 5,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 1139,
+      "shuffle_read_bytes": 2186227,
+      "shuffle_write_bytes": 0
+    },
+    {
+      "stage_id": 7,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 280,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 708
+    },
+    {
+      "stage_id": 10,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 81,
+      "shuffle_read_bytes": 708,
+      "shuffle_write_bytes": 0
+    },
+    {
+      "stage_id": 12,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 176,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 334426
+    },
+    {
+      "stage_id": 15,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 578,
+      "shuffle_read_bytes": 334426,
+      "shuffle_write_bytes": 59
+    },
+    {
+      "stage_id": 19,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 47,
+      "shuffle_read_bytes": 59,
+      "shuffle_write_bytes": 0
+    },
+    {
+      "stage_id": 21,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 196,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 353877
+    },
+    {
+      "stage_id": 22,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 328,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 353877
+    },
+    {
+      "stage_id": 23,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 378,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 392332
+    },
+    {
+      "stage_id": 28,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 523,
+      "shuffle_read_bytes": 392332,
+      "shuffle_write_bytes": 291221
+    },
+    {
+      "stage_id": 26,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 657,
+      "shuffle_read_bytes": 353877,
+      "shuffle_write_bytes": 293700
+    },
+    {
+      "stage_id": 35,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 3,
+      "duration_ms": 208,
+      "shuffle_read_bytes": 938798,
+      "shuffle_write_bytes": 177
+    },
+    {
+      "stage_id": 43,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 44,
+      "shuffle_read_bytes": 177,
+      "shuffle_write_bytes": 0
+    },
+    {
+      "stage_id": 45,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 2338,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 0
+    },
+    {
+      "stage_id": 47,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 120,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 462297
+    },
+    {
+      "stage_id": 50,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 543,
+      "shuffle_read_bytes": 462297,
+      "shuffle_write_bytes": 0
+    },
+    {
+      "stage_id": 52,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 149,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 836861
+    },
+    {
+      "stage_id": 53,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 239,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 836861
+    },
+    {
+      "stage_id": 54,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "duration_ms": 271,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 836861
+    },
+    {
+      "stage_id": 57,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 179,
+      "shuffle_read_bytes": 836861,
+      "shuffle_write_bytes": 683694
+    },
+    {
+      "stage_id": 59,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "duration_ms": 151,
+      "shuffle_read_bytes": 836861,
+      "shuffle_write_bytes": 687213
+    },
+    {
+      "stage_id": 66,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 3,
+      "duration_ms": 340,
+      "shuffle_read_bytes": 2207768,
+      "shuffle_write_bytes": 0
+    }
+  ],
+  "executor_task_counts": {
+    "2": 57,
+    "0": 48,
+    "1": 55
+  },
+  "task_timeline": [
+    {
+      "executor_id": "2",
+      "stage_id": 0,
+      "task_id": 0,
+      "launch_ms": 1797301183021,
+      "finish_ms": 1797301185922
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 0,
+      "task_id": 3,
+      "launch_ms": 1797301183037,
+      "finish_ms": 1797301185925
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 2,
+      "launch_ms": 1797301183036,
+      "finish_ms": 1797301185926
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 5,
+      "launch_ms": 1797301183039,
+      "finish_ms": 1797301185930
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 4,
+      "launch_ms": 1797301183038,
+      "finish_ms": 1797301185932
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 1,
+      "launch_ms": 1797301183035,
+      "finish_ms": 1797301185933
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 2,
+      "task_id": 6,
+      "launch_ms": 1797301186043,
+      "finish_ms": 1797301186270
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 12,
+      "launch_ms": 1797301187029,
+      "finish_ms": 1797301191247
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 9,
+      "launch_ms": 1797301187027,
+      "finish_ms": 1797301191250
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 11,
+      "launch_ms": 1797301187029,
+      "finish_ms": 1797301191433
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 8,
+      "launch_ms": 1797301187026,
+      "finish_ms": 1797301191436
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 3,
+      "task_id": 10,
+      "launch_ms": 1797301187028,
+      "finish_ms": 1797301191437
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 3,
+      "task_id": 7,
+      "launch_ms": 1797301187025,
+      "finish_ms": 1797301191446
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 16,
+      "launch_ms": 1797301191599,
+      "finish_ms": 1797301192364
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 13,
+      "launch_ms": 1797301191596,
+      "finish_ms": 1797301192366
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 18,
+      "launch_ms": 1797301191602,
+      "finish_ms": 1797301192437
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 15,
+      "launch_ms": 1797301191598,
+      "finish_ms": 1797301192445
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 5,
+      "task_id": 14,
+      "launch_ms": 1797301191597,
+      "finish_ms": 1797301192457
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 5,
+      "task_id": 17,
+      "launch_ms": 1797301191601,
+      "finish_ms": 1797301192463
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 20,
+      "launch_ms": 1797301192364,
+      "finish_ms": 1797301192562
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 19,
+      "launch_ms": 1797301192356,
+      "finish_ms": 1797301192570
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 21,
+      "launch_ms": 1797301192436,
+      "finish_ms": 1797301192610
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 22,
+      "launch_ms": 1797301192440,
+      "finish_ms": 1797301192628
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 5,
+      "task_id": 24,
+      "launch_ms": 1797301192459,
+      "finish_ms": 1797301192705
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 5,
+      "task_id": 23,
+      "launch_ms": 1797301192456,
+      "finish_ms": 1797301192706
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 7,
+      "task_id": 29,
+      "launch_ms": 1797301192771,
+      "finish_ms": 1797301192899
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 7,
+      "task_id": 26,
+      "launch_ms": 1797301192768,
+      "finish_ms": 1797301192910
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 30,
+      "launch_ms": 1797301192771,
+      "finish_ms": 1797301192916
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 25,
+      "launch_ms": 1797301192767,
+      "finish_ms": 1797301192931
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 27,
+      "launch_ms": 1797301192768,
+      "finish_ms": 1797301192956
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 28,
+      "launch_ms": 1797301192770,
+      "finish_ms": 1797301192967
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 7,
+      "task_id": 31,
+      "launch_ms": 1797301192893,
+      "finish_ms": 1797301192981
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 7,
+      "task_id": 32,
+      "launch_ms": 1797301192901,
+      "finish_ms": 1797301192983
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 34,
+      "launch_ms": 1797301192918,
+      "finish_ms": 1797301192997
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 35,
+      "launch_ms": 1797301192922,
+      "finish_ms": 1797301193012
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 33,
+      "launch_ms": 1797301192912,
+      "finish_ms": 1797301193016
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 36,
+      "launch_ms": 1797301192952,
+      "finish_ms": 1797301193027
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 10,
+      "task_id": 37,
+      "launch_ms": 1797301193085,
+      "finish_ms": 1797301193154
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 12,
+      "task_id": 39,
+      "launch_ms": 1797301193961,
+      "finish_ms": 1797301194060
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 12,
+      "task_id": 42,
+      "launch_ms": 1797301193963,
+      "finish_ms": 1797301194060
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 43,
+      "launch_ms": 1797301193963,
+      "finish_ms": 1797301194062
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 40,
+      "launch_ms": 1797301193962,
+      "finish_ms": 1797301194067
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 41,
+      "launch_ms": 1797301193962,
+      "finish_ms": 1797301194081
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 38,
+      "launch_ms": 1797301193960,
+      "finish_ms": 1797301194088
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 47,
+      "launch_ms": 1797301194065,
+      "finish_ms": 1797301194102
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 45,
+      "launch_ms": 1797301194057,
+      "finish_ms": 1797301194104
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 12,
+      "task_id": 44,
+      "launch_ms": 1797301194055,
+      "finish_ms": 1797301194106
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 12,
+      "task_id": 46,
+      "launch_ms": 1797301194058,
+      "finish_ms": 1797301194109
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 48,
+      "launch_ms": 1797301194082,
+      "finish_ms": 1797301194124
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 49,
+      "launch_ms": 1797301194086,
+      "finish_ms": 1797301194125
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 15,
+      "task_id": 50,
+      "launch_ms": 1797301194376,
+      "finish_ms": 1797301194937
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 19,
+      "task_id": 51,
+      "launch_ms": 1797301194981,
+      "finish_ms": 1797301195016
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 21,
+      "task_id": 55,
+      "launch_ms": 1797301195209,
+      "finish_ms": 1797301195293
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 21,
+      "task_id": 52,
+      "launch_ms": 1797301195208,
+      "finish_ms": 1797301195304
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 56,
+      "launch_ms": 1797301195210,
+      "finish_ms": 1797301195306
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 57,
+      "launch_ms": 1797301195210,
+      "finish_ms": 1797301195309
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 54,
+      "launch_ms": 1797301195209,
+      "finish_ms": 1797301195324
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 53,
+      "launch_ms": 1797301195208,
+      "finish_ms": 1797301195324
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 21,
+      "task_id": 58,
+      "launch_ms": 1797301195291,
+      "finish_ms": 1797301195345
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 21,
+      "task_id": 59,
+      "launch_ms": 1797301195299,
+      "finish_ms": 1797301195356
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 61,
+      "launch_ms": 1797301195308,
+      "finish_ms": 1797301195369
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 60,
+      "launch_ms": 1797301195301,
+      "finish_ms": 1797301195376
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 63,
+      "launch_ms": 1797301195323,
+      "finish_ms": 1797301195377
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 62,
+      "launch_ms": 1797301195315,
+      "finish_ms": 1797301195385
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 22,
+      "task_id": 65,
+      "launch_ms": 1797301195351,
+      "finish_ms": 1797301195421
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 22,
+      "task_id": 64,
+      "launch_ms": 1797301195343,
+      "finish_ms": 1797301195431
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 68,
+      "launch_ms": 1797301195372,
+      "finish_ms": 1797301195448
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 67,
+      "launch_ms": 1797301195365,
+      "finish_ms": 1797301195457
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 69,
+      "launch_ms": 1797301195382,
+      "finish_ms": 1797301195463
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 66,
+      "launch_ms": 1797301195359,
+      "finish_ms": 1797301195469
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 22,
+      "task_id": 70,
+      "launch_ms": 1797301195419,
+      "finish_ms": 1797301195477
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 22,
+      "task_id": 71,
+      "launch_ms": 1797301195433,
+      "finish_ms": 1797301195487
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 72,
+      "launch_ms": 1797301195446,
+      "finish_ms": 1797301195502
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 73,
+      "launch_ms": 1797301195452,
+      "finish_ms": 1797301195525
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 75,
+      "launch_ms": 1797301195467,
+      "finish_ms": 1797301195530
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 74,
+      "launch_ms": 1797301195462,
+      "finish_ms": 1797301195537
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 23,
+      "task_id": 77,
+      "launch_ms": 1797301195482,
+      "finish_ms": 1797301195583
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 23,
+      "task_id": 76,
+      "launch_ms": 1797301195474,
+      "finish_ms": 1797301195592
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 78,
+      "launch_ms": 1797301195500,
+      "finish_ms": 1797301195599
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 79,
+      "launch_ms": 1797301195522,
+      "finish_ms": 1797301195615
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 23,
+      "task_id": 82,
+      "launch_ms": 1797301195577,
+      "finish_ms": 1797301195625
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 81,
+      "launch_ms": 1797301195528,
+      "finish_ms": 1797301195646
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 85,
+      "launch_ms": 1797301195607,
+      "finish_ms": 1797301195649
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 23,
+      "task_id": 83,
+      "launch_ms": 1797301195586,
+      "finish_ms": 1797301195650
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 84,
+      "launch_ms": 1797301195597,
+      "finish_ms": 1797301195651
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 80,
+      "launch_ms": 1797301195527,
+      "finish_ms": 1797301195654
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 87,
+      "launch_ms": 1797301195653,
+      "finish_ms": 1797301195678
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 86,
+      "launch_ms": 1797301195644,
+      "finish_ms": 1797301195681
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 28,
+      "task_id": 89,
+      "launch_ms": 1797301195858,
+      "finish_ms": 1797301196370
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 26,
+      "task_id": 88,
+      "launch_ms": 1797301195728,
+      "finish_ms": 1797301196373
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 35,
+      "task_id": 92,
+      "launch_ms": 1797301196544,
+      "finish_ms": 1797301196703
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 35,
+      "task_id": 91,
+      "launch_ms": 1797301196543,
+      "finish_ms": 1797301196710
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 35,
+      "task_id": 90,
+      "launch_ms": 1797301196541,
+      "finish_ms": 1797301196737
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 43,
+      "task_id": 93,
+      "launch_ms": 1797301196812,
+      "finish_ms": 1797301196847
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 45,
+      "task_id": 98,
+      "launch_ms": 1797301197175,
+      "finish_ms": 1797301198787
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 45,
+      "task_id": 95,
+      "launch_ms": 1797301197175,
+      "finish_ms": 1797301198788
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 45,
+      "task_id": 99,
+      "launch_ms": 1797301197176,
+      "finish_ms": 1797301198830
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 45,
+      "task_id": 97,
+      "launch_ms": 1797301197175,
+      "finish_ms": 1797301198840
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 45,
+      "task_id": 96,
+      "launch_ms": 1797301197175,
+      "finish_ms": 1797301198843
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 45,
+      "task_id": 94,
+      "launch_ms": 1797301197174,
+      "finish_ms": 1797301198845
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 45,
+      "task_id": 100,
+      "launch_ms": 1797301198768,
+      "finish_ms": 1797301199006
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 45,
+      "task_id": 101,
+      "launch_ms": 1797301198771,
+      "finish_ms": 1797301199009
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 45,
+      "task_id": 103,
+      "launch_ms": 1797301198831,
+      "finish_ms": 1797301199060
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 45,
+      "task_id": 102,
+      "launch_ms": 1797301198828,
+      "finish_ms": 1797301199069
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 45,
+      "task_id": 105,
+      "launch_ms": 1797301198841,
+      "finish_ms": 1797301199471
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 45,
+      "task_id": 104,
+      "launch_ms": 1797301198834,
+      "finish_ms": 1797301199471
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 47,
+      "task_id": 109,
+      "launch_ms": 1797301199780,
+      "finish_ms": 1797301199838
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 47,
+      "task_id": 106,
+      "launch_ms": 1797301199779,
+      "finish_ms": 1797301199841
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 47,
+      "task_id": 107,
+      "launch_ms": 1797301199779,
+      "finish_ms": 1797301199845
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 47,
+      "task_id": 110,
+      "launch_ms": 1797301199780,
+      "finish_ms": 1797301199847
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 47,
+      "task_id": 108,
+      "launch_ms": 1797301199780,
+      "finish_ms": 1797301199854
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 47,
+      "task_id": 111,
+      "launch_ms": 1797301199782,
+      "finish_ms": 1797301199857
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 47,
+      "task_id": 112,
+      "launch_ms": 1797301199835,
+      "finish_ms": 1797301199872
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 47,
+      "task_id": 115,
+      "launch_ms": 1797301199844,
+      "finish_ms": 1797301199878
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 47,
+      "task_id": 113,
+      "launch_ms": 1797301199840,
+      "finish_ms": 1797301199881
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 47,
+      "task_id": 116,
+      "launch_ms": 1797301199850,
+      "finish_ms": 1797301199884
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 47,
+      "task_id": 114,
+      "launch_ms": 1797301199842,
+      "finish_ms": 1797301199885
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 47,
+      "task_id": 117,
+      "launch_ms": 1797301199852,
+      "finish_ms": 1797301199885
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 50,
+      "task_id": 118,
+      "launch_ms": 1797301200153,
+      "finish_ms": 1797301200663
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 52,
+      "task_id": 122,
+      "launch_ms": 1797301200881,
+      "finish_ms": 1797301200932
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 52,
+      "task_id": 119,
+      "launch_ms": 1797301200880,
+      "finish_ms": 1797301200933
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 121,
+      "launch_ms": 1797301200881,
+      "finish_ms": 1797301200939
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 124,
+      "launch_ms": 1797301200882,
+      "finish_ms": 1797301200950
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 120,
+      "launch_ms": 1797301200880,
+      "finish_ms": 1797301200955
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 123,
+      "launch_ms": 1797301200881,
+      "finish_ms": 1797301200970
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 127,
+      "launch_ms": 1797301200935,
+      "finish_ms": 1797301200972
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 52,
+      "task_id": 126,
+      "launch_ms": 1797301200931,
+      "finish_ms": 1797301200982
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 52,
+      "task_id": 125,
+      "launch_ms": 1797301200928,
+      "finish_ms": 1797301200994
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 128,
+      "launch_ms": 1797301200949,
+      "finish_ms": 1797301201001
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 129,
+      "launch_ms": 1797301200951,
+      "finish_ms": 1797301201002
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 130,
+      "launch_ms": 1797301200968,
+      "finish_ms": 1797301201017
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 131,
+      "launch_ms": 1797301200971,
+      "finish_ms": 1797301201028
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 135,
+      "launch_ms": 1797301201000,
+      "finish_ms": 1797301201036
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 53,
+      "task_id": 132,
+      "launch_ms": 1797301200981,
+      "finish_ms": 1797301201054
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 53,
+      "task_id": 133,
+      "launch_ms": 1797301200991,
+      "finish_ms": 1797301201054
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 137,
+      "launch_ms": 1797301201027,
+      "finish_ms": 1797301201059
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 134,
+      "launch_ms": 1797301200997,
+      "finish_ms": 1797301201065
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 136,
+      "launch_ms": 1797301201015,
+      "finish_ms": 1797301201071
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 138,
+      "launch_ms": 1797301201037,
+      "finish_ms": 1797301201079
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 53,
+      "task_id": 139,
+      "launch_ms": 1797301201051,
+      "finish_ms": 1797301201098
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 53,
+      "task_id": 140,
+      "launch_ms": 1797301201053,
+      "finish_ms": 1797301201100
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 142,
+      "launch_ms": 1797301201063,
+      "finish_ms": 1797301201106
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 54,
+      "task_id": 141,
+      "launch_ms": 1797301201057,
+      "finish_ms": 1797301201112
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 143,
+      "launch_ms": 1797301201069,
+      "finish_ms": 1797301201120
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 54,
+      "task_id": 144,
+      "launch_ms": 1797301201074,
+      "finish_ms": 1797301201127
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 54,
+      "task_id": 148,
+      "launch_ms": 1797301201109,
+      "finish_ms": 1797301201146
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 54,
+      "task_id": 150,
+      "launch_ms": 1797301201125,
+      "finish_ms": 1797301201163
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 54,
+      "task_id": 149,
+      "launch_ms": 1797301201118,
+      "finish_ms": 1797301201168
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 54,
+      "task_id": 147,
+      "launch_ms": 1797301201102,
+      "finish_ms": 1797301201171
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 54,
+      "task_id": 145,
+      "launch_ms": 1797301201097,
+      "finish_ms": 1797301201176
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 54,
+      "task_id": 146,
+      "launch_ms": 1797301201099,
+      "finish_ms": 1797301201177
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 54,
+      "task_id": 153,
+      "launch_ms": 1797301201173,
+      "finish_ms": 1797301201201
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 54,
+      "task_id": 154,
+      "launch_ms": 1797301201174,
+      "finish_ms": 1797301201202
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 54,
+      "task_id": 152,
+      "launch_ms": 1797301201170,
+      "finish_ms": 1797301201215
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 54,
+      "task_id": 151,
+      "launch_ms": 1797301201166,
+      "finish_ms": 1797301201217
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 57,
+      "task_id": 155,
+      "launch_ms": 1797301201259,
+      "finish_ms": 1797301201426
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 59,
+      "task_id": 156,
+      "launch_ms": 1797301201373,
+      "finish_ms": 1797301201512
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 66,
+      "task_id": 158,
+      "launch_ms": 1797301201679,
+      "finish_ms": 1797301201906
+    },
+    {
+      "executor_id": "2",
+      "stage_id": 66,
+      "task_id": 159,
+      "launch_ms": 1797301201679,
+      "finish_ms": 1797301201907
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 66,
+      "task_id": 157,
+      "launch_ms": 1797301201678,
+      "finish_ms": 1797301202000
+    }
+  ]
+}

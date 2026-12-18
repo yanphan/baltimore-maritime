@@ -1,0 +1,127 @@
+{
+  "dataset": {
+    "raw_dir": "data/raw",
+    "all_dates": [
+      "2024-01-01",
+      "2024-01-02",
+      "2024-01-03",
+      "2024-01-04",
+      "2024-01-05",
+      "2024-01-06",
+      "2024-01-07"
+    ],
+    "subsets": {
+      "1d": ["2024-01-01"],
+      "3d": ["2024-01-01", "2024-01-02", "2024-01-03"],
+      "7d": [
+        "2024-01-01",
+        "2024-01-02",
+        "2024-01-03",
+        "2024-01-04",
+        "2024-01-05",
+        "2024-01-06",
+        "2024-01-07"
+      ],
+      "mar_sample": ["2024-03-25", "2024-03-26", "2024-03-27"],
+      "31d": [
+        "2024-01-01", "2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05",
+        "2024-01-06", "2024-01-07", "2024-01-08", "2024-01-09", "2024-01-10",
+        "2024-01-11", "2024-01-12", "2024-01-13", "2024-01-14", "2024-01-15",
+        "2024-01-16", "2024-01-17", "2024-01-18", "2024-01-19", "2024-01-20",
+        "2024-01-21", "2024-01-22", "2024-01-23", "2024-01-24", "2024-01-25",
+        "2024-01-26", "2024-01-27", "2024-01-28", "2024-01-29", "2024-01-30",
+        "2024-01-31"
+      ]
+    }
+  },
+  "hdfs": {
+    "default_fs": "hdfs://namenode:9000",
+    "webhdfs_url": "http://namenode:9870",
+    "raw_csv_dir": "/ais/raw",
+    "parquet_dir": "/ais/processed",
+    "spark_events_dir": "/spark-events"
+  },
+  "filter": {
+    "lat_min": 36.75,
+    "lat_max": 39.45,
+    "lon_min": -76.75,
+    "lon_max": -75.60,
+    "vessel_type_min": 70,
+    "vessel_type_max": 79,
+    "max_sog_knots": 50.0
+  },
+  "trajectory": {
+    "gap_minutes": 60,
+    "stop_sog_knots": 1.0,
+    "min_stop_minutes": 15
+  },
+  "zones": [
+    {
+      "zone_id": "baltimore_port",
+      "lat_min": 39.20,
+      "lat_max": 39.29,
+      "lon_min": -76.62,
+      "lon_max": -76.50
+    },
+    {
+      "zone_id": "baltimore_channel",
+      "lat_min": 39.00,
+      "lat_max": 39.20,
+      "lon_min": -76.55,
+      "lon_max": -76.35
+    },
+    {
+      "zone_id": "baltimore_anchorage",
+      "lat_min": 38.80,
+      "lat_max": 39.00,
+      "lon_min": -76.48,
+      "lon_max": -76.28
+    },
+    {
+      "zone_id": "virginia_port",
+      "lat_min": 36.82,
+      "lat_max": 36.96,
+      "lon_min": -76.38,
+      "lon_max": -76.25
+    },
+    {
+      "zone_id": "virginia_approach",
+      "lat_min": 36.96,
+      "lat_max": 37.15,
+      "lon_min": -76.35,
+      "lon_max": -75.95
+    }
+  ],
+  "spark": {
+    "master": "spark://spark-master:7077",
+    "executor_cores": 2,
+    "executor_memory": "1536m",
+    "shuffle_partitions": 12,
+    "warmup_runs": 1,
+    "measured_runs": 3,
+    "host_info": {
+      "physical_machines": 1,
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12450H (8C/12T)",
+      "ram_gb": 15.73
+    }
+  },
+  "nosql": {
+    "mongo_uri": "mongodb://mongodb:27017",
+    "mongo_db": "ais_baltimore",
+    "cassandra_host": "cassandra",
+    "cassandra_port": 9042,
+    "cassandra_keyspace": "ais_baltimore",
+    "num_queries": 20,
+    "warmup_queries": 5,
+    "seed": 42
+  },
+  "simulation": {
+    "virginia_capacity_vessels": 10,
+    "baltimore_wait_hours_base": 48.0,
+    "virginia_divert_extra_hours": 14.0,
+    "inland_drayage_hours": 6.0,
+    "max_divert_draft_m": 15.0,
+    "default_deadline_hours": 54.0,
+    "shipments_per_vessel_default": 120
+  }
+}

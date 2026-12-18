@@ -1,0 +1,251 @@
+{
+  "engine": "parquet_spark_warm",
+  "q1_median_ms": 274.59,
+  "q1_p95_ms": 321.77,
+  "q2_median_ms": 240.17,
+  "q2_p95_ms": 284.81,
+  "q1_expected": [
+    {
+      "mmsi": "352001266",
+      "event_date": "2024-01-25",
+      "count": 476,
+      "hash": "9200cb3d5fd56b77180ea642cda53d3ccae3aa95"
+    },
+    {
+      "mmsi": "563121400",
+      "event_date": "2024-01-23",
+      "count": 452,
+      "hash": "8f261976873a603475d2d7f78eeabb78565836af"
+    },
+    {
+      "mmsi": "636093220",
+      "event_date": "2024-01-23",
+      "count": 398,
+      "hash": "6f6a97d8e74b5fb79a837fcf2a2bee18633873cf"
+    },
+    {
+      "mmsi": "215593000",
+      "event_date": "2024-01-24",
+      "count": 469,
+      "hash": "4db132c8be0df5e3e7d81072b2b5f6ce1c5c34cc"
+    },
+    {
+      "mmsi": "370937000",
+      "event_date": "2024-01-23",
+      "count": 509,
+      "hash": "b2587618ab90623aae1bb1d3d7b9e267f51affe4"
+    },
+    {
+      "mmsi": "308976000",
+      "event_date": "2024-01-27",
+      "count": 418,
+      "hash": "719e0bd25981a70d748ac780f3ed9ad26bdaa8c6"
+    },
+    {
+      "mmsi": "352002338",
+      "event_date": "2024-01-23",
+      "count": 566,
+      "hash": "b1f35b29ea8e9d18731080b2e5a7b20c82dc28d5"
+    },
+    {
+      "mmsi": "354751000",
+      "event_date": "2024-01-27",
+      "count": 158,
+      "hash": "69b185976b21c1f1e7d26df121afc20395fa4c5f"
+    },
+    {
+      "mmsi": "256524000",
+      "event_date": "2024-01-23",
+      "count": 138,
+      "hash": "48f61966c18fe079325b81479621c4611750bd9a"
+    },
+    {
+      "mmsi": "257672000",
+      "event_date": "2024-01-27",
+      "count": 479,
+      "hash": "a5b2e0f8288b8402d85b46180f0717b769200b0d"
+    },
+    {
+      "mmsi": "371811000",
+      "event_date": "2024-01-24",
+      "count": 335,
+      "hash": "35f353bd578a4a25e83b03ec70d8a2dc7b32357b"
+    },
+    {
+      "mmsi": "215593000",
+      "event_date": "2024-01-24",
+      "count": 469,
+      "hash": "4db132c8be0df5e3e7d81072b2b5f6ce1c5c34cc"
+    },
+    {
+      "mmsi": "256524000",
+      "event_date": "2024-01-25",
+      "count": 462,
+      "hash": "9cf6ced35a3fb34452ba95bb720187d855de76b8"
+    },
+    {
+      "mmsi": "373279000",
+      "event_date": "2024-01-27",
+      "count": 1052,
+      "hash": "305c4290d210b5849170ac7255773e2bb4d9fe5e"
+    },
+    {
+      "mmsi": "357357000",
+      "event_date": "2024-01-27",
+      "count": 456,
+      "hash": "017e20616db1f34bf16af75f5af1a97d8bc390ae"
+    },
+    {
+      "mmsi": "303348100",
+      "event_date": "2024-01-24",
+      "count": 445,
+      "hash": "e364ff869acb74aac0fbf48f25bb59d03043a5cb"
+    },
+    {
+      "mmsi": "240927000",
+      "event_date": "2024-01-23",
+      "count": 598,
+      "hash": "9c81fde03564aec6cab1c888f4f86932db207644"
+    },
+    {
+      "mmsi": "564096000",
+      "event_date": "2024-01-27",
+      "count": 830,
+      "hash": "c3c140a7c1fa63b2b4a23c2adaec7a05cc2cf4b9"
+    },
+    {
+      "mmsi": "372697000",
+      "event_date": "2024-01-25",
+      "count": 455,
+      "hash": "571f1437ec3daf9b4edbdd82ff0ea6202d7a5eed"
+    },
+    {
+      "mmsi": "636093149",
+      "event_date": "2024-01-27",
+      "count": 522,
+      "hash": "e993342a4869a16d0136c9e2f28fc56fe6135cdb"
+    }
+  ],
+  "q2_expected": [
+    {
+      "zone_id": "virginia_port",
+      "event_date": "2024-01-21",
+      "count": 57,
+      "hash": "f700ffbd86bbe7d378e39db2b93a5973cbb909d2"
+    },
+    {
+      "zone_id": "virginia_port",
+      "event_date": "2024-01-14",
+      "count": 34,
+      "hash": "fb018b27545cb663ea8988c4b83dcba0d1ed9524"
+    },
+    {
+      "zone_id": "baltimore_channel",
+      "event_date": "2024-01-09",
+      "count": 13,
+      "hash": "131b1afeb5b2521b0321d8b2d2efbd81aa3a35ba"
+    },
+    {
+      "zone_id": "virginia_port",
+      "event_date": "2024-01-04",
+      "count": 33,
+      "hash": "810b978e0944fd72e44b7369a7f0dd1f51e4e6c8"
+    },
+    {
+      "zone_id": "offshore",
+      "event_date": "2024-01-07",
+      "count": 102,
+      "hash": "694685d0a5d02e5a8807a7a56f12804eaaff2c48"
+    },
+    {
+      "zone_id": "virginia_port",
+      "event_date": "2024-01-31",
+      "count": 38,
+      "hash": "3ae542fa897943d08d0e16d9de85e34bae80799e"
+    },
+    {
+      "zone_id": "baltimore_channel",
+      "event_date": "2024-01-05",
+      "count": 17,
+      "hash": "3d5b5e000d65bdecf7a64eca47e97c4954d4d784"
+    },
+    {
+      "zone_id": "baltimore_port",
+      "event_date": "2024-01-03",
+      "count": 25,
+      "hash": "f9a5be6b1a7a647bb43f1dcb6af3b4d38eb56fb9"
+    },
+    {
+      "zone_id": "offshore",
+      "event_date": "2024-01-05",
+      "count": 79,
+      "hash": "fbb4c102c51cc5967148a7da0baa4b71e3d128c8"
+    },
+    {
+      "zone_id": "offshore",
+      "event_date": "2024-01-30",
+      "count": 81,
+      "hash": "2481559a1369d505e0e6f38342e7e014bf041fb1"
+    },
+    {
+      "zone_id": "baltimore_channel",
+      "event_date": "2024-01-07",
+      "count": 15,
+      "hash": "e7c2a0591a20c21701183203a4ab1e4e23a8c4ff"
+    },
+    {
+      "zone_id": "virginia_port",
+      "event_date": "2024-01-19",
+      "count": 58,
+      "hash": "d8c10a9f31915dc64359adc0463a9d547ea1903a"
+    },
+    {
+      "zone_id": "virginia_port",
+      "event_date": "2024-01-18",
+      "count": 32,
+      "hash": "e5c210008dcc31dbee4aaa289dea2282d4200828"
+    },
+    {
+      "zone_id": "baltimore_channel",
+      "event_date": "2024-01-13",
+      "count": 22,
+      "hash": "a35a4a43d56dfd6d61e1aba86188a7ea17591cc8"
+    },
+    {
+      "zone_id": "baltimore_channel",
+      "event_date": "2024-01-25",
+      "count": 23,
+      "hash": "748738b0c33aabfe64ba8c65641ae320fe041e41"
+    },
+    {
+      "zone_id": "baltimore_channel",
+      "event_date": "2024-01-26",
+      "count": 28,
+      "hash": "893a682c91b47d5cce59b878a1c7c8282eb1bab1"
+    },
+    {
+      "zone_id": "baltimore_anchorage",
+      "event_date": "2024-01-04",
+      "count": 24,
+      "hash": "ddccf6573d54272efaec0159d815969bc9ed2347"
+    },
+    {
+      "zone_id": "offshore",
+      "event_date": "2024-01-08",
+      "count": 80,
+      "hash": "7b4102a42750ff80c2a306c84f388ceaf3f71a2f"
+    },
+    {
+      "zone_id": "baltimore_channel",
+      "event_date": "2024-01-20",
+      "count": 26,
+      "hash": "0e83340a2f8f726246114e1e8351f2c48da6d25a"
+    },
+    {
+      "zone_id": "virginia_approach",
+      "event_date": "2024-01-23",
+      "count": 62,
+      "hash": "aee0b74d89fedd731b9f825281f6db6e3bbc9c8f"
+    }
+  ]
+}

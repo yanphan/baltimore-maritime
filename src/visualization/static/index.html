@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baltimore AIS Big Data Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root { --navy: #0f2942; --teal: #0e7490; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: linear-gradient(135deg, var(--navy), #164e63); color: #fff; padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 20px; font-weight: 600; }
+    header span { font-size: 13px; color: #bae6fd; }
+    .tabs { display: flex; gap: 8px; padding: 14px 32px; background: #fff; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .tab-btn { padding: 9px 16px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .container { max-width: 1240px; margin: 24px auto; padding: 0 24px 48px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+    .kpi-label { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 24px; font-weight: 600; color: var(--navy); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: var(--navy); font-weight: 600; }
+    .controls { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .controls label { font-size: 14px; color: var(--navy); font-weight: 500; }
+    .note { background: #ecfeff; border-left: 4px solid var(--teal); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 16px; font-size: 14px; color: #164e63; }
+    @media (max-width: 800px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Baltimore AIS Big Data Dashboard</h1>
+      <span>FastAPI + Plotly.js — Phân tích hành trình, hiệu năng Spark/NoSQL và điều phối chuyển cảng</span>
+    </div>
+    <span>Dữ liệu thực nghiệm: 7 ngày (2024-01-01 đến 2024-01-07)</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="showTab('tab1', this)">1. Hành trình &amp; Sự kiện AIS</button>
+    <button class="tab-btn" onclick="showTab('tab2', this)">2. Hiệu năng Apache Spark</button>
+    <button class="tab-btn" onclick="showTab('tab3', this)">3. So sánh Parquet &amp; NoSQL</button>
+    <button class="tab-btn" onclick="showTab('tab4', this)">4. Chờ Baltimore vs. Chuyển Virginia</button>
+  </nav>
+
+  <main class="container">
+    <section id="tab1" class="panel active">
+      <div class="grid-3" id="audit-kpis"></div>
+      <div class="card"><div id="audit-map" style="height:420px;"></div></div>
+      <div class="card"><h3>Nhật ký sự kiện trích xuất</h3><div id="audit-table"></div></div>
+    </section>
+
+    <section id="tab2" class="panel">
+      <div class="grid-2">
+        <div class="card"><div id="spark-scale-chart" style="height:360px;"></div></div>
+        <div class="card"><div id="spark-stage-chart" style="height:360px;"></div></div>
+      </div>
+      <div class="card"><div id="spark-timeline-chart" style="height:360px;"></div></div>
+      <div class="card"><h3>Bảng tổng hợp trung vị (đã bỏ qua lượt warmup)</h3><div id="spark-table"></div></div>
+    </section>
+
+    <section id="tab3" class="panel">
+      <div class="note" id="nosql-eq"></div>
+      <div class="card"><div id="nosql-chart" style="height:380px;"></div></div>
+      <div class="card"><h3>Chi tiết thời gian nạp, dung lượng và độ trễ</h3><div id="nosql-table"></div></div>
+    </section>
+
+    <section id="tab4" class="panel">
+      <div class="note">Lưu ý: Các tham số năng lực tiếp nhận tại Virginia, thời gian chờ Baltimore và hạn giao hàng là tham số mô phỏng giả định.</div>
+      <div class="card">
+        <div class="controls">
+          <label>Năng lực Virginia (tàu): <input type="range" id="cap-slider" min="1" max="30" value="10" oninput="document.getElementById('cap-val').textContent=this.value; loadSim()"> <span id="cap-val">10</span></label>
+          <label>Thời gian chờ Baltimore (giờ): <input type="range" id="wait-slider" min="12" max="96" value="48" oninput="document.getElementById('wait-val').textContent=this.value; loadSim()"> <span id="wait-val">48</span></label>
+        </div>
+        <div id="sim-chart" style="height:340px;"></div>
+      </div>
+      <div class="card"><h3>So sánh các chiến lược điều phối</h3><div id="sim-table"></div></div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderTable(elId, cols, rows) {
+      if (!rows || !rows.length) { document.getElementById(elId).innerHTML = '<p>Chưa có dữ liệu.</p>'; return; }
+      let html = '<table><thead><tr>' + cols.map(c => `<th>${c.label}</th>`).join('') + '</tr></thead><tbody>';
+      rows.forEach(r => { html += '<tr>' + cols.map(c => `<td>${r[c.key] ?? '-'}</td>`).join('') + '</tr>'; });
+      html += '</tbody></table>';
+      document.getElementById(elId).innerHTML = html;
+    }
+
+    async function loadAudit() {
+      const d = await (await fetch('/api/audit')).json();
+      if (d.status === 'chua_do') { document.getElementById('audit-kpis').innerHTML = '<div class="card">Chưa đo</div>'; return; }
+      document.getElementById('audit-kpis').innerHTML = `
+        <div class="card"><div class="kpi-label">MMSI kiểm chứng</div><div class="kpi-val">${d.mmsi}</div></div>
+        <div class="card"><div class="kpi-label">Điểm AIS gốc (ngày 1) / Sạch (7 ngày)</div><div class="kpi-val">${d.raw_point_count} / ${d.clean_point_count}</div></div>
+        <div class="card"><div class="kpi-label">Sự kiện trích xuất</div><div class="kpi-val">${d.event_count}</div></div>`;
+      const pts = d.clean_points || [];
+      if (window.Plotly && pts.length) {
+        Plotly.newPlot('audit-map', [{
+          type: 'scatter', mode: 'markers', x: pts.map(p => p.longitude), y: pts.map(p => p.latitude),
+          text: pts.map(p => `${p.base_date_time} | ${p.zone_id} | SOG ${p.sog}`),
+          marker: { size: 6, color: '#0e7490' }
+        }], { title: `Quỹ đạo MMSI ${d.mmsi} (Kinh độ vs. Vĩ độ)`, xaxis: { title: 'Longitude' }, yaxis: { title: 'Latitude' } });
+      }
+      renderTable('audit-table', [
+        { key: 'segment_id', label: 'Đoạn' }, { key: 'event_type', label: 'Sự kiện' },
+        { key: 'zone_id', label: 'Vùng' }, { key: 'event_time', label: 'Thời gian' }
+      ], (d.events || []).slice(0, 30));
+    }
+
+    async function loadSpark() {
+      const d = await (await fetch('/api/spark')).json();
+      if (d.status === 'chua_do') return;
+      renderTable('spark-table', [
+        { key: 'subset', label: 'Tập' }, { key: 'executors', label: 'Executor' }, { key: 'total_cores', label: 'Tổng nhân' },
+        { key: 'input_rows', label: 'Dòng vào' }, { key: 'clean_rows', label: 'Dòng sạch' },
+        { key: 'median_duration_sec', label: 'Trung vị (s)' }, { key: 'median_rows_per_sec', label: 'Dòng/giây' }
+      ], d.medians);
+      if (window.Plotly && d.medians.length) {
+        const traces = ['1d', '3d', '7d'].map(sub => {
+          const rows = d.medians.filter(m => m.subset === sub);
+          return { x: rows.map(r => `${r.executors} exec`), y: rows.map(r => r.median_duration_sec), name: sub, type: 'bar' };
+        });
+        Plotly.newPlot('spark-scale-chart', traces, { barmode: 'group', title: 'Thời gian trung vị theo số Executor (giây)' });
+      }
+      if (window.Plotly && d.stages.length) {
+        Plotly.newPlot('spark-stage-chart', [{
+          x: d.stages.map(s => `S${s.stage_id}`), y: d.stages.map(s => s.duration_ms), type: 'bar', marker: { color: '#0f2942' }
+        }], { title: 'Thời gian thực thi theo Stage (ms)' });
+      }
+      if (window.Plotly && d.task_timeline.length) {
+        const minT = Math.min(...d.task_timeline.map(t => t.launch_ms));
+        Plotly.newPlot('spark-timeline-chart', [{
+          type: 'bar', orientation: 'h',
+          y: d.task_timeline.map(t => `Exec ${t.executor_id}`),
+          base: d.task_timeline.map(t => (t.launch_ms - minT) / 1000),
+          x: d.task_timeline.map(t => Math.max(0.01, (t.finish_ms - t.launch_ms) / 1000)),
+          marker: { color: '#0e7490' }
+        }], { title: 'Timeline task theo từng Executor (giây)' });
+      }
+    }
+
+    async function loadNoSQL() {
+      const d = await (await fetch('/api/nosql')).json();
+      if (d.status === 'chua_do') return;
+      document.getElementById('nosql-eq').textContent =
+        `Thời gian chuẩn bị: ${d.prep_sec ?? '-'}s | Khớp kết quả Q1: ${d.equivalence?.q1_counts_match} | Khớp kết quả Q2: ${d.equivalence?.q2_counts_match}`;
+      renderTable('nosql-table', [
+        { key: 'engine', label: 'Hệ thống' }, { key: 'load_sec', label: 'Nạp (s)' }, { key: 'storage_mb', label: 'Dung lượng (MB)' },
+        { key: 'q1_median_ms', label: 'Q1 Trung vị (ms)' }, { key: 'q1_p95_ms', label: 'Q1 P95 (ms)' },
+        { key: 'q2_median_ms', label: 'Q2 Trung vị (ms)' }, { key: 'q2_p95_ms', label: 'Q2 P95 (ms)' }
+      ], d.rows);
+      if (window.Plotly && d.rows.length) {
+        Plotly.newPlot('nosql-chart', [
+          { x: d.rows.map(r => r.engine), y: d.rows.map(r => r.q1_median_ms), name: 'Q1 Trung vị (ms)', type: 'bar' },
+          { x: d.rows.map(r => r.engine), y: d.rows.map(r => r.q2_median_ms), name: 'Q2 Trung vị (ms)', type: 'bar' }
+        ], { barmode: 'group', title: 'Độ trễ truy vấn trung vị: Parquet vs. MongoDB vs. Cassandra (ms)' });
+      }
+    }
+
+    async function loadSim() {
+      const cap = document.getElementById('cap-slider').value;
+      const wait = document.getElementById('wait-slider').value;
+      const d = await (await fetch(`/api/simulation?virginia_capacity=${cap}&baltimore_wait=${wait}`)).json();
+      if (d.status === 'chua_do') return;
+      renderTable('sim-table', [
+        { key: 'policy', label: 'Chiến lược' }, { key: 'diverted_count', label: 'Số tàu chuyển Virginia' },
+        { key: 'delayed_shipments', label: 'Số lô hàng trễ' }, { key: 'total_overdue_hours', label: 'Tổng giờ vượt hạn' }
+      ], d.summary);
+      if (window.Plotly && d.summary.length) {
+        Plotly.newPlot('sim-chart', [
+          { x: d.summary.map(s => s.policy), y: d.summary.map(s => s.delayed_shipments), name: 'Số lô hàng trễ', type: 'bar' }
+        ], { title: 'So sánh số lô hàng giao trễ theo chiến lược' });
+      }
+    }
+
+    loadAudit(); loadSpark(); loadNoSQL(); loadSim();
+  </script>
+</body>
+</html>

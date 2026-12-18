@@ -1,0 +1,25 @@
+{
+  "run_id": "1d_e1_r2",
+  "warmup": false,
+  "app_id": "app-20261215021600-0003",
+  "dates": [
+    "2024-01-01"
+  ],
+  "executors_requested": 1,
+  "executors_active": 0,
+  "executor_cores": 2,
+  "executor_memory": "1536m",
+  "total_cores": 2,
+  "host_info": {
+    "physical_machines": 1,
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H (8C/12T)",
+    "ram_gb": 15.73
+  },
+  "input_rows": 7293408,
+  "clean_rows": 36961,
+  "trajectory_rows": 75,
+  "event_rows": 256,
+  "duration_sec": 19.075,
+  "rows_per_sec": 382346.31,
+  "output_path": "hdfs://namenode:9000/ais/processed/1d_e1"
+}

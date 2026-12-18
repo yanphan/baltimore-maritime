@@ -1,0 +1,27 @@
+{
+  "run_id": "mar_sample_e3_r3",
+  "warmup": false,
+  "app_id": "app-20261215030708-0040",
+  "dates": [
+    "2024-03-25",
+    "2024-03-26",
+    "2024-03-27"
+  ],
+  "executors_requested": 3,
+  "executors_active": 3,
+  "executor_cores": 2,
+  "executor_memory": "1536m",
+  "total_cores": 6,
+  "host_info": {
+    "physical_machines": 1,
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H (8C/12T)",
+    "ram_gb": 15.73
+  },
+  "input_rows": 3137433,
+  "clean_rows": 128966,
+  "trajectory_rows": 115,
+  "event_rows": 858,
+  "duration_sec": 28.224,
+  "rows_per_sec": 111161.77,
+  "output_path": "hdfs://namenode:9000/ais/processed/mar_sample_e3"
+}

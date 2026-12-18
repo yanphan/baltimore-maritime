@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tích dữ liệu AIS và tối ưu thứ tự tàu hàng qua luồng tại cảng Baltimore</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-light: #1a3d5c;
+      --teal: #0e7490;
+      --teal-soft: #ecfeff;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent-amber: #b45309;
+      --amber-soft: #fef3c7;
+      --accent-emerald: #047857;
+      --emerald-soft: #d1fae5;
+      --accent-indigo: #4338ca;
+      --indigo-soft: #e0e7ff;
+      --accent-rose: #be123c;
+      --rose-soft: #ffe4e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 16px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--navy);
+      color: #e2e8f0;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--navy-light);
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 8px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      line-height: 1.4;
+      color: #ffffff;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-list a:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+
+    .sidebar-footer {
+      font-size: 12px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+    }
+
+    .main {
+      padding: 40px 48px 72px;
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #164e63 100%);
+      color: #ffffff;
+      padding: 36px 40px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 25px rgba(15, 41, 66, 0.12);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.3;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 15.5px;
+      max-width: 820px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--teal);
+      margin-top: 6px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px 34px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy-light);
+      margin: 22px 0 10px;
+    }
+
+    .section p {
+      margin-bottom: 14px;
+      color: var(--text);
+      text-align: justify;
+    }
+
+    .callout {
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+      font-size: 15px;
+      color: #164e63;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 600;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .badge-id { background: var(--indigo-soft); color: var(--accent-indigo); }
+    .badge-time { background: var(--amber-soft); color: var(--accent-amber); }
+    .badge-num { background: var(--teal-soft); color: var(--teal); }
+    .badge-cat { background: var(--emerald-soft); color: var(--accent-emerald); }
+    .badge-text { background: var(--rose-soft); color: var(--accent-rose); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .step-card {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfdff;
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .step-meta {
+      font-size: 13px;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+
+    .math-block {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 22px;
+      margin: 14px 0;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 17px;
+      color: var(--navy);
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .math-caption {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: relative;
+        height: auto;
+      }
+      .main {
+        padding: 24px 18px 48px;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-eyebrow">Đồ án dữ liệu lớn</div>
+        <div class="brand-title">Phân tích dữ liệu AIS và tối ưu thứ tự tàu hàng qua luồng tại cảng Baltimore</div>
+        <ul class="nav-list">
+          <li><a href="#y-tuong">1. Ý tưởng và mục tiêu</a></li>
+          <li><a href="#du-lieu">2. Khảo sát dữ liệu AIS</a></li>
+          <li><a href="#tien-xu-ly">3. Quy trình tiền xử lý</a></li>
+          <li><a href="#kien-truc">4. Kiến trúc lưu trữ và xử lý</a></li>
+          <li><a href="#toi-uu">5. Bài toán tối ưu tổng quát</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">
+        Dự án baltimore-maritime-bigdata<br>
+        Tài liệu tổng hợp trình bày hệ thống
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <div class="hero-eyebrow">Báo cáo kiến trúc và quy trình xử lý</div>
+        <h1>Phân tích dữ liệu AIS và tối ưu thứ tự tàu hàng qua luồng tại cảng Baltimore</h1>
+        <p>Tài liệu trình bày chi tiết bối cảnh bài toán, cấu trúc 17 thuộc tính thực tế của dữ liệu AIS, quy trình 7 bước tiền xử lý và phân tích bằng Apache Spark, kiến trúc lưu trữ phân tầng trên HDFS, cùng biểu diễn toán học của bài toán tối ưu điều phối tàu hàng.</p>
+      </header>
+
+      <section class="metrics-grid" aria-label="Thống kê dữ liệu mẫu đã kiểm tra">
+        <div class="metric-card">
+          <div class="metric-label">Tổng bản ghi mẫu (2 ngày)</div>
+          <div class="metric-value">14.586.139</div>
+          <div class="metric-sub">Ngày 01 và 02/01/2024</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Số thuộc tính dữ liệu</div>
+          <div class="metric-value">17 cột</div>
+          <div class="metric-sub">Định danh, vị trí, động học, tàu</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Số bản ghi ngày 01/01/2024</div>
+          <div class="metric-value">7.293.408</div>
+          <div class="metric-sub">Tệp ais-2024-01-01.csv.zst</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Số bản ghi ngày 02/01/2024</div>
+          <div class="metric-value">7.292.731</div>
+          <div class="metric-sub">Tệp ais-2024-01-02.csv.zst</div>
+        </div>
+      </section>
+
+      <section id="y-tuong" class="section">
+        <div class="section-eyebrow">Phần 1</div>
+        <h2>Ý tưởng và mục tiêu đề tài</h2>
+        <p>Dữ liệu AIS (Automatic Identification System) là tập hợp thông tin định danh, vị trí, trạng thái chuyển động và đặc điểm kỹ thuật do tàu thuyền, trạm bờ hoặc vệ tinh phát đi liên tục. Khi sự cố sập cầu Francis Scott Key xảy ra tại cảng Baltimore vào tháng 3 năm 2024, luồng hàng hải chính ra vào cảng bị gián đoạn và hạn chế lưu thông. Trong tình huống đó, các tàu hàng hướng về cảng Baltimore đứng trước hai lựa chọn là tiếp tục chờ để đi qua luồng hoặc chuyển hướng sang một cảng thay thế lân cận trên bờ Đông Hoa Kỳ.</p>
+        <p>Tuy nhiên, năng lực tiếp nhận của các cảng thay thế cũng bị giới hạn theo từng khoảng thời gian. Nếu mọi tàu đều chuyển hướng tự phát hoặc được điều phối đơn thuần theo thứ tự đến trước phục vụ trước, năng lực tiếp nhận tại cảng thay thế có thể bị chiếm dụng bởi những tàu chưa thực sự cấp bách, trong khi các tàu có hạn giao hàng sát giờ lại phải chờ lâu và dẫn đến trễ hẹn. Vì vậy, ý tưởng cốt lõi của đề tài là khai thác dữ liệu AIS quy mô lớn để tái tạo hành trình tàu và hiện trạng ùn tắc quanh sự cố, sau đó xây dựng mô hình tối ưu kết hợp mô phỏng nhằm xác định những tàu nào nên được ưu tiên chuyển cảng khi năng lực tiếp nhận có hạn, đồng thời định lượng mức độ giảm thiểu số lô hàng giao trễ nhờ quyết định đó.</p>
+      </section>
+
+      <section id="du-lieu" class="section">
+        <div class="section-eyebrow">Phần 2</div>
+        <h2>Khảo sát và mô tả chi tiết dữ liệu AIS</h2>
+        <p>Qua kiểm tra trực tiếp hai tệp dữ liệu mẫu <code>ais-2024-01-01.csv.zst</code> và <code>ais-2024-01-02.csv.zst</code> trong thư mục <code>data/raw</code>, tập dữ liệu gồm 14.586.139 bản ghi với 17 thuộc tính. Bảng dưới đây mô tả phân loại kiểu dữ liệu, ý nghĩa chuyên ngành hàng hải, tỷ lệ khuyết thiếu thực tế đo được trên tập mẫu 2 ngày và vai trò của từng thuộc tính trong bài toán.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tên thuộc tính</th>
+                <th>Phân loại</th>
+                <th>Ý nghĩa chuyên ngành hàng hải</th>
+                <th>Khuyết thiếu</th>
+                <th>Vai trò trong bài toán</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>mmsi</code></td>
+                <td><span class="badge badge-id">Định danh</span></td>
+                <td>Mã nhận dạng di động hàng hải 9 chữ số duy nhất của từng tàu</td>
+                <td>0,00%</td>
+                <td>Khóa chính để gom nhóm và tái tạo hành trình từng tàu</td>
+              </tr>
+              <tr>
+                <td><code>base_date_time</code></td>
+                <td><span class="badge badge-time">Thời gian</span></td>
+                <td>Thời điểm phát tín hiệu AIS theo chuẩn ngày giờ UTC</td>
+                <td>0,00%</td>
+                <td>Sắp xếp chuỗi thời gian và tính thời gian chờ, thời gian chạy</td>
+              </tr>
+              <tr>
+                <td><code>longitude</code></td>
+                <td><span class="badge badge-num">Số liên tục</span></td>
+                <td>Kinh độ vị trí tàu (đơn vị độ thập phân)</td>
+                <td>0,00%</td>
+                <td>Lọc vùng địa lý và tính khoảng cách di chuyển</td>
+              </tr>
+              <tr>
+                <td><code>latitude</code></td>
+                <td><span class="badge badge-num">Số liên tục</span></td>
+                <td>Vĩ độ vị trí tàu (đơn vị độ thập phân)</td>
+                <td>0,00%</td>
+                <td>Lọc vùng địa lý và tính khoảng cách di chuyển</td>
+              </tr>
+              <tr>
+                <td><code>sog</code></td>
+                <td><span class="badge badge-num">Số liên tục</span></td>
+                <td>Tốc độ di chuyển thực tế so với mặt đất (hải lý/giờ - knots)</td>
+                <td>0,22%</td>
+                <td>Nhận diện tàu đang neo chờ hay đang hành trình qua luồng</td>
+              </tr>
+              <tr>
+                <td><code>cog</code></td>
+                <td><span class="badge badge-num">Số liên tục</span></td>
+                <td>Hướng di chuyển thực tế của tàu (từ 0 đến 360 độ)</td>
+                <td>16,41%</td>
+                <td>Phát hiện đổi hướng chuyển sang cảng thay thế</td>
+              </tr>
+              <tr>
+                <td><code>heading</code></td>
+                <td><span class="badge badge-num">Số nguyên</span></td>
+                <td>Hướng mũi tàu (0 đến 359 độ; giá trị 511 nghĩa là không rõ)</td>
+                <td>51,98%</td>
+                <td>Bổ sung thông tin hướng tàu khi cần, không dùng làm điều kiện bắt buộc</td>
+              </tr>
+              <tr>
+                <td><code>vessel_name</code></td>
+                <td><span class="badge badge-text">Văn bản</span></td>
+                <td>Tên tàu</td>
+                <td>0,09%</td>
+                <td>Phục vụ hiển thị trực quan và đối chiếu báo cáo</td>
+              </tr>
+              <tr>
+                <td><code>imo</code></td>
+                <td><span class="badge badge-id">Định danh</span></td>
+                <td>Mã số đăng kiểm quốc tế của tàu</td>
+                <td>58,68%</td>
+                <td>Tham chiếu bổ sung cho tàu hàng lớn, không dùng làm khóa chính</td>
+              </tr>
+              <tr>
+                <td><code>call_sign</code></td>
+                <td><span class="badge badge-text">Văn bản</span></td>
+                <td>Hô hiệu vô tuyến của tàu</td>
+                <td>10,95%</td>
+                <td>Thông tin định danh phụ trợ</td>
+              </tr>
+              <tr>
+                <td><code>vessel_type</code></td>
+                <td><span class="badge badge-cat">Phân loại</span></td>
+                <td>Mã loại tàu chuẩn AIS (70–79 là tàu hàng, 80–89 là tàu chở dầu)</td>
+                <td>0,50%</td>
+                <td>Lọc đúng nhóm tàu hàng mục tiêu cho bài toán</td>
+              </tr>
+              <tr>
+                <td><code>status</code></td>
+                <td><span class="badge badge-cat">Phân loại</span></td>
+                <td>Trạng thái hành trình (0: chạy động cơ, 1: đang neo, 5: cập bến)</td>
+                <td>32,76%</td>
+                <td>Kết hợp với tốc độ để xác định chính xác trạng thái chờ</td>
+              </tr>
+              <tr>
+                <td><code>length</code></td>
+                <td><span class="badge badge-num">Số liên tục</span></td>
+                <td>Chiều dài toàn bộ của tàu (mét)</td>
+                <td>1,88%</td>
+                <td>Ước lượng kích thước tàu và mức độ ưu tiên cầu bến</td>
+              </tr>
+              <tr>
+                <td><code>width</code></td>
+                <td><span class="badge badge-num">Số liên tục</span></td>
+                <td>Chiều rộng lớn nhất của tàu (mét)</td>
+                <td>3,03%</td>
+                <td>Kết hợp với chiều dài để phân nhóm kích thước tàu</td>
+              </tr>
+              <tr>
+                <td><code>draft</code></td>
+                <td><span class="badge badge-num">Số liên tục</span></td>
+                <td>Mớn nước hiện tại của tàu (mét)</td>
+                <td>41,39%</td>
+                <td>Đánh giá độ sâu luồng cần thiết và khả năng tiếp nhận tại cảng thay thế</td>
+              </tr>
+              <tr>
+                <td><code>cargo</code></td>
+                <td><span class="badge badge-cat">Phân loại</span></td>
+                <td>Mã nhóm hàng hóa hoặc phân loại phụ trợ</td>
+                <td>29,80%</td>
+                <td>Tham chiếu bổ sung khi ước lượng loại hàng hóa</td>
+              </tr>
+              <tr>
+                <td><code>transceiver</code></td>
+                <td><span class="badge badge-cat">Phân loại</span></td>
+                <td>Loại thiết bị phát AIS (A cho tàu thương mại lớn, B cho tàu nhỏ)</td>
+                <td>0,00%</td>
+                <td>Hỗ trợ phân biệt tàu thương mại quy mô lớn</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          Nhận xét từ dữ liệu mẫu: bốn trường cốt lõi gồm <code>mmsi</code>, <code>base_date_time</code>, <code>longitude</code> và <code>latitude</code> đều đầy đủ 100%, bảo đảm khả năng tái tạo hành trình không gian và thời gian. Các trường như <code>imo</code> (58,68%), <code>heading</code> (51,98%), <code>draft</code> (41,39%) và <code>status</code> (32,76%) khuyết thiếu nhiều do đặc thù thiết bị phát AIS loại B hoặc bản tin tĩnh phát theo chu kỳ, nên cần bước điền khuyết theo từng tàu thay vì xóa bỏ bản ghi.
+        </div>
+      </section>
+
+      <section id="tien-xu-ly" class="section">
+        <div class="section-eyebrow">Phần 3</div>
+        <h2>Quy trình chi tiết tiền xử lý và phân tích dữ liệu</h2>
+        <p>Trong cấu trúc mã nguồn của dự án, phần thu thập và nạp dữ liệu được triển khai tại <code>src/ingestion</code>, phần tiền xử lý và phân tích hành trình nằm tại <code>src/processing</code> (kết hợp thử nghiệm ban đầu trong <code>notebooks</code>), phần học máy định lượng nằm tại <code>src/modeling</code>, và phần mô phỏng tối ưu nằm tại <code>src/simulation</code>. Quy trình tiền xử lý và phân tích dữ liệu gồm bảy bước liên tiếp.</p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Giải nén và nạp dữ liệu lên HDFS</div>
+              <div class="step-meta">Vị trí: src/ingestion</div>
+              <div class="step-desc">Giải nén luồng tệp <code>.csv.zst</code> theo từng ngày và đưa lên hệ thống tệp phân tán HDFS để Apache Spark đọc song song trên nhiều nút.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Chuẩn hóa lược đồ và múi giờ</div>
+              <div class="step-meta">Vị trí: src/processing</div>
+              <div class="step-desc">Ép kiểu dữ liệu chuẩn cho 17 cột (số nguyên, số thực, chuỗi), chuyển cột <code>base_date_time</code> sang kiểu thời gian chuẩn UTC.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Làm sạch nhiễu và giá trị biên</div>
+              <div class="step-meta">Vị trí: src/processing</div>
+              <div class="step-desc">Loại bỏ bản ghi trùng lặp theo cặp <code>(mmsi, base_date_time)</code>, lọc tọa độ hợp lệ (<code>latitude</code> từ -90 đến 90, <code>longitude</code> từ -180 đến 180) và loại bỏ giá trị tốc độ <code>sog</code> bất thường.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div>
+              <div class="step-title">Lọc tàu hàng và lọc không gian (Geofencing)</div>
+              <div class="step-meta">Vị trí: src/processing</div>
+              <div class="step-desc">Lọc <code>vessel_type</code> thuộc nhóm tàu hàng (70–79) và tàu chở dầu (80–89); áp dụng vùng địa lý quanh cảng Baltimore, vùng neo đậu và các cảng thay thế lân cận để giảm mạnh dung lượng dữ liệu.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">5</div>
+            <div>
+              <div class="step-title">Điền khuyết thông số tĩnh theo từng tàu</div>
+              <div class="step-meta">Vị trí: src/processing</div>
+              <div class="step-desc">Nhóm dữ liệu theo <code>mmsi</code>, điền các trường tĩnh bị thiếu như <code>vessel_type</code>, <code>length</code>, <code>width</code> và <code>draft</code> bằng giá trị hợp lệ gần nhất của chính tàu đó.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">6</div>
+            <div>
+              <div class="step-title">Tái tạo hành trình và trích xuất sự kiện hàng hải</div>
+              <div class="step-meta">Vị trí: src/processing</div>
+              <div class="step-desc">Dùng hàm cửa sổ Spark SQL (<code>partitionBy mmsi orderBy base_date_time</code>), tính khoảng cách giữa hai điểm liên tiếp bằng công thức Haversine, nhận diện trạng thái neo chờ dựa trên <code>sog</code> và <code>status</code>, cắt tách thành từng chuyến đi và gán nhãn sự kiện vào vùng chờ, qua luồng hoặc chuyển cảng.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">7</div>
+            <div>
+              <div class="step-title">Phân tích định lượng bằng học máy phân tán</div>
+              <div class="step-meta">Vị trí: src/modeling</div>
+              <div class="step-desc">Sử dụng Spark MLlib để phân cụm K-Means theo đặc trưng kích thước và hành trình tàu, đồng thời huấn luyện mô hình hồi quy (Random Forest hoặc Gradient Boosted Trees) nhằm ước lượng thời gian chờ tại luồng Baltimore và thời gian di chuyển sang cảng thay thế.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kien-truc" class="section">
+        <div class="section-eyebrow">Phần 4</div>
+        <h2>Kiến trúc lưu trữ và xử lý phân tán</h2>
+        <p>Kiến trúc lưu trữ được xây dựng theo mô hình bốn tầng trên nền tảng HDFS kết hợp định dạng lưu trữ dạng cột Apache Parquet nén Snappy. Tầng thứ nhất lưu trữ nguyên trạng các tệp AIS thô theo ngày nhằm bảo đảm khả năng tái lập. Tầng thứ hai lưu dữ liệu trung gian đã làm sạch và lọc đúng vùng địa lý nghiên cứu dưới dạng Parquet. Tầng thứ ba lưu các bảng hành trình, sự kiện ra vào luồng và đặc trưng tàu, được phân vùng theo ngày để các truy vấn phân tích chỉ cần quét đúng phân vùng cần thiết. Tầng thứ tư lưu kết quả đầu ra của các kịch bản mô phỏng tối ưu phục vụ trực quan hóa bằng Matplotlib, Plotly hoặc Tableau tại <code>src/visualization</code>.</p>
+
+        <div class="diagram-box" aria-label="Sơ đồ kiến trúc lưu trữ và xử lý phân tán">
+          <svg viewBox="0 0 920 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7490"/>
+              </marker>
+            </defs>
+            <rect x="10" y="30" width="155" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="87" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">1. HDFS Raw</text>
+            <text x="87" y="84" text-anchor="middle" font-size="11.5" fill="#475569">Tệp .csv.zst</text>
+            <text x="87" y="104" text-anchor="middle" font-size="11.5" fill="#475569">Lưu nguyên trạng</text>
+            <text x="87" y="124" text-anchor="middle" font-size="11.5" fill="#475569">theo từng ngày</text>
+            <text x="87" y="156" text-anchor="middle" font-size="11" fill="#0e7490">src/ingestion</text>
+
+            <line x1="165" y1="105" x2="195" y2="105" stroke="#0e7490" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="200" y="30" width="165" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="282" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">2. Apache Spark</text>
+            <text x="282" y="84" text-anchor="middle" font-size="11.5" fill="#475569">Làm sạch &amp; Geofence</text>
+            <text x="282" y="104" text-anchor="middle" font-size="11.5" fill="#475569">Window Functions</text>
+            <text x="282" y="124" text-anchor="middle" font-size="11.5" fill="#475569">Lưu Parquet phân vùng</text>
+            <text x="282" y="156" text-anchor="middle" font-size="11" fill="#0e7490">src/processing</text>
+
+            <line x1="365" y1="105" x2="395" y2="105" stroke="#0e7490" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="400" y="30" width="155" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="477" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">3. Spark MLlib</text>
+            <text x="477" y="84" text-anchor="middle" font-size="11.5" fill="#475569">Phân cụm K-Means</text>
+            <text x="477" y="104" text-anchor="middle" font-size="11.5" fill="#475569">Hồi quy thời gian chờ</text>
+            <text x="477" y="124" text-anchor="middle" font-size="11.5" fill="#475569">&amp; chuyển cảng</text>
+            <text x="477" y="156" text-anchor="middle" font-size="11" fill="#0e7490">src/modeling</text>
+
+            <line x1="555" y1="105" x2="585" y2="105" stroke="#0e7490" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="590" y="30" width="155" height="150" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="1.5"/>
+            <text x="667" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">4. Tối ưu &amp; Mô phỏng</text>
+            <text x="667" y="84" text-anchor="middle" font-size="11.5" fill="#164e63">Chờ vs. Chuyển cảng</text>
+            <text x="667" y="104" text-anchor="middle" font-size="11.5" fill="#164e63">Ràng buộc công suất</text>
+            <text x="667" y="124" text-anchor="middle" font-size="11.5" fill="#164e63">Đo số lô hàng trễ</text>
+            <text x="667" y="156" text-anchor="middle" font-size="11" fill="#0e7490">src/simulation</text>
+
+            <line x1="745" y1="105" x2="775" y2="105" stroke="#0e7490" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="780" y="30" width="130" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="845" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">5. Trực quan</text>
+            <text x="845" y="84" text-anchor="middle" font-size="11.5" fill="#475569">Quỹ đạo tàu</text>
+            <text x="845" y="104" text-anchor="middle" font-size="11.5" fill="#475569">So sánh KPI</text>
+            <text x="845" y="124" text-anchor="middle" font-size="11.5" fill="#475569">Báo cáo &amp; Slide</text>
+            <text x="845" y="156" text-anchor="middle" font-size="11" fill="#0e7490">src/visualization</text>
+          </svg>
+        </div>
+
+        <p>Kiến trúc xử lý sử dụng Apache Spark chạy theo mô hình phân tán gồm nút điều phối (driver) và các nút thực thi (executors) đọc ghi trực tiếp trên HDFS. Hệ thống đẩy các điều kiện lọc tọa độ và loại tàu xuống bước đọc dữ liệu đầu tiên để giảm lượng dữ liệu trao đổi qua mạng, dùng cơ chế truyền phát (broadcast join) cho bảng đa giác vùng địa lý kích thước nhỏ, lưu đệm trong bộ nhớ các bảng trung gian dùng lặp lại nhiều lần và kiểm soát hiện tượng lệch phân bố dữ liệu khi có những tàu neo đậu lâu phát tín hiệu dày đặc.</p>
+      </section>
+
+      <section id="toi-uu" class="section">
+        <div class="section-eyebrow">Phần 5</div>
+        <h2>Bài toán tối ưu, đầu vào, đầu ra và biểu diễn mô hình tổng quát</h2>
+        <p>Bài toán tối ưu đặt ra tại <code>src/simulation</code> nhằm giải quyết quyết định điều phối cho tập các tàu hàng đang hướng về cảng Baltimore trong giai đoạn luồng bị hạn chế lưu thông. Mục tiêu là lựa chọn tập tàu được phép chuyển sang cảng thay thế sao cho không vượt quá năng lực tiếp nhận giới hạn của cảng thay thế, đồng thời giảm thiểu tối đa số lượng lô hàng bị giao trễ.</p>
+
+        <h3>Đầu vào và đầu ra của mô hình</h3>
+        <p>Đầu vào của mô hình gồm ba nhóm thông tin: tập các tàu hàng V = {1, 2, ..., n} thu được từ kết quả phân tích AIS (mỗi tàu i mang theo thời điểm đến dự kiến a<sub>i</sub>, hạn chót giao hàng d<sub>i</sub>, số lượng lô hàng w<sub>i</sub>, thời gian dự kiến hoàn thành nếu chờ qua luồng Baltimore T<sup>wait</sup><sub>i</sub> và thời gian dự kiến hoàn thành nếu chuyển sang cảng thay thế T<sup>divert</sup><sub>i</sub>); các tham số năng lực hệ thống gồm công suất thông qua của luồng Baltimore C<sub>baltimore</sub> và năng lực tiếp nhận tối đa của cảng thay thế C<sub>alt</sub>; cùng hàm chi phí gắn với việc giao trễ từng lô hàng.</p>
+        <p>Đầu ra của mô hình gồm quyết định điều phối nhị phân x<sub>i</sub> &isin; {0, 1} cho từng tàu (x<sub>i</sub> = 0 là chờ qua luồng Baltimore, x<sub>i</sub> = 1 là chuyển sang cảng thay thế), thứ tự ưu tiên phục vụ theo từng khung thời gian, cùng các chỉ số đánh giá gồm tổng số lô hàng giao trễ, tổng thời gian trễ và mức giảm thiểu trễ hạn khi so sánh giữa chiến lược tối ưu với kịch bản cơ sở.</p>
+
+        <h3>Biểu diễn toán học tổng quát</h3>
+        <p>Với mỗi tàu i &isin; V, thời điểm hoàn thành thực tế f<sub>i</sub> phụ thuộc vào lựa chọn x<sub>i</sub> và trạng thái hàng đợi tại cảng tương ứng:</p>
+        <div class="math-block">
+          f<sub>i</sub> = (1 &minus; x<sub>i</sub>) &middot; (a<sub>i</sub> + T<sup>wait</sup><sub>i</sub>) + x<sub>i</sub> &middot; (a<sub>i</sub> + T<sup>divert</sup><sub>i</sub>)
+          <div class="math-caption">Phương trình xác định thời điểm hoàn thành thực tế của tàu i</div>
+        </div>
+
+        <p>Biến chỉ báo trễ hạn y<sub>i</sub> &isin; {0, 1} nhận giá trị 1 nếu tàu i hoàn thành sau hạn chót giao hàng (f<sub>i</sub> &gt; d<sub>i</sub>) và nhận giá trị 0 trong trường hợp ngược lại. Hàm mục tiêu của mô hình là cực tiểu hóa tổng số lô hàng giao trễ trên toàn tập tàu:</p>
+        <div class="math-block">
+          min<sub>x</sub> &sum;<sub>i&isin;V</sub> w<sub>i</sub> &middot; y<sub>i</sub>
+          <div class="math-caption">Hàm mục tiêu cực tiểu hóa tổng số lô hàng giao trễ</div>
+        </div>
+
+        <p>Bài toán chịu sự chi phối của ràng buộc năng lực tiếp nhận tại cảng thay thế, bảo đảm tổng số tàu được chuyển hướng trong mỗi cửa sổ thời gian t không vượt quá ngưỡng cho phép C<sub>alt</sub>(t):</p>
+        <div class="math-block">
+          &sum;<sub>i&isin;V<sub>t</sub></sub> x<sub>i</sub> &le; C<sub>alt</sub>(t), &forall; t
+          <div class="math-caption">Ràng buộc năng lực tiếp nhận tối đa tại cảng thay thế trong từng cửa sổ thời gian</div>
+        </div>
+
+        <p>Tương tự, dòng tàu lựa chọn ở lại chờ tại Baltimore chịu ràng buộc năng lực thông qua hạn chế của luồng C<sub>baltimore</sub>(t) trong mô phỏng hàng đợi theo thời gian, từ đó quyết định trực tiếp giá trị thời gian chờ T<sup>wait</sup><sub>i</sub> của các tàu xếp hàng phía sau. Bằng cách giải bài toán trên thông qua thuật toán lập lịch theo độ ưu tiên lợi ích chuyển cảng (hoặc tối ưu tuyến tính nguyên hỗn hợp trên từng cửa sổ thời gian) và chạy kiểm chứng trên bộ mô phỏng sự kiện rời rạc, hệ thống cho phép đo lường trực tiếp số lô hàng giao trễ được cắt giảm trong từng kịch bản năng lực tiếp nhận khác nhau.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
