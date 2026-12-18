@@ -2,7 +2,7 @@
 
 import json
 import os
-from datetime import date
+from datetime import date, datetime, timedelta
 from typing import Any
 
 import duckdb
@@ -15,6 +15,7 @@ from src.simulation.diversion import VesselOrder, run_diversion_comparison
 app = FastAPI(title="Baltimore AIS Big Data Dashboard")
 STATIC_INDEX = os.path.join(os.path.dirname(__file__), "static", "index.html")
 PARQUET_DIR = "data/interim/parquet_31d"
+FEED_GAPS = "data/simulation/quality/feed_gaps_31d.json"
 FIGURES = {"engines": "duckdb_vs_spark_ver1.html", "improvement": "spark_improvement_ver1.html", "nosql": "nosql_vs_parquet_ver1.html"}
 # An empty zone means the whole study area.
 IN_SCOPE = "event_date = ?::DATE AND (? = '' OR zone_id = ?)"
@@ -50,12 +51,24 @@ def api_options() -> dict:
     return {"days": days, "zones": _load_cfg()["zones"]}
 
 
+def missing_minutes(day: date) -> list[int]:
+    """Minutes of each hour (UTC) that fall in a gap of the NOAA feed. Only the gaps over 60 minutes listed by feed_gaps.py are known."""
+    with open(FEED_GAPS, "r", encoding="utf-8") as fh:
+        gaps = [(datetime.fromisoformat(g["start"]), datetime.fromisoformat(g["end"])) for g in json.load(fh)["gaps"]]
+    starts = [datetime.fromisoformat(str(day)) + timedelta(hours=h) for h in range(24)]
+    return [round(sum(max(0.0, (min(b, s + timedelta(hours=1)) - max(a, s)).total_seconds()) for a, b in gaps) / 60) for s in starts]
+
+
 @app.get("/api/hours")
 def api_hours(day: date, zone: str = "") -> list[dict]:
-    """Distinct cargo vessels with at least one AIS point in the zone, for each of the 24 hours (UTC)."""
+    """Distinct cargo vessels with at least one AIS point in the zone, for each of the 24 hours (UTC).
+
+    missing_minutes above 0 means the source has no data for part of the hour, so a low or zero count is not a real drop in traffic.
+    """
     rows = query(f"SELECT hour(event_ts) AS h, count(DISTINCT mmsi) AS n FROM {{clean}} WHERE {IN_SCOPE} GROUP BY 1", [str(day), zone, zone])
     found = {r["h"]: r["n"] for r in rows}
-    return [{"hour": h, "vessels": found.get(h, 0)} for h in range(24)]
+    missing = missing_minutes(day)
+    return [{"hour": h, "vessels": found.get(h, 0), "missing_minutes": missing[h]} for h in range(24)]
 
 
 @app.get("/api/vessels")
@@ -77,6 +90,45 @@ def api_track(day: date, mmsi: str) -> dict:
                   "WHERE event_type = 'stop' AND mmsi = ? AND stop_start < ?::DATE + INTERVAL 1 DAY AND stop_end >= ?::DATE ORDER BY stop_start",
                   [mmsi, str(day), str(day)])
     return {"points": points, "stops": stops}
+
+
+@app.get("/api/map/positions")
+def api_map_positions(day: date) -> list[dict]:
+    """Last point of each vessel in every 10-minute step of the day (step 0 = 00:00 to 00:09), as [step, lon, lat, sog]."""
+    return query("""WITH p AS (SELECT *, (hour(event_ts) * 60 + minute(event_ts)) // 10 AS step FROM {clean} WHERE event_date = ?::DATE),
+        s AS (SELECT mmsi, step, any_value(vessel_name) AS name, max(length) AS length, round(arg_max(longitude, event_ts), 4) AS lon,
+                     round(arg_max(latitude, event_ts), 4) AS lat, arg_max(sog, event_ts) AS sog FROM p GROUP BY mmsi, step)
+        SELECT mmsi, any_value(name) AS name, max(length) AS length, list([step, lon, lat, sog] ORDER BY step) AS points
+        FROM s GROUP BY mmsi ORDER BY name, mmsi""", [str(day)])
+
+
+@app.get("/api/map/density")
+def api_map_density(day: date | None = None) -> list[dict]:
+    """Distinct moving vessels per 0.01 degree cell. Points under 10 minutes apart are joined by a straight line, so fast ships leave no holes;
+    pairs that need over 30 knots are position errors and are not joined."""
+    d = str(day) if day else None
+    return query("""WITH p AS (SELECT mmsi, longitude AS x, latitude AS y, sog, event_ts AS t, lead(longitude) OVER w AS nx, lead(latitude) OVER w AS ny,
+                                      lead(event_ts) OVER w AS nt FROM {clean} WHERE ?::DATE IS NULL OR event_date = ?::DATE WINDOW w AS (PARTITION BY mmsi ORDER BY event_ts))
+        SELECT floor((x + (nx - x) * k / 4) * 100)::INT AS x, floor((y + (ny - y) * k / 4) * 100)::INT AS y, count(DISTINCT mmsi) AS n
+        FROM p, range(4) r(k) WHERE sog > 1 AND nt - t < INTERVAL 10 MINUTE
+          AND 60 * sqrt((ny - y) ** 2 + ((nx - x) * 0.79) ** 2) <= 30 * epoch(nt - t) / 3600 GROUP BY 1, 2""", [d, d])
+
+
+@app.get("/api/map/flows")
+def api_map_flows(day: date | None = None) -> list[dict]:
+    """Trips between two configured zones, counted on arrival. Time outside the zones is skipped, but silence over 6 hours ends the trip.
+
+    Jumps faster than 30 knots are position errors (one vessel "sails" from Baltimore to Virginia in 1.5 minutes) and are dropped.
+    """
+    d = str(day) if day else None
+    return query("""WITH p AS (SELECT mmsi, event_ts AS t, event_date, zone_id AS z, longitude AS x, latitude AS y,
+                                      event_ts - lag(event_ts) OVER (PARTITION BY mmsi ORDER BY event_ts) AS gap FROM {clean}),
+        v AS (SELECT *, sum(coalesce(gap > INTERVAL 6 HOUR, false)::INT) OVER (PARTITION BY mmsi ORDER BY t) AS visit FROM p),
+        n AS (SELECT *, lag(z) OVER w AS pz, epoch(t - lag(t) OVER w) / 3600 AS hours,
+                     60 * sqrt((y - lag(y) OVER w) ** 2 + ((x - lag(x) OVER w) * 0.79) ** 2) AS miles
+              FROM v WHERE z <> 'offshore' WINDOW w AS (PARTITION BY mmsi, visit ORDER BY t))
+        SELECT pz AS origin, z AS target, count(*) AS trips, count(DISTINCT mmsi) AS vessels FROM n
+        WHERE pz <> z AND miles <= 30 * hours AND (?::DATE IS NULL OR event_date = ?::DATE) GROUP BY 1, 2 ORDER BY trips DESC, 1, 2""", [d, d])
 
 
 @app.get("/figures/{name}")

@@ -109,7 +109,7 @@ def main() -> None:
     head = "".join(f"<th>{h}</th>" for h in ("Tập", "Triệu dòng", "Spark 1", "Spark 2", "Spark 3", "DuckDB CSV", "Spark 3 / DuckDB", "Spark 3 toàn quy trình", "DuckDB tệp nén", "Spark 3 / DuckDB"))
     page = f"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DuckDB và Spark theo số dòng đầu vào</title><style>{CSS}</style></head>
 <body><div class="viz-root"><div class="wrap"><h1>Đến 222 triệu dòng, DuckDB trên một máy vẫn nhanh hơn Spark</h1>
-<p>Thời gian chạy (giây) theo số dòng đầu vào (triệu dòng), hai trục log. Cùng một laptop; DuckDB và Spark 3 executor cùng 6 nhân và 4,5 GB RAM cho phần xử lý. Đầu ra hai bên giống nhau ở mọi lượt.</p>
+<p>Thời gian chạy (giây) theo số dòng đầu vào (triệu dòng), hai trục log. Cùng một laptop; DuckDB và Spark 3 executor cùng dùng 6 nhân. DuckDB chạy trong container giới hạn 4,5 GiB RAM với memory_limit=3GB; Spark có 3 × 1.536 MiB bộ nhớ heap cho executor, chưa tính driver và HDFS. Đầu ra hai bên giống nhau ở mọi lượt.</p>
 <div class="panels">{etl}{whole}</div><h2>Trung vị ba lượt đo (giây)</h2><div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></div><div id="tip" role="status"></div></div><script>{JS}</script></body></html>"""
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:

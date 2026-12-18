@@ -18,7 +18,7 @@
 - `src/modeling/parquet_baseline.py` — Chạy hai truy vấn trên HDFS Parquet bằng một phiên Spark ấm.
 - `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95; đo cả DuckDB đọc thẳng Parquet.
 - `src/simulation/diversion.py` — Mô phỏng quyết định chờ Baltimore hoặc chuyển Virginia với giao diện thuật toán tối ưu mở.
-- `src/visualization/server.py` & `static/index.html` — Dashboard FastAPI + Plotly.js (cổng 8501): chọn ngày và vùng, xem số tàu hàng theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và lần dừng. Đọc thẳng `data/interim/parquet_31d` bằng DuckDB.
+- `src/visualization/server.py` & `static/index.html` — Dashboard FastAPI + Plotly.js (cổng 8501): chọn ngày và vùng, xem số tàu hàng theo giờ, giờ thiếu dữ liệu nguồn được tô nền và ghi rõ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và lần dừng. Tab Bản đồ luồng tàu phát lại vị trí tàu theo giờ, tô tuyến tàu hay đi và đếm lượt đi giữa các vùng (nền bản đồ cần Internet). Đọc thẳng `data/interim/parquet_31d` bằng DuckDB.
 - `src/visualization/plot_*.py` & `build_report.py` — Vẽ các biểu đồ trong `docs/figures/` và dựng báo cáo HTML từ Markdown.
 - `scripts/` — Script PowerShell chạy các đợt đo: `run_spark_benchmark.ps1`, `run_duckdb_benchmark.ps1`, `run_spark_improvement.ps1`, `run_nosql_benchmark.ps1`.
 - `docs/report/` — Báo cáo. Đọc `baltimore_ais_full_report_ver1` để xem toàn bộ công việc, kết quả và biểu đồ; các tệp `_ver2` trình bày riêng từng phần. Các tệp `_ver1` giữ lại để tra cứu, số liệu đã cũ.
@@ -74,7 +74,8 @@ docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app
 
 # 3. Chạy Spark ETL và benchmark 1, 2, 3 executor
 .\scripts\run_spark_benchmark.ps1 -Subset 7d -MeasuredRuns 3
-# Bước 4 cần đầu ra 31 ngày: nạp subset 31d lên HDFS rồi chạy
+# Bước 4 cần đầu ra 31 ngày: nạp đủ 31 ngày lên HDFS (cần có sẵn 31 tệp trong data/raw/) rồi chạy bản cải tiến
+docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app python src/ingestion/upload_hdfs.py --subset 31d
 .\scripts\run_spark_improvement.ps1 -Subset "31d" -MeasuredRuns 3
 
 # 4. Khởi động MongoDB, Cassandra và chạy benchmark NoSQL
@@ -122,7 +123,13 @@ docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app
 ```
 Script nhận `-Subset` là `1d`, `3d`, `7d`, `31d`, và cần nạp đúng tập con tương ứng lên HDFS ở bước 2 trước. Chạy nhiều tập một lần thì phải có dấu nháy: `-Subset "1d","3d","7d","31d"`. Nếu bị gián đoạn, thêm `-Resume` để bỏ qua các lượt đã xong. Script tự tắt MongoDB và Cassandra khi đo rồi bật lại. Log và số đo của từng lượt nằm ở `data/simulation/runs/<run_id>/`, bảng tổng hợp ở `data/simulation/runs/index.csv`.
 
-Đối chứng máy đơn bằng DuckDB, cùng 6 nhân và 4,5 GB RAM như Spark 3 executor. Cần có sẵn đầu ra `<tập>_e3` của Spark để đối chiếu, và khoảng 23 GB đĩa trống cho CSV giải nén trong volume `ais_duckdb_work`:
+Đối chứng máy đơn bằng DuckDB, cùng 6 nhân với Spark 3 executor. Cần có sẵn đầu ra `<tập>_e3` của Spark để đối chiếu, và khoảng 23 GB đĩa trống cho CSV giải nén trong volume `ais_duckdb_work`.
+
+| Bên | Giới hạn RAM khi đo |
+| :--- | :--- |
+| DuckDB | Container giới hạn 4,5 GiB (`--memory 4608m`, không thêm swap); trong đó DuckDB đặt `memory_limit=3GB` |
+| Spark | 3 executor, mỗi executor 1.536 MiB bộ nhớ heap (`executor_memory` trong `configs/pipeline.json`), tổng 4,5 GiB. Driver và HDFS nằm ngoài mức này |
+
 ```powershell
 .\scripts\run_duckdb_benchmark.ps1 -Subset "1d","3d","7d","31d" -MeasuredRuns 3
 python src/visualization/plot_engines.py

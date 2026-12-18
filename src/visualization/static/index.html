@@ -30,6 +30,26 @@
     td.num, th.num { text-align: right; }
     td button { background: none; border: 0; padding: 0; font: inherit; color: #1660b0; text-decoration: underline; cursor: pointer; text-align: left; }
     tr.sel { background: var(--soft); }
+    #map-chart { height: 620px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; }
+    .map-side { min-width: 0; }
+    .map-side .scroll { max-height: 430px; }
+    @media (max-width: 900px) { .map-grid { grid-template-columns: minmax(0, 1fr); } #map-chart { height: 440px; } }
+    .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid #bbb; border-radius: 6px; overflow: hidden; }
+    .seg button { border: 0; border-right: 1px solid #bbb; background: #fff; color: var(--ink); font: inherit; padding: 8px 14px; cursor: pointer; }
+    .seg button:last-child { border-right: 0; }
+    .seg button[aria-pressed=true] { background: #1660b0; color: #fff; }
+    button.main { font: inherit; padding: 8px 18px; border: 0; border-radius: 6px; background: #1660b0; color: #fff; cursor: pointer; min-width: 112px; }
+    button.plain { font: inherit; padding: 5px 10px; border: 1px solid #bbb; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 12px 0 4px; }
+    .player .time { font-size: 22px; font-variant-numeric: tabular-nums; min-width: 64px; }
+    .track { flex: 1 1 260px; } .track input { width: 100%; margin: 0; display: block; }
+    #map-gaps { height: 6px; margin: 4px 8px 0; background: #cfe0f5; border-radius: 3px; overflow: hidden; }
+    .note { background: #fdf1e7; color: var(--ink); border-left: 3px solid var(--orange); padding: 8px 12px; }
+    .keys { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 13px; margin: 8px 0 12px; }
+    .keys i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; } .keys i.sq { border-radius: 2px; margin-right: 0; width: 22px; }
+    [hidden] { display: none !important; }
     iframe { width: 100%; border: 0; display: block; height: 700px; }
     iframe.mid { height: 900px; } iframe.tall { height: 1100px; }
   </style>
@@ -40,6 +60,7 @@
     <p>Dữ liệu AIS tháng 01/2024, vùng Baltimore – Virginia, chỉ tàu hàng (vessel_type 70–79). Giờ UTC.</p>
     <nav>
       <button class="active" data-tab="traffic">Tàu hàng theo giờ</button>
+      <button data-tab="flow">Bản đồ luồng tàu</button>
       <button data-tab="spark">Hiệu năng Spark và DuckDB</button>
       <button data-tab="nosql">NoSQL và Parquet</button>
       <button data-tab="sim">Mô phỏng chuyển cảng</button>
@@ -54,6 +75,7 @@
       </div>
       <h2 id="hours-title"></h2>
       <p>Số tàu khác nhau có ít nhất một điểm AIS trong vùng ở giờ đó. Bấm một cột để xem danh sách tàu.</p>
+      <p class="note" id="hours-note" hidden></p>
       <div id="hours-chart" style="height:280px"></div>
       <div class="split">
         <div>
@@ -68,6 +90,44 @@
           <h2>Các lần dừng từ 15 phút</h2>
           <p>Suy ra từ tốc độ AIS không quá 1 hải lý/giờ, không phải xác nhận tàu neo hay cập bến.</p>
           <div class="scroll" id="stop-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow" class="panel">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Chọn nội dung bản đồ">
+          <button data-view="ships" aria-pressed="true">Tàu di chuyển theo giờ</button>
+          <button data-view="density" aria-pressed="false">Tuyến tàu hay đi</button>
+          <button data-view="flows" aria-pressed="false">Lượt đi giữa các vùng</button>
+        </div>
+        <label>Ngày <input type="date" id="map-day"></label>
+        <label id="map-month-box" hidden><span>Phạm vi</span><select id="map-scope"><option value="day">Ngày đã chọn</option><option value="month">Cả tháng 01/2024</option></select></label>
+        <div class="seg" role="group" aria-label="Phóng tới khu vực">
+          <button data-zoom="all">Toàn khu vực</button><button data-zoom="baltimore">Baltimore</button><button data-zoom="virginia">Virginia</button>
+        </div>
+      </div>
+      <h2 id="map-title" aria-live="polite"></h2>
+      <p id="map-help"></p>
+      <div class="map-grid">
+        <div>
+          <div id="map-chart"></div>
+          <div id="map-player">
+            <div class="player">
+              <button class="main" id="map-play">▶ Phát</button>
+              <span class="time" id="map-time"></span>
+              <div class="track"><input type="range" id="map-step" min="0" max="143" value="72" aria-label="Thời điểm trong ngày, giờ UTC"><div id="map-gaps" title="Đoạn màu cam: nguồn dữ liệu không có điểm nào"></div></div>
+              <label>Tốc độ <select id="map-speed"><option value="400">Chậm</option><option value="200" selected>Vừa</option><option value="80">Nhanh</option></select></label>
+            </div>
+            <p class="note" id="map-note" hidden>Nguồn dữ liệu NOAA trống ở thời điểm này. Tàu biến mất khỏi bản đồ không có nghĩa là đã rời đi.</p>
+          </div>
+          <div class="keys" id="map-keys"></div>
+        </div>
+        <div class="map-side">
+          <div id="map-picked" hidden><h2 id="map-picked-name"></h2><p id="map-picked-info"></p><p><button class="plain" id="map-clear">Bỏ chọn tàu</button></p></div>
+          <h2 id="map-list-title"></h2>
+          <p id="map-list-help"></p>
+          <div class="scroll" id="map-list"></div>
         </div>
       </div>
     </section>
@@ -137,9 +197,17 @@
       const peak = rows.reduce((a, b) => b.vessels > a.vessels ? b : a);
       $('hours-title').textContent = peak.vessels ? `${zoneName(zone)}: đông nhất lúc ${hh(peak.hour)} với ${peak.vessels} tàu hàng` : `${zoneName(zone)}: không có tàu hàng trong ngày này`;
       hour = peak.hour;
-      await Plotly.react('hours-chart', [{ type: 'bar', x: rows.map(r => r.hour), y: rows.map(r => r.vessels), text: rows.map(r => r.vessels), textposition: 'outside', cliponaxis: false,
-        hovertemplate: '%{x}:00, %{y} tàu<extra></extra>', marker: { color: colors() } }],
-        { ...LAYOUT, bargap: 0.25, xaxis: { title: 'Giờ (UTC)', dtick: 1, fixedrange: true }, yaxis: { title: 'Số tàu hàng', rangemode: 'tozero', gridcolor: '#e6e6e6', fixedrange: true } }, CONFIG);
+      // Hours touched by a gap in the source get a shaded band; neighbouring hours share one label.
+      const gaps = rows.filter(r => r.missing_minutes), runs = gaps.filter(r => !rows[r.hour - 1]?.missing_minutes).map(r => {
+        let end = r.hour; while (rows[end + 1]?.missing_minutes) end++; return [r.hour, end]; });
+      $('hours-note').hidden = !gaps.length;
+      $('hours-note').textContent = `Thiếu dữ liệu AIS: nguồn NOAA trống ${gaps.map(r => `${r.missing_minutes} phút trong giờ ${hh(r.hour)}`).join(', ')}. Số tàu ở các giờ này có thể thấp hơn thực tế, và 0 không có nghĩa là cảng vắng.`;
+      await Plotly.react('hours-chart', [{ type: 'bar', x: rows.map(r => r.hour), y: rows.map(r => r.vessels), text: rows.map(r => r.missing_minutes && !r.vessels ? '' : r.vessels), textposition: 'outside', cliponaxis: false,
+        customdata: rows.map(r => r.missing_minutes ? `<br>Thiếu ${r.missing_minutes} phút dữ liệu AIS` : ''), hovertemplate: '%{x}:00, %{y} tàu%{customdata}<extra></extra>', marker: { color: colors() } }],
+        { ...LAYOUT, bargap: 0.25,
+          shapes: runs.map(([a, b]) => ({ type: 'rect', xref: 'x', yref: 'paper', x0: a - 0.5, x1: b + 0.5, y0: 0, y1: 1, fillcolor: '#fbe3d2', line: { width: 0 }, layer: 'below' })),
+          annotations: runs.map(([a, b]) => ({ xref: 'x', yref: 'paper', x: (a + b) / 2, y: 1, yanchor: 'bottom', showarrow: false, text: 'Thiếu dữ liệu AIS', font: { size: 12, color: '#191919' } })),
+          margin: { ...LAYOUT.margin, t: 24 }, xaxis: { title: 'Giờ (UTC)', dtick: 1, fixedrange: true }, yaxis: { title: 'Số tàu hàng', rangemode: 'tozero', gridcolor: '#e6e6e6', fixedrange: true } }, CONFIG);
       $('hours-chart').removeAllListeners('plotly_click');
       $('hours-chart').on('plotly_click', e => { hour = e.points[0].x; Plotly.restyle('hours-chart', { 'marker.color': [colors()] }); loadVessels(); });
       await loadVessels();
@@ -181,6 +249,185 @@
         d.stops.map(s => ({ ...s, zone: zoneName(s.zone_id) })), 'Không có lần dừng nào trong ngày.');
     }
 
+    // --- Map tab: three views (ships, density, flows) on one map -----------------------------------------------------
+    const AREAS = { all: [38.1, -76.2, 6.7], baltimore: [39.04, -76.42, 8.9], virginia: [36.98, -76.12, 9] };
+    const SHADES = ['#c6dbf2', '#8db8e6', '#4f8fd6', '#1f63ad', '#0b3364'];
+    const HOLD = 3;  // keep a ship on the map for up to 30 minutes without a new point
+    const clock = s => `${String(Math.floor(s / 6)).padStart(2, '0')}:${s % 6}0`;
+    const viDay = d => d.split('-').reverse().join('/');
+    const knots = v => v == null ? 'không rõ tốc độ' : `${v.toLocaleString('vi-VN')} hải lý/giờ`;
+    const M = { view: 'ships', area: 'all', ships: [], empty: new Set(), picked: null, track: null, timer: null, flow: null, ticket: 0, data: [] };
+
+    const zoneTrace = () => ({ type: 'scattermap', mode: 'lines', hoverinfo: 'skip', line: { color: '#555', width: 1.2 },
+      lon: zoneBoxes.flatMap(z => [z.lon_min, z.lon_max, z.lon_max, z.lon_min, z.lon_min, null]), lat: zoneBoxes.flatMap(z => [z.lat_min, z.lat_min, z.lat_max, z.lat_max, z.lat_min, null]) });
+    // Plotly 2.35 fails on a text-only map trace, hence the invisible markers.
+    const zoneNames = () => ({ type: 'scattermap', mode: 'markers+text', marker: { size: 1, opacity: 0 }, hoverinfo: 'skip', text: zoneBoxes.map(z => zoneName(z.zone_id)), textposition: 'middle right', textfont: { size: 12, color: '#191919' },
+      lon: zoneBoxes.map(z => z.lon_max), lat: zoneBoxes.map(z => (z.lat_min + z.lat_max) / 2) });
+
+    function drawMap(traces) {
+      const [lat, lon, zoom] = AREAS[M.area];
+      return Plotly.react('map-chart', [...traces, zoneTrace(), zoneNames()], { ...LAYOUT, margin: { l: 0, r: 0, t: 0, b: 0 }, hovermode: 'closest', uirevision: M.area,
+        map: { style: 'carto-positron', center: { lat, lon }, zoom: zoom - (innerWidth < 900 ? 0.6 : 0), uirevision: M.area } }, { ...CONFIG, scrollZoom: true });
+    }
+
+    // Latest point of every ship at a step, at most HOLD steps old.
+    function shipsAt(step) {
+      return M.ships.flatMap(s => {
+        const p = s.points.findLast(q => q[0] <= step);
+        return p && step - p[0] <= HOLD ? [{ ...s, lon: p[1], lat: p[2], sog: p[3], moving: p[3] > 1 }] : [];
+      });
+    }
+
+    let drawing = false;
+    async function drawShips(withList = true) {
+      const step = +$('map-step').value, now = shipsAt(step), moving = now.filter(s => s.moving).length, t = M.track;
+      $('map-time').textContent = clock(step);
+      $('map-step').setAttribute('aria-valuetext', clock(step));
+      $('map-note').hidden = !M.empty.has(step);
+      $('map-title').textContent = `${viDay($('map-day').value)} lúc ${clock(step)} UTC: ${now.length} tàu hàng, ${moving} đang chạy, ${now.length - moving} gần như đứng yên`;
+      const me = now.find(s => s.mmsi === M.picked), any = M.ships.find(s => s.mmsi === M.picked);
+      $('map-picked').hidden = !any;
+      if (any) {
+        $('map-picked-name').textContent = any.name || any.mmsi;
+        $('map-picked-info').textContent = [any.length ? `Dài ${any.length} m` : null, me ? (me.moving ? `đang chạy ${knots(me.sog)}` : 'gần như đứng yên') : 'không có tín hiệu lúc này',
+          t ? (t.stops.length ? `${t.stops.length} lần dừng liên quan ngày này` : 'không dừng trong ngày') : null].filter(Boolean).join(', ') + '.';
+      }
+      if (withList) table($('map-list'), [{ key: 'name', label: 'Tên tàu', click: r => pickShip(r.mmsi) }, { key: 'state', label: 'Tốc độ (hải lý/giờ)' }],
+        [...now].sort((a, b) => b.moving - a.moving || (a.name || '').localeCompare(b.name || '')).map(s => ({ ...s, state: s.moving ? s.sog.toLocaleString('vi-VN') : 'đứng yên' })), 'Không có tàu nào ở thời điểm này.');
+      document.querySelectorAll('#map-list tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.mmsi === M.picked));
+      if (drawing) return;  // playing faster than the map can draw: skip the frame
+      drawing = true;
+      try {
+        const pts = t ? t.points : [], stops = t ? t.stops : [];
+        await drawMap([
+          { type: 'scattermap', mode: 'lines', lon: pts.map(p => p.lon), lat: pts.map(p => p.lat), line: { color: '#191919', width: 2.5 }, hoverinfo: 'skip' },
+          { type: 'scattermap', mode: 'markers', lon: stops.map(s => s.lon), lat: stops.map(s => s.lat), marker: { size: 20, color: '#f47230', opacity: 0.35 },
+            text: stops.map(s => `Dừng ${(s.minutes / 60).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} giờ<br>từ ${s.start}`), hovertemplate: '%{text}<extra></extra>' },
+          { type: 'scattermap', mode: 'markers', lon: now.map(s => s.lon), lat: now.map(s => s.lat), customdata: now.map(s => s.mmsi),
+            marker: { size: now.map(s => s.mmsi === M.picked ? 17 : 10), color: now.map(s => s.moving ? '#257de0' : '#f47230'), opacity: 0.9 },
+            text: now.map(s => `${esc(s.name || s.mmsi)}<br>${s.moving ? knots(s.sog) : 'gần như đứng yên'}`), hovertemplate: '%{text}<extra></extra>' }]);
+      } finally { drawing = false; }
+    }
+    const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));  // Plotly reads hover text as simple HTML
+
+    async function pickShip(id) {
+      M.picked = id; M.track = null;
+      if (!id) return drawShips();
+      const day = $('map-day').value, d = await get('/api/track', { day, mmsi: id });
+      if (M.picked !== id || $('map-day').value !== day || M.view !== 'ships') return;
+      M.track = d;
+      drawShips();
+    }
+
+    function stopPlay() { clearInterval(M.timer); M.timer = null; $('map-play').textContent = '▶ Phát'; }
+    function startPlay() {
+      clearInterval(M.timer);
+      if (+$('map-step').value >= 143) $('map-step').value = 0;
+      $('map-play').textContent = '❚❚ Dừng';
+      M.timer = setInterval(() => {
+        const s = +$('map-step').value + 1;
+        if (s > 143) { stopPlay(); drawShips(); return; }
+        $('map-step').value = s;
+        drawShips(s % 6 === 0);  // rebuild the list once per hour so it stays readable while playing
+      }, +$('map-speed').value);
+    }
+
+    function keys(items) {
+      $('map-keys').replaceChildren(...items.map(([color, label, square]) => {
+        const s = document.createElement('span'), i = document.createElement('i');
+        i.style.background = color; if (square) i.className = 'sq';
+        s.append(i, ' ' + label); return s;
+      }));
+    }
+
+    async function loadMap() {
+      stopPlay();
+      const mine = ++M.ticket, day = $('map-day').value, month = $('map-scope').value === 'month', view = M.view;
+      const when = month ? 'Tháng 01/2024' : `Ngày ${viDay(day)}`, params = month ? {} : { day };
+      $('map-player').hidden = view !== 'ships';
+      $('map-month-box').hidden = view === 'ships';
+      $('map-day').disabled = view !== 'ships' && month;
+      if (view !== 'ships') $('map-picked').hidden = true;
+      document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+      $('map-title').textContent = 'Đang tải…';
+      const data = await get(`/api/map/${{ ships: 'positions', density: 'density', flows: 'flows' }[view]}`, view === 'ships' ? { day } : params);
+      if (mine !== M.ticket) return;
+      if (view === 'ships') {
+        M.ships = data;
+        const seen = new Set(data.flatMap(s => s.points.map(p => p[0])));
+        M.empty = new Set(Array.from({ length: 144 }, (_, s) => s).filter(s => !seen.has(s)));
+        $('map-gaps').style.background = `linear-gradient(to right, ${Array.from({ length: 144 }, (_, s) => `${M.empty.has(s) ? '#f47230' : '#cfe0f5'} ${s / 1.44}% ${(s + 1) / 1.44}%`).join(',')})`;
+        $('map-help').textContent = 'Bấm Phát để xem tàu di chuyển trong ngày, hoặc kéo thanh thời gian. Bấm một tàu trên bản đồ hay trong danh sách để hiện đường đi.';
+        $('map-list-title').textContent = 'Tàu đang có mặt';
+        $('map-list-help').textContent = 'Tàu đang chạy xếp trước. Khi phát, danh sách đổi theo từng giờ.';
+        keys([['#257de0', 'Đang chạy (trên 1 hải lý/giờ)'], ['#f47230', 'Gần như đứng yên'], ['#191919', 'Đường đi cả ngày của tàu đã chọn', true], ['#555', 'Khung: các vùng do đề tài đặt', true]]);
+        if (M.picked && !data.some(s => s.mmsi === M.picked)) M.picked = null;
+        await pickShip(M.picked);
+      } else if (view === 'density') {
+        const top = Math.max(1, ...data.map(c => c.n)), cuts = [1, ...[0.1, 0.25, 0.5, 0.75].map(f => Math.ceil(top * f))].filter((v, i, a) => i === 0 || v > a[i - 1]);
+        const level = n => cuts.findLastIndex(c => n >= c), shade = i => SHADES[cuts.length === 1 ? 2 : Math.round(i * 4 / (cuts.length - 1))];
+        const groups = cuts.map((_, i) => data.filter(c => level(c.n) === i));
+        const features = data.map((c, i) => { const [x, y] = [c.x / 100, c.y / 100]; return { type: 'Feature', id: i, properties: {}, geometry: { type: 'Polygon', coordinates: [[[x, y], [x + .01, y], [x + .01, y + .01], [x, y + .01], [x, y]]] } }; });
+        $('map-title').textContent = data.length ? `${when}: đoạn đông nhất có ${top} tàu hàng chạy qua` : `${when}: không có tàu nào đang chạy`;
+        $('map-help').textContent = 'Màu càng đậm thì càng nhiều tàu khác nhau chạy qua. Tàu đứng yên không được tính. Rê chuột để xem số tàu.';
+        $('map-list-title').textContent = 'Cách đọc bản đồ';
+        $('map-list-help').textContent = 'Mỗi ô rộng 0,01 độ, khoảng 1 km. Các dải đậm là tuyến tàu hay đi. Chọn "Cả tháng" để thấy tuyến rõ hơn.';
+        table($('map-list'), [{ key: 'range', label: 'Số tàu trong ô' }, { key: 'cells', label: 'Số ô', num: true }], groups.map((g, i) => ({ range: i === cuts.length - 1 ? `từ ${cuts[i]}` : cuts[i + 1] - 1 === cuts[i] ? `${cuts[i]}` : `${cuts[i]} đến ${cuts[i + 1] - 1}`, cells: g.length })).reverse(), '');
+        keys(cuts.map((c, i) => [shade(i), i === cuts.length - 1 ? `từ ${c} tàu` : cuts[i + 1] - 1 === c ? `${c} tàu` : `${c} đến ${cuts[i + 1] - 1} tàu`, true]));
+        const scale = cuts.flatMap((_, i) => [[i / cuts.length, shade(i)], [(i + 1) / cuts.length, shade(i)]]);
+        await drawMap([{ type: 'choroplethmap', geojson: { type: 'FeatureCollection', features }, locations: data.map((_, i) => i), z: data.map(c => level(c.n)), zmin: -0.5, zmax: cuts.length - 0.5,
+          colorscale: scale, showscale: false, marker: { opacity: 0.8, line: { width: 0 } }, text: data.map(c => `${c.n} tàu chạy qua`), hovertemplate: '%{text}<extra></extra>' }]);
+      } else {
+        M.data = data; M.flow = null;
+        const total = data.reduce((a, f) => a + f.trips, 0), f = data[0];
+        $('map-title').textContent = f ? `${when}: ${total.toLocaleString('vi-VN')} lượt đi, nhiều nhất là ${zoneName(f.origin)} → ${zoneName(f.target)} (${f.trips} lượt)` : `${when}: không có lượt đi nào giữa các vùng`;
+        $('map-help').textContent = 'Đường càng dày thì càng nhiều lượt. Rê chuột vào chấm màu để xem số lượt, bấm một dòng trong bảng để làm nổi tuyến đó. Đường cong chỉ nối hai vùng, không phải đường tàu chạy thật.';
+        $('map-list-title').textContent = 'Số lượt đi theo tuyến';
+        $('map-list-help').textContent = 'Một lượt là khi tàu vào một vùng mới sau khi rời vùng trước, tính vào ngày đến. Một chuyến dài qua nhiều vùng được tính nhiều lượt.';
+        keys([['#257de0', 'Đi lên phía bắc', true], ['#00a383', 'Đi xuống phía nam', true], ['#191919', 'Chấm ở đầu đến của tuyến']]);
+        table($('map-list'), [{ key: 'name', label: 'Từ → đến', click: r => { M.flow = M.flow === r.mmsi ? null : r.mmsi; drawFlows(); } }, { key: 'trips', label: 'Lượt', num: true }, { key: 'vessels', label: 'Số tàu', num: true }],
+          data.map(r => ({ ...r, mmsi: `${r.origin}>${r.target}`, name: `${zoneName(r.origin)} → ${zoneName(r.target)}` })), 'Không có lượt đi nào.');
+        await drawFlows();
+      }
+    }
+
+    function drawFlows() {
+      const mid = id => { const z = zoneBoxes.find(b => b.zone_id === id); return [(z.lon_min + z.lon_max) / 2, (z.lat_min + z.lat_max) / 2]; };
+      const top = Math.max(1, ...M.data.map(f => f.trips));
+      document.querySelectorAll('#map-list tr').forEach(tr => tr.classList.toggle('sel', !!M.flow && tr.dataset.mmsi === M.flow));
+      const traces = M.data.flatMap(f => {
+        const [a, b] = [mid(f.origin), mid(f.target)], id = `${f.origin}>${f.target}`, on = !M.flow || M.flow === id, color = b[1] > a[1] ? '#257de0' : '#00a383';
+        // Bend each direction to its own right-hand side so that the two directions do not overlap.
+        const [dx, dy] = [b[0] - a[0], b[1] - a[1]], c = [(a[0] + b[0]) / 2 + dy * 0.22, (a[1] + b[1]) / 2 - dx * 0.22];
+        const at = t => [0, 1].map(i => (1 - t) ** 2 * a[i] + 2 * t * (1 - t) * c[i] + t * t * b[i]), path = Array.from({ length: 21 }, (_, i) => at(i / 20 * 0.9 + 0.05));
+        const label = `${zoneName(f.origin)} → ${zoneName(f.target)}<br>${f.trips} lượt, ${f.vessels} tàu`, hit = at(0.5), end = path[20];
+        return [{ type: 'scattermap', mode: 'lines', lon: path.map(p => p[0]), lat: path.map(p => p[1]), line: { color, width: 2 + 10 * f.trips / top }, opacity: on ? 0.75 : 0.12, hoverinfo: 'skip' },
+          { type: 'scattermap', mode: 'markers', lon: [hit[0], end[0]], lat: [hit[1], end[1]], marker: { size: [16, 9], color: [color, '#191919'], opacity: on ? 1 : 0.12 }, text: [label, label], hovertemplate: '%{text}<extra></extra>' }];
+      });
+      return drawMap(traces);
+    }
+
+    document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { M.view = b.dataset.view; loadMap(); });
+    document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => {
+      const [lat, lon, zoom] = AREAS[M.area = b.dataset.zoom];
+      Plotly.relayout('map-chart', { 'map.center': { lat, lon }, 'map.zoom': zoom - (innerWidth < 900 ? 0.6 : 0), 'map.uirevision': M.area, uirevision: M.area });
+    });
+    $('map-play').onclick = () => M.timer ? (stopPlay(), drawShips()) : startPlay();
+    $('map-speed').onchange = () => M.timer && startPlay();
+    $('map-step').oninput = () => { stopPlay(); drawShips(); };
+    $('map-day').onchange = () => $('map-day').value && loadMap();
+    $('map-scope').onchange = loadMap;
+    $('map-clear').onclick = () => pickShip(null);
+
+    async function openMap() {
+      if (!M.ready) {
+        M.ready = true;
+        await drawMap([]);
+        $('map-chart').on('plotly_click', e => { const id = e.points[0].customdata; if (M.view === 'ships' && id) pickShip(id); });
+      }
+      loadMap();
+    }
+
     async function loadSim() {
       $('cap-val').textContent = $('cap').value; $('wait-val').textContent = $('wait').value;
       const d = await get('/api/simulation', { virginia_capacity: $('cap').value, baltimore_wait: $('wait').value });
@@ -198,7 +445,9 @@
       document.querySelectorAll('nav button, .panel').forEach(e => e.classList.remove('active'));
       b.classList.add('active'); $(b.dataset.tab).classList.add('active');
       document.querySelectorAll(`#${b.dataset.tab} iframe:not([src])`).forEach(f => f.src = f.dataset.src);
+      stopPlay();
       if (b.dataset.tab === 'sim') loadSim();
+      if (b.dataset.tab === 'flow') openMap();
     });
     $('cap').oninput = $('wait').oninput = loadSim;
     $('day').onchange = $('zone').onchange = loadHours;
@@ -207,6 +456,7 @@
       const o = await get('/api/options');
       zoneBoxes = o.zones;
       $('day').min = o.days[0]; $('day').max = o.days.at(-1); $('day').value = o.days[0];
+      $('map-day').min = o.days[0]; $('map-day').max = o.days.at(-1); $('map-day').value = o.days[0];
       ['baltimore_port', ...o.zones.map(z => z.zone_id).filter(z => z !== 'baltimore_port'), 'offshore', ''].forEach(z => $('zone').add(new Option(zoneName(z), z)));
       await loadHours();
     })();

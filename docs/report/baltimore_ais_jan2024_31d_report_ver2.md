@@ -64,7 +64,7 @@ Bước ghi Parquet có đặc điểm khác: trung vị tỷ lệ dùng CPU c�
 
 ## 4. Đối chứng trên máy đơn bằng DuckDB
 
-DuckDB 1.5.6 chạy cùng quy tắc xử lý, với 6 luồng và trần 4,5 GB RAM, tương đương phần tính toán của 3 executor. Driver của Spark và HDFS nằm ngoài mức này. Đầu ra của cả 24 lượt đo DuckDB giống Spark ở từng dòng và từng cột, với số thực so đến 9 chữ số thập phân.
+DuckDB 1.5.6 chạy cùng quy tắc xử lý, với 6 luồng, trong container giới hạn 4,5 GiB RAM và `memory_limit=3GB` của riêng DuckDB. Spark có 3 executor, mỗi executor 1.536 MiB bộ nhớ heap, tổng 4,5 GiB. Driver của Spark và HDFS nằm ngoài mức này. Đầu ra của cả 24 lượt đo DuckDB giống Spark ở từng dòng và từng cột, với số thực so đến 9 chữ số thập phân.
 
 [Biểu đồ: thời gian của DuckDB và Spark theo số dòng đầu vào](../figures/duckdb_vs_spark_ver1.html)
 

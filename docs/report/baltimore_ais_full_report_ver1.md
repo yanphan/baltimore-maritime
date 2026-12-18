@@ -47,7 +47,7 @@ Phiên bản đầu của dự án chạy được nhưng có nhiều điểm y�
 | 0. Lưu log | Mỗi lượt chạy có thư mục riêng chứa cấu hình, số đo, log, tài nguyên và mã tổng kiểm | 123 lượt tra cứu được |
 | 1. Chất lượng dữ liệu | Đối chiếu MD5 với NOAA, đếm dòng qua từng bước lọc, sửa khử trùng và lần dừng, kiểm chứng bốn tàu | Lần dừng giảm từ 2.192 xuống 1.343 |
 | 2. Đo Spark | 4 tập dữ liệu, 3 mức executor, mỗi ô 3 lượt, thứ tự luân phiên | 36 lượt đo |
-| 3. Đối chứng máy đơn | Viết lại toàn bộ quy trình bằng DuckDB, cùng 6 nhân và 4,5 GB RAM | 24 lượt đo, đầu ra giống Spark |
+| 3. Đối chứng máy đơn | Viết lại toàn bộ quy trình bằng DuckDB, cùng 6 nhân, container giới hạn 4,5 GiB RAM | 24 lượt đo, đầu ra giống Spark |
 | 4. Cải tiến Spark | Bỏ lượt đọc chỉ để đếm dòng, ghi mỗi ngày một tệp Parquet | 21 lượt đo, giảm 28% |
 | 5. NoSQL và Parquet | Đo hai truy vấn, mỗi loại 100 lần, trên bốn cách lưu và đọc | 12 lượt đo, kết quả trả về giống nhau |
 | 6. Notebook, dashboard | Tách thành ba notebook, dựng lại dashboard theo một câu hỏi cụ thể | Chạy từ kết quả đã lưu |
@@ -119,7 +119,7 @@ Toàn bộ hệ thống chạy bằng Docker trên một laptop. Ba worker của
 | Máy ảo Docker | WSL2 | 7,622 GiB RAM, 2 GiB swap |
 | HDFS | 3.4.2 | 1 NameNode, 1 DataNode |
 | Spark | 3.5.8 | 1 master, 3 worker, mỗi worker 2 nhân và 2 GB RAM |
-| DuckDB | 1.5.6 | 6 luồng, trần 4,5 GB RAM khi đo |
+| DuckDB | 1.5.6 | 6 luồng, container giới hạn 4,5 GiB RAM, `memory_limit=3GB` |
 | MongoDB | 7.0.37 | 1 nút |
 | Cassandra | 4.1.12 | 1 nút |
 | Dashboard | FastAPI, Plotly.js | Đọc Parquet bằng DuckDB |
@@ -274,7 +274,7 @@ Tập 1 và 3 ngày được đọc gần như trọn vẹn từ bộ nhớ đ�
 
 ## 10. Đối chứng trên máy đơn bằng DuckDB
 
-DuckDB chạy cùng quy tắc xử lý, với 6 luồng và trần 4,5 GB RAM, tương đương phần tính toán của 3 executor. Driver của Spark và HDFS nằm ngoài mức này, nên điều kiện không bất lợi cho Spark. Đầu ra của cả 24 lượt đo DuckDB giống Spark.
+DuckDB chạy cùng quy tắc xử lý, với 6 luồng, trong container giới hạn 4,5 GiB RAM và `memory_limit=3GB` của riêng DuckDB. Spark có 3 executor, mỗi executor 1.536 MiB bộ nhớ heap, tổng 4,5 GiB. Driver của Spark và HDFS nằm ngoài mức này, nên điều kiện không bất lợi cho Spark. Đầu ra của cả 24 lượt đo DuckDB giống Spark.
 
 [Biểu đồ: Hình 14. Thời gian của DuckDB và Spark theo số dòng đầu vào](../figures/duckdb_vs_spark_ver1.html)
 
@@ -408,7 +408,7 @@ Hai chính sách chuyển cảng cho cùng kết quả ở mọi điểm đã th
 
 ## 15. Dashboard và notebook
 
-Dashboard trả lời câu hỏi mỗi giờ có bao nhiêu tàu hàng trong một vùng và chúng đi đâu. Người dùng chọn ngày và vùng, bấm một cột giờ để xem danh sách tàu, rồi bấm tên tàu để xem hành trình trong ngày và các lần dừng. Các màn còn lại hiển thị biểu đồ hiệu năng và mô phỏng chuyển cảng.
+Dashboard trả lời câu hỏi mỗi giờ có bao nhiêu tàu hàng trong một vùng và chúng đi đâu. Người dùng chọn ngày và vùng, bấm một cột giờ để xem danh sách tàu, rồi bấm tên tàu để xem hành trình trong ngày và các lần dừng. Giờ nào chạm vào khoảng trống của nguồn dữ liệu thì được tô nền và ghi "Thiếu dữ liệu AIS", để số 0 không bị đọc thành cảng vắng. Màn bản đồ phát lại vị trí tàu trong ngày, tô các tuyến tàu hay đi và đếm lượt đi giữa các vùng. Các màn còn lại hiển thị biểu đồ hiệu năng và mô phỏng chuyển cảng.
 
 ![Hình 27. Màn hình chính của dashboard, cảng Baltimore ngày 01/01/2024](../figures/dashboard_ver1.png)
 
@@ -445,7 +445,7 @@ Mọi số đo đến từ một laptop, nên không suy ra được hiệu năn
 
 Năm khoảng trống của nguồn dữ liệu làm tăng số hành trình và cắt ngắn nhiều lần dừng. Lần dừng đã bắt đầu trước ngày 01 hoặc chưa kết thúc vào ngày 31 cũng bị cắt. Năm vùng hình chữ nhật chưa bao hết nơi tàu tập trung, vì vậy 609 lần dừng không gắn được với vùng nào.
 
-Trạng thái dừng chỉ được suy ra từ tốc độ. Chiều dài, mớn nước và loại tàu do tàu tự khai. Mô phỏng dùng thời gian chờ, hạn giao và số lô giả định. Dashboard cần Internet để tải thư viện Plotly.js.
+Trạng thái dừng chỉ được suy ra từ tốc độ. Chiều dài, mớn nước và loại tàu do tàu tự khai. Mô phỏng dùng thời gian chờ, hạn giao và số lô giả định. Dashboard cần Internet để tải thư viện Plotly.js và nền bản đồ.
 
 ## 19. Kết luận và hướng phát triển
 
