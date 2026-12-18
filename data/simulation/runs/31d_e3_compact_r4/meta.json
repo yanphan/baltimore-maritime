@@ -1,0 +1,27 @@
+{
+    "run_id":  "31d_e3_compact_r4",
+    "engine":  "spark",
+    "subset":  "31d",
+    "executors":  3,
+    "variant":  "compact",
+    "warmup":  false,
+    "repeat":  4,
+    "seq_in_batch":  15,
+    "git_commit":  "7a8630f5c21d72f74fbe0aebcf9f9972c9811fa0",
+    "git_dirty":  false,
+    "config_sha256":  "3f6b32699305dba9a62a312622e1942a9069ab905e032ae2b7662e3a6c2ae90d",
+    "images":  [
+                   "apache/hadoop:3.4.2",
+                   "apache/spark:3.5.8-scala2.12-java17-python3-ubuntu"
+               ],
+    "vm":  {
+               "mem_bytes":  8183877632,
+               "cpus":  12,
+               "swap_kb":  2097152,
+               "kernel":  "6.18.58.1-microsoft-standard-WSL2"
+           },
+    "command":  "docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master spark://spark-master:7077 src/processing/ais_etl.py --subset 31d --run-id 31d_e3_compact_r4 --executors 3 --variant compact --output-subdir 31d_e3_compact",
+    "started_at":  "2026-12-18T09:37:36.8731241Z",
+    "ended_at":  "2026-12-18T09:39:21.5883362Z",
+    "exit_code":  0
+}

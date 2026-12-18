@@ -1,0 +1,39 @@
+{
+  "run_id": "7d_e3_manifest_warmup",
+  "warmup": true,
+  "variant": "manifest",
+  "app_id": "app-20261218085134-0073",
+  "dates": [
+    "2024-01-01",
+    "2024-01-02",
+    "2024-01-03",
+    "2024-01-04",
+    "2024-01-05",
+    "2024-01-06",
+    "2024-01-07"
+  ],
+  "executors_requested": 3,
+  "executors_active": 3,
+  "executor_cores": 2,
+  "executor_memory": "1536m",
+  "total_cores": 6,
+  "host_info": {
+    "physical_machines": 1,
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H (8C/12T)",
+    "ram_gb": 15.73
+  },
+  "input_rows": 50873091,
+  "clean_rows": 285540,
+  "trajectory_rows": 148,
+  "event_rows": 1557,
+  "spark_init_sec": 2.448,
+  "steps_sec": {
+    "count_input": 2.029,
+    "read_filter_dedup": 27.318,
+    "segment_events": 5.338,
+    "write_parquet": 11.573
+  },
+  "duration_sec": 46.259,
+  "rows_per_sec": 1099735.94,
+  "output_path": "hdfs://namenode:9000/ais/processed/7d_e3_manifest"
+}

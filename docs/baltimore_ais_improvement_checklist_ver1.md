@@ -8,7 +8,7 @@ Tệp này theo dõi tiến độ. Mỗi việc xong thì đổi `[ ]` thành `[
 - [x] Giai đoạn 1: Chất lượng dữ liệu và logic
 - [x] Giai đoạn 2: Benchmark chặt hơn và đo tài nguyên
 - [x] Giai đoạn 3: Đối chứng máy đơn bằng DuckDB
-- [ ] Giai đoạn 4: Cải tiến Spark có đo trước và sau
+- [x] Giai đoạn 4: Cải tiến Spark có đo trước và sau
 - [ ] Giai đoạn 5: NoSQL so với Parquet
 - [ ] Giai đoạn 6: Notebook và dashboard
 - [ ] Giai đoạn 7: Cập nhật tài liệu
@@ -114,10 +114,10 @@ Mục tiêu: trả lời câu "tại sao cần Big Data" bằng số đo.
 
 ## Giai đoạn 4: Cải tiến Spark có đo trước và sau
 
-- [ ] 4.1 Bỏ `count()` quét CSV đầu vào, dùng số dòng từ manifest (đã đối chiếu với cách Spark đếm)
-- [ ] 4.2 (Tùy chọn) Tránh tính lại `trajectories` và `events` ở bước đếm rồi ghi (cache hoặc đọc lại Parquet)
-- [ ] 4.3 Đo trước và sau trên 7d và 31d, cùng số executor, mỗi bên từ 3 lượt
-- [ ] 4.4 Kiểm tra đầu ra trước và sau giống nhau
+- [x] 4.1 Bỏ `count()` quét CSV đầu vào, dùng số dòng từ manifest (đã đối chiếu với cách Spark đếm)
+- [x] 4.2 (Tùy chọn) Tránh tính lại `trajectories` và `events` ở bước đếm rồi ghi (đã làm bằng cache, kèm ghi mỗi ngày một tệp Parquet)
+- [x] 4.3 Đo trước và sau trên 7d và 31d, cùng số executor, mỗi bên từ 3 lượt
+- [x] 4.4 Kiểm tra đầu ra trước và sau giống nhau
 
 Điều kiện xong: biểu đồ thanh xếp chồng theo bước, trước cạnh sau, ghi số giây tiết kiệm được.
 
@@ -197,3 +197,14 @@ Ghi ngày và việc đã làm ở đây khi tích xong một mục.
 - Giới hạn của DuckDB: RAM đỉnh của tiến trình ở 31d là 3,35 GiB (CSV) và 3,74 GiB (tệp nén), có ghi tạm ra đĩa 24 đến 38 MB. Với `memory_limit` 4 GB, đọc 31 tệp nén bị dừng vì vượt trần 4,5 GB của container; mọi lượt đo dùng 3 GB.
 - Điều kiện so sánh: cùng 6 nhân và 4,5 GB cho phần xử lý; driver và HDFS của Spark nằm ngoài mức này. Spark đọc HDFS, DuckDB đọc ổ cục bộ. Thời gian giải nén và nạp HDFS chỉ đo một lượt. Spark và DuckDB được đo vào hai khoảng thời gian khác nhau trong cùng buổi chiều.
 - Biểu đồ: `docs/figures/duckdb_vs_spark_ver1.html`, tạo lại bằng `python src/visualization/plot_engines.py`.
+- 2026-12-18: xong giai đoạn 4. 27 lượt Spark 3 executor (21 lượt đo, 6 lượt làm nóng), ba phiên bản chạy xen kẽ, đầu ra giống hệt nhau và giống giai đoạn 2. Trung vị, tính bằng giây:
+
+  | Tập | Gốc | Bỏ bước đếm | Bỏ bước đếm, ghi gọn | Giảm |
+  |---|---|---|---|---|
+  | 7d (3 lượt) | 47,6 | 41,0 | 38,3 | 19% |
+  | 31d (4 lượt) | 133,3 | 113,6 | 95,3 | 28% |
+
+- Bỏ bước đếm ở 31d giảm lượng đọc đĩa từ 41,9 xuống 21,0 GiB, nhưng chỉ bớt 19,7 giây vì bước đọc ngay sau đó chậm thêm 6,2 giây. Ghi gọn giảm số tệp Parquet ở 31d từ 837 xuống 96 và bước ghi từ 27,4 xuống 7,5 giây, trong khi bước tách hành trình và sự kiện tăng 2,2 giây do lưu cache.
+- Sau cải tiến, Spark ở 31d (95,3 giây) vẫn chậm hơn DuckDB đọc CSV (56,5 giây, có tính bước đếm).
+- Máy gặp lỗi màn hình xanh 0x1A khi đang chạy `31d_e3_baseline_r3`. Lượt này được chạy lại, và thêm vòng 4 để kiểm tra độ lệch: bản ghi gọn đo 96,35 giây trước và 96,34 giây sau khi khởi động lại. Nên kiểm tra RAM trước khi đo tiếp.
+- Phiên bản mặc định của `ais_etl.py` vẫn là bản gốc, để lặp lại được số đo giai đoạn 2; dùng `--variant compact` để chạy bản cải tiến. Biểu đồ: `docs/figures/spark_improvement_ver1.html`.

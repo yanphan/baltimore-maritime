@@ -120,6 +120,13 @@ python src/visualization/plot_engines.py
 ```
 Biểu đồ so sánh nằm ở `docs/figures/duckdb_vs_spark_ver1.html`.
 
+So sánh Spark trước và sau cải tiến (bỏ lượt quét CSV chỉ để đếm dòng, ghi mỗi ngày một tệp Parquet):
+```powershell
+.\scripts\run_spark_improvement.ps1 -Subset "7d","31d" -MeasuredRuns 3
+python -m src.visualization.plot_improvement
+```
+Biểu đồ nằm ở `docs/figures/spark_improvement_ver1.html`. Chạy riêng bản cải tiến bằng `ais_etl.py --variant compact`.
+
 ### 4. Khởi động MongoDB & Cassandra và chạy benchmark NoSQL
 ```powershell
 docker compose -f docker/docker-compose.yml --profile nosql up -d
