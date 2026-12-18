@@ -1,0 +1,26 @@
+{
+    "run_id":  "31d_e2_r1",
+    "engine":  "spark",
+    "subset":  "31d",
+    "executors":  2,
+    "warmup":  false,
+    "repeat":  1,
+    "seq_in_batch":  41,
+    "git_commit":  "98f80f4aeeca1068c4183017db28eb861abaa6a1",
+    "git_dirty":  false,
+    "config_sha256":  "3f6b32699305dba9a62a312622e1942a9069ab905e032ae2b7662e3a6c2ae90d",
+    "images":  [
+                   "apache/hadoop:3.4.2",
+                   "apache/spark:3.5.8-scala2.12-java17-python3-ubuntu"
+               ],
+    "vm":  {
+               "mem_bytes":  8183877632,
+               "cpus":  12,
+               "swap_kb":  2097152,
+               "kernel":  "6.18.58.1-microsoft-standard-WSL2"
+           },
+    "command":  "docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master spark://spark-master:7077 src/processing/ais_etl.py --subset 31d --run-id 31d_e2_r1 --executors 2 --output-subdir 31d_e2",
+    "started_at":  "2026-12-18T07:35:02.9603318Z",
+    "ended_at":  "2026-12-18T07:37:36.2162911Z",
+    "exit_code":  0
+}

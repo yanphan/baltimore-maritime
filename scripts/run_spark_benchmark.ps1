@@ -3,7 +3,9 @@ param(
   [string[]]$Subset = @("1d"),
   [int]$MeasuredRuns = 3,
   # Optional prefix for run ids and HDFS output folders, e.g. "check" for trial runs kept apart from real ones.
-  [string]$Tag = ""
+  [string]$Tag = "",
+  # Continue an interrupted batch: runs that already finished (exit code 0) are skipped, the rest are run.
+  [switch]$Resume
 )
 
 $ErrorActionPreference = "Stop"
@@ -48,7 +50,9 @@ function Invoke-LoggedRun([string]$sub, [int]$execs, [int]$round) {
   $warmup = $round -eq 0
   $runId = "${prefix}${sub}_e${execs}_" + $(if ($warmup) { "warmup" } else { "r$round" })
   $dir = Join-Path $runsDir $runId
-  if (Test-Path (Join-Path $dir "metrics.json")) { throw "Run $runId already exists; delete its folder or use -Tag" }
+  $done = Test-Path (Join-Path $dir "metrics.json")
+  if ($done -and $Resume) { Write-Host ">>> Skipping $runId (already finished)"; return }
+  if ($done) { throw "Run $runId already exists; delete its folder, use -Tag, or add -Resume" }
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
 
   $etlArgs = "src/processing/ais_etl.py --subset $sub --run-id $runId --executors $execs --output-subdir ${prefix}${sub}_e${execs}"

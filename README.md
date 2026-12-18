@@ -111,7 +111,7 @@ docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app
 .\scripts\run_spark_benchmark.ps1 -Subset 3d -MeasuredRuns 3
 .\scripts\run_spark_benchmark.ps1 -Subset 7d -MeasuredRuns 3
 ```
-Script chỉ nhận `-Subset` là `1d`, `3d` hoặc `7d`, và cần nạp đúng tập con tương ứng lên HDFS ở bước 2 trước.
+Script nhận `-Subset` là `1d`, `3d`, `7d`, `31d`, và cần nạp đúng tập con tương ứng lên HDFS ở bước 2 trước. Chạy nhiều tập một lần thì phải có dấu nháy: `-Subset "1d","3d","7d","31d"`. Nếu bị gián đoạn, thêm `-Resume` để bỏ qua các lượt đã xong. Script tự tắt MongoDB và Cassandra khi đo rồi bật lại. Log và số đo của từng lượt nằm ở `data/simulation/runs/<run_id>/`, bảng tổng hợp ở `data/simulation/runs/index.csv`.
 
 ### 4. Khởi động MongoDB & Cassandra và chạy benchmark NoSQL
 ```powershell

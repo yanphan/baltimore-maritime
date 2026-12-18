@@ -6,7 +6,7 @@ Tệp này theo dõi tiến độ. Mỗi việc xong thì đổi `[ ]` thành `[
 
 - [x] Giai đoạn 0: Lưu đầy đủ log và kết quả
 - [x] Giai đoạn 1: Chất lượng dữ liệu và logic
-- [ ] Giai đoạn 2: Benchmark chặt hơn và đo tài nguyên
+- [x] Giai đoạn 2: Benchmark chặt hơn và đo tài nguyên
 - [ ] Giai đoạn 3: Đối chứng máy đơn bằng DuckDB
 - [ ] Giai đoạn 4: Cải tiến Spark có đo trước và sau
 - [ ] Giai đoạn 5: NoSQL so với Parquet
@@ -71,23 +71,23 @@ Mục tiêu: giải thích được 0,58% dòng giữ lại, sửa sự kiện d
 
 Mục tiêu: có ma trận đo đủ lượt, thứ tự công bằng, kèm số đo tài nguyên.
 
-- [ ] 2.1 Sửa `scripts/run_spark_benchmark.ps1`
-  - [ ] Thêm `31d` vào `ValidateSet`
-  - [ ] Luân phiên thứ tự executor theo vòng (1-2-3, 2-3-1, 3-1-2)
-  - [ ] Ít nhất 3 lượt đo mỗi ô, cộng 1 lượt warmup
-- [ ] 2.2 Đo tài nguyên theo thời gian
-  - [ ] Tiến trình nền chạy `docker stats` mỗi 1 đến 2 giây, ghi `resources.csv`
-  - [ ] Mở rộng `parse_spark_events.py`: spill bộ nhớ và đĩa, `executorRunTime`, `jvmGCTime`, bytes đọc và ghi
-- [ ] 2.3 Tách thời gian theo bước: giải nén, nạp HDFS, khởi tạo Spark, đọc và lọc, gom và sắp theo tàu, ghi Parquet
-- [ ] 2.4 Kiểm tra giả thuyết nghẽn I/O
-  - [ ] So CPU worker với Block I/O datanode trong stage đọc (cụm chỉ có 1 DataNode)
-  - [ ] Ghi giới hạn RAM và CPU của VM WSL2, và việc CPU có P-core lẫn E-core (đã quyết định giữ mặc định 7,622 GiB RAM, 12 luồng, swap 2 GiB, không tạo `.wslconfig`; mọi lượt giai đoạn 2 và 3 dùng cùng cấu hình này)
-  - [ ] Tắt MongoDB và Cassandra khi đo Spark, ghi cấu hình VM vào `meta.json`
-- [ ] 2.5 Chạy ma trận {1d, 3d, 7d, 31d} x {e1, e2, e3}, mỗi ô từ 3 lượt
-  - [ ] 1d
-  - [ ] 3d
-  - [ ] 7d
-  - [ ] 31d
+- [x] 2.1 Sửa `scripts/run_spark_benchmark.ps1`
+  - [x] Thêm `31d` vào `ValidateSet`
+  - [x] Luân phiên thứ tự executor theo vòng (1-2-3, 2-3-1, 3-1-2)
+  - [x] Ít nhất 3 lượt đo mỗi ô, cộng 1 lượt warmup
+- [x] 2.2 Đo tài nguyên theo thời gian
+  - [x] Tiến trình nền chạy `docker stats` mỗi 1 đến 2 giây, ghi `resources.csv`
+  - [x] Mở rộng `parse_spark_events.py`: spill bộ nhớ và đĩa, `executorRunTime`, `jvmGCTime`, bytes đọc và ghi
+- [x] 2.3 Tách thời gian theo bước: giải nén, nạp HDFS, khởi tạo Spark, đọc và lọc, gom và sắp theo tàu, ghi Parquet
+- [x] 2.4 Kiểm tra giả thuyết nghẽn I/O
+  - [x] So CPU worker với Block I/O datanode trong stage đọc (cụm chỉ có 1 DataNode)
+  - [x] Ghi giới hạn RAM và CPU của VM WSL2, và việc CPU có P-core lẫn E-core (đã quyết định giữ mặc định 7,622 GiB RAM, 12 luồng, swap 2 GiB, không tạo `.wslconfig`; mọi lượt giai đoạn 2 và 3 dùng cùng cấu hình này)
+  - [x] Tắt MongoDB và Cassandra khi đo Spark, ghi cấu hình VM vào `meta.json`
+- [x] 2.5 Chạy ma trận {1d, 3d, 7d, 31d} x {e1, e2, e3}, mỗi ô từ 3 lượt
+  - [x] 1d
+  - [x] 3d
+  - [x] 7d
+  - [x] 31d
 
 Điều kiện xong: `index.csv` có đủ 36 lượt đo (không tính warmup) và mỗi lượt có `resources.csv`.
 
@@ -169,3 +169,18 @@ Ghi ngày và việc đã làm ở đây khi tích xong một mục.
 - 2026-12-18: xong 1.1 phần URL. Nguồn https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/index.html, đã đối chiếu `ais-2024-01-01.csv.zst` cùng 196.492.824 byte. Ghi vào README.
 - 2026-12-18: xong giai đoạn 1, trừ hai biểu đồ đã chuyển sang 6.1. Kết quả trên 31 ngày: 221.847.844 dòng vào, 2.573 dòng lỗi (2.397 SOG ngoài khoảng, 176 trùng), 220.553.928 dòng ngoài phạm vi, còn 1.291.343 dòng. Cả 31 file tháng 01 khớp MD5 với NOAA; file tháng 03 không có trong `data/raw/` trên máy này nên chưa có trong manifest. 176 dòng trùng đều giống hệt nhau, không cặp nào khác tọa độ. Sự kiện dừng giảm từ 2.192 xuống 1.343 sau khi áp dụng ngưỡng 15 phút, tổng sự kiện từ 8.752 xuống 7.903. Tính lại độc lập cho 4 tàu khớp hoàn toàn với Spark (`vessel_audit_31d.json`).
 - Cần nhớ cho giai đoạn 2: các thư mục `/ais/processed/*` trên HDFS và `data/interim/parquet_export` vẫn là đầu ra theo logic cũ, phải tạo lại trước khi dùng. Báo cáo và notebook cũ vẫn ghi 8.752 sự kiện, sửa ở giai đoạn 6 và 7.
+- 2026-12-18: xong giai đoạn 2. 48 lượt (36 lượt đo, 12 lượt làm nóng), mỗi tập chỉ có một checksum đầu ra ở mọi cấu hình. Trung vị 3 lượt đo, tính bằng giây:
+
+  | Tập | 1 executor | 2 executor | 3 executor |
+  |---|---|---|---|
+  | 1d | 21,5 | 23,2 | 24,6 |
+  | 3d | 31,5 | 29,9 | 29,3 |
+  | 7d | 67,6 | 51,7 | 50,0 |
+  | 31d | 200,7 | 143,9 | 143,1 |
+
+  Các bước ở 31d với 1, 2, 3 executor: đếm đầu vào 35,4, 27,9, 27,4; đọc, lọc và khử trùng 119,6, 86,9, 76,1; tách hành trình và sự kiện 7,5, 7,6, 9,3; ghi Parquet 38,1, 23,0, 30,4.
+- Kết luận 2.4: số đo không ủng hộ giả thuyết nghẽn đĩa ở bước đọc 31d. Task dùng CPU 96 đến 97% thời gian chạy, iowait của VM 0,2 đến 0,3%, dù mỗi lượt đọc khoảng 40 GiB từ đĩa. Cùng một khối việc nhưng tổng thời gian CPU của bước đọc, lọc và khử trùng tăng từ 227 lên 328 và 425 giây khi thêm executor, tức mỗi nhân xử lý chậm đi khi nhiều nhân cùng chạy. Cơ chế cụ thể (siêu phân luồng, nhân E, xung nhịp, băng thông RAM) chưa đo. Bước ghi Parquet thì khác: task chỉ dùng CPU 34 đến 54% thời gian, phần chờ chưa rõ nguyên nhân.
+- Tập 1d và 3d đọc gần như hoàn toàn từ bộ nhớ đệm, 31d đọc từ đĩa, nên không so trực tiếp tốc độ đọc giữa các tập. Tập 7d có đẩy ra swap (trung vị tới 535 MiB), cần nêu khi trình bày.
+- Giải nén 31 ngày mất 88,2 giây, nạp HDFS mất 113,1 giây, đo một lượt (`runs/ingest_31d.json`).
+- Sự cố khi đo: 3 file thô trên HDFS (ngày 01, 05, 16) lỗi checksum ở lượt `31d_e2_r2`. Đã nạp lại từ bản gốc khớp MD5 với NOAA và chạy lại lượt đó. Chưa rõ nguyên nhân. 6 lượt 31d cuối ghi `git_dirty: true` vì `run_spark_benchmark.ps1` vừa thêm tùy chọn `-Resume`; code ETL không đổi.
+- Cần sửa ở giai đoạn 7: báo cáo cũ kết luận nghẽn băng thông đĩa của DataNode, trái với số đo mới.
