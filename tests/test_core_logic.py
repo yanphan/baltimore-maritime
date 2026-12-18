@@ -44,6 +44,19 @@ class TestCoreLogic(unittest.TestCase):
             res["all_wait"]["delayed_shipments"],
         )
 
+    def test_query_workload(self) -> None:
+        from src.modeling.query_workload import percentile, rows_hash, run_workload, sample_workload
+
+        keys = [(str(i), "2024-01-01") for i in range(50)]
+        wl = sample_workload(keys, keys[::-1], 20, 42)
+        self.assertEqual(wl, sample_workload(keys[::-1], keys, 20, 42))  # input order must not matter
+        self.assertEqual(len(set(wl["q1"])), 20)
+        self.assertEqual(percentile(list(range(1, 102)), 95), 96)
+        self.assertEqual(rows_hash([("a", 1), ("b", 2)]), rows_hash([("b", 2), ("a", 1)]))
+        self.assertNotEqual(rows_hash([("a", 1)]), rows_hash([("a", 2)]))
+        res = run_workload(wl, 2, {"q1": lambda *k: [k], "q2": lambda *k: []})
+        self.assertEqual((sum(res["q1"]["row_counts"]), sum(res["q2"]["row_counts"])), (20, 0))
+
     def test_run_index_resource_peaks(self) -> None:
         import os
         import tempfile
