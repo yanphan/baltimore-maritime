@@ -107,6 +107,7 @@ services:
       - ../src:/workspace/src
       - ../configs:/workspace/configs
       - ../data:/workspace/data
+      - ../tests:/workspace/tests
     environment:
       - PYTHONPATH=/workspace
     networks:

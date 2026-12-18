@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import tempfile
+import time
 import urllib.error
 import urllib.request
 import zstandard as zstd
@@ -74,7 +75,7 @@ def _extract_sampled_csv(src_zst: str, dst_csv: str, sample_every: int, flt: dic
                     fout.write(line)
 
 
-def upload_dates(cfg: dict, dates: list[str], hdfs_dir: str | None = None, sample_every: int = 1) -> None:
+def upload_dates(cfg: dict, dates: list[str], hdfs_dir: str | None = None, sample_every: int = 1) -> list[dict]:
     webhdfs = cfg["hdfs"]["webhdfs_url"].rstrip("/")
     raw_dir = cfg["dataset"]["raw_dir"]
     hdfs_raw = (hdfs_dir or cfg["hdfs"]["raw_csv_dir"]).rstrip("/")
@@ -82,6 +83,7 @@ def upload_dates(cfg: dict, dates: list[str], hdfs_dir: str | None = None, sampl
     _webhdfs_mkdirs(webhdfs, hdfs_raw)
     _webhdfs_mkdirs(webhdfs, cfg["hdfs"]["spark_events_dir"])
 
+    timings = []
     for day in dates:
         src_zst = os.path.join(raw_dir, f"ais-{day}.csv.zst")
         if not os.path.exists(src_zst):
@@ -92,9 +94,15 @@ def upload_dates(cfg: dict, dates: list[str], hdfs_dir: str | None = None, sampl
 
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_csv = os.path.join(tmpdir, f"ais-{day}.csv")
+            t0 = time.perf_counter()
             _extract_sampled_csv(src_zst, tmp_csv, sample_every, cfg["filter"])
+            t1 = time.perf_counter()
             _webhdfs_upload(webhdfs, tmp_csv, hdfs_target)
-            print(f"Uploaded {src_zst} -> {hdfs_target}")
+            t2 = time.perf_counter()
+            timings.append({"date": day, "csv_bytes": os.path.getsize(tmp_csv),
+                            "decompress_sec": round(t1 - t0, 3), "hdfs_upload_sec": round(t2 - t1, 3)})
+            print(f"Uploaded {src_zst} -> {hdfs_target} (decompress {t1 - t0:.1f}s, upload {t2 - t1:.1f}s)")
+    return timings
 
 
 def main() -> None:
@@ -104,13 +112,21 @@ def main() -> None:
     parser.add_argument("--dates", nargs="+", help="Explicit YYYY-MM-DD dates")
     parser.add_argument("--hdfs-dir", default=None)
     parser.add_argument("--sample-every", type=int, default=1)
+    parser.add_argument("--timing-out", default=None, help="JSON path for per-day decompress/upload seconds")
     args = parser.parse_args()
 
     with open(args.config, "r", encoding="utf-8") as fh:
         cfg = json.load(fh)
 
     dates = args.dates if args.dates else cfg["dataset"]["subsets"][args.subset]
-    upload_dates(cfg, dates, hdfs_dir=args.hdfs_dir, sample_every=args.sample_every)
+    timings = upload_dates(cfg, dates, hdfs_dir=args.hdfs_dir, sample_every=args.sample_every)
+    if args.timing_out:
+        result = {"dates": dates, "sample_every": args.sample_every, "days": timings,
+                  "decompress_sec": round(sum(t["decompress_sec"] for t in timings), 3),
+                  "hdfs_upload_sec": round(sum(t["hdfs_upload_sec"] for t in timings), 3)}
+        os.makedirs(os.path.dirname(args.timing_out), exist_ok=True)
+        with open(args.timing_out, "w", encoding="utf-8") as fh:
+            json.dump(result, fh, indent=2)
 
 
 if __name__ == "__main__":

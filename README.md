@@ -33,6 +33,26 @@ Thư mục `data/raw/` không được commit lên Git (xem `.gitignore`). Cần
 
 Nguồn tải: dữ liệu AIS công khai theo ngày của NOAA, danh mục năm 2024 tại https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/index.html. Mỗi tệp tải trực tiếp theo mẫu `https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/ais-YYYY-MM-DD.csv.zst`. Đã đối chiếu tệp `ais-2024-01-01.csv.zst`: dung lượng trên máy chủ và trong `data/raw/` cùng là 196.492.824 byte.
 
+Vai trò của từng tập dữ liệu:
+
+- Tháng 01/2024 (`1d`, `3d`, `7d`, `31d`) dùng để đo khả năng xử lý.
+- Mẫu 25 đến 27/03/2024 (`mar_sample`) dùng để minh họa hành trình quanh thời điểm cầu Francis Scott Key sập (26/03/2024). Ba ngày này không đủ để kết luận lưu lượng thay đổi trước và sau sự cố, vì chưa có các khoảng so sánh cùng phạm vi thu thập.
+
+Sự kiện `stop` là lần dừng suy ra từ tốc độ AIS (SOG không quá 1 hải lý/giờ, kéo dài từ 15 phút), không phải neo đậu đã được xác nhận.
+
+Kiểm tra chất lượng dữ liệu, kết quả ghi vào `data/simulation/quality/`:
+
+```powershell
+# Dung lượng, số dòng, sha256 và đối chiếu MD5 với NOAA
+docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app python src/ingestion/build_manifest.py --check-remote
+# Số dòng bị loại ở từng bước lọc
+docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master spark://spark-master:7077 src/processing/filter_funnel.py --subset 31d
+# Tính lại hành trình của vài tàu từ dữ liệu thô và so với đầu ra Spark
+docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master spark://spark-master:7077 src/processing/audit_vessels.py --subset 31d --output-subdir 31d_e3
+# Kiểm thử logic Spark
+docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master "local[2]" tests/test_spark_logic.py
+```
+
 ## Chạy nhanh từ đầu (Windows PowerShell)
 
 Chạy tại thư mục gốc của dự án.

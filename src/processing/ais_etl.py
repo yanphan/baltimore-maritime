@@ -45,24 +45,85 @@ def assign_zone_expr(zones: list[dict]):
     return expr
 
 
-def build_clean_points(raw_df: DataFrame, cfg: dict) -> DataFrame:
+def with_event_ts(raw_df: DataFrame) -> DataFrame:
+    return raw_df.withColumn("event_ts", F.to_timestamp("base_date_time", "yyyy-MM-dd HH:mm:ss"))
+
+
+def filter_steps(cfg: dict) -> list[tuple]:
+    """Ordered row filters as (name, group, keep_condition). Shared with the funnel job so both count the same rows.
+
+    "error" = bad record, "out_of_scope" = valid record outside the study area or vessel types.
+    """
     flt = cfg["filter"]
-    df = (
-        raw_df.withColumn("event_ts", F.to_timestamp("base_date_time", "yyyy-MM-dd HH:mm:ss"))
-        .filter(F.col("mmsi").isNotNull() & (F.length(F.trim("mmsi")) > 0))
-        .filter(F.col("event_ts").isNotNull())
-        .filter(F.col("latitude").between(-90.0, 90.0) & F.col("longitude").between(-180.0, 180.0))
-        .filter(F.col("sog").isNull() | F.col("sog").between(0.0, flt["max_sog_knots"]))
-        .filter(
-            F.col("latitude").between(flt["lat_min"], flt["lat_max"])
-            & F.col("longitude").between(flt["lon_min"], flt["lon_max"])
-            & F.col("vessel_type").between(flt["vessel_type_min"], flt["vessel_type_max"])
-        )
-        .dropDuplicates(["mmsi", "base_date_time"])
+    return [
+        ("missing_mmsi", "error", F.col("mmsi").isNotNull() & (F.length(F.trim("mmsi")) > 0)),
+        ("bad_timestamp", "error", F.col("event_ts").isNotNull()),
+        ("invalid_coords", "error", F.col("latitude").between(-90.0, 90.0) & F.col("longitude").between(-180.0, 180.0)),
+        ("sog_out_of_range", "error", F.col("sog").isNull() | F.col("sog").between(0.0, flt["max_sog_knots"])),
+        (
+            "outside_bbox",
+            "out_of_scope",
+            F.col("latitude").between(flt["lat_min"], flt["lat_max"]) & F.col("longitude").between(flt["lon_min"], flt["lon_max"]),
+        ),
+        ("vessel_type_out_of_scope", "out_of_scope", F.col("vessel_type").between(flt["vessel_type_min"], flt["vessel_type_max"])),
+    ]
+
+
+def build_clean_points(raw_df: DataFrame, cfg: dict) -> DataFrame:
+    df = with_event_ts(raw_df)
+    for _, _, keep in filter_steps(cfg):
+        df = df.filter(keep)
+    # Keep one record per (mmsi, timestamp): the first in column order, NULLs last. dropDuplicates would keep an
+    # arbitrary record when positions differ, so output could change between runs.
+    w_dup = Window.partitionBy("mmsi", "base_date_time").orderBy(*[F.col(c).asc_nulls_last() for c in AIS_SCHEMA.fieldNames()])
+    return (
+        df.withColumn("_rn", F.row_number().over(w_dup))
+        .filter(F.col("_rn") == 1)
+        .drop("_rn")
         .withColumn("event_date", F.to_date("event_ts").cast("string"))
         .withColumn("zone_id", assign_zone_expr(cfg["zones"]))
     )
-    return df
+
+
+def build_stop_events(points: DataFrame, min_stop_minutes: float) -> DataFrame:
+    """One event per run of consecutive low-speed points lasting at least min_stop_minutes within a segment.
+
+    These are stops inferred from AIS speed only; they are not confirmed moorings or anchorings.
+    Duration runs from the first to the last low-speed point of the run.
+    """
+    w_seg = Window.partitionBy("segment_id").orderBy("event_ts")
+    change = F.when(F.col("prev_stopped").isNull() | (F.col("is_stopped") != F.col("prev_stopped")), 1).otherwise(0)
+    return (
+        points.withColumn("stop_change", change)
+        .withColumn("stop_run", F.sum("stop_change").over(w_seg))
+        .filter(F.col("is_stopped") == 1)
+        .groupBy("mmsi", "segment_id", "stop_run")
+        .agg(
+            F.min("event_ts").alias("stop_start"),
+            F.max("event_ts").alias("stop_end"),
+            F.min_by("zone_id", "event_ts").alias("zone_id"),
+            F.min_by("event_date", "event_ts").alias("event_date"),
+            F.min_by("latitude", "event_ts").alias("latitude"),
+            F.min_by("longitude", "event_ts").alias("longitude"),
+            F.avg("sog").alias("sog"),
+        )
+        .withColumn("stop_minutes", (F.unix_timestamp("stop_end") - F.unix_timestamp("stop_start")) / 60.0)
+        .filter(F.col("stop_minutes") >= min_stop_minutes)
+        .select(
+            "mmsi",
+            "segment_id",
+            F.lit("stop").alias("event_type"),
+            "zone_id",
+            F.col("stop_start").alias("event_time"),
+            "event_date",
+            "latitude",
+            "longitude",
+            "sog",
+            "stop_start",
+            "stop_end",
+            "stop_minutes",
+        )
+    )
 
 
 def build_trajectories_and_events(clean_df: DataFrame, cfg: dict) -> tuple[DataFrame, DataFrame]:
@@ -134,21 +195,10 @@ def build_trajectories_and_events(clean_df: DataFrame, cfg: dict) -> tuple[DataF
         F.col("sog"),
     )
 
-    stop_events = with_next.filter(
-        (F.col("is_stopped") == 1) & ((F.col("prev_stopped").isNull()) | (F.col("prev_stopped") == 0))
-    ).select(
-        F.col("mmsi"),
-        F.col("segment_id"),
-        F.lit("stop").alias("event_type"),
-        F.col("zone_id"),
-        F.col("event_ts").alias("event_time"),
-        F.col("event_date"),
-        F.col("latitude"),
-        F.col("longitude"),
-        F.col("sog"),
-    )
+    stop_events = build_stop_events(with_next, traj_cfg["min_stop_minutes"])
 
-    events = enter_events.unionByName(leave_events).unionByName(stop_events)
+    # stop_start/stop_end/stop_minutes are NULL for enter_zone and leave_zone events.
+    events = enter_events.unionByName(leave_events).unionByName(stop_events, allowMissingColumns=True)
     return trajectories, events
 
 

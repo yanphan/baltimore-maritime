@@ -5,7 +5,7 @@ Tệp này theo dõi tiến độ. Mỗi việc xong thì đổi `[ ]` thành `[
 ## Tiến độ tổng
 
 - [x] Giai đoạn 0: Lưu đầy đủ log và kết quả
-- [ ] Giai đoạn 1: Chất lượng dữ liệu và logic
+- [x] Giai đoạn 1: Chất lượng dữ liệu và logic
 - [ ] Giai đoạn 2: Benchmark chặt hơn và đo tài nguyên
 - [ ] Giai đoạn 3: Đối chứng máy đơn bằng DuckDB
 - [ ] Giai đoạn 4: Cải tiến Spark có đo trước và sau
@@ -41,27 +41,27 @@ Mục tiêu: mọi lượt chạy để lại dấu vết đủ để dựng l�
 
 Mục tiêu: giải thích được 0,58% dòng giữ lại, sửa sự kiện dừng, kiểm chứng hành trình.
 
-- [ ] 1.1 Ghi nguồn dữ liệu
+- [x] 1.1 Ghi nguồn dữ liệu
   - [x] Xác nhận URL tải và ghi vào README (đang để `CẦN BỔ SUNG`)
-  - [ ] Tạo `data/raw/manifest.json`: tên file, dung lượng nén, dung lượng giải nén, số dòng, sha256
-  - [ ] `upload_hdfs.py` đo thời gian giải nén và nạp HDFS, đếm dòng
-- [ ] 1.2 Đếm số dòng qua từng bước lọc (job riêng, một lần đọc)
-  - [ ] Các bước: dòng thô, thiếu MMSI, thời gian lỗi, tọa độ không hợp lệ, SOG > 50, ngoài khung Baltimore–Virginia, `vessel_type` ngoài 70–79, trùng lặp
-  - [ ] Chia thành dòng lỗi và dòng ngoài phạm vi
-  - [ ] Lưu kết quả vào `runs/` và vẽ biểu đồ thanh ngang theo bước
-- [ ] 1.3 Quy tắc khử trùng
-  - [ ] Đếm số cặp (mmsi, thời gian) trùng nhưng khác tọa độ
-  - [ ] Thay `dropDuplicates` bằng quy tắc xác định (`row_number` kèm thứ tự sắp)
-- [ ] 1.4 Sửa sự kiện dừng
-  - [ ] Gom điểm dừng liên tiếp thành đoạn, chỉ giữ đoạn từ `min_stop_minutes` (15 phút)
-  - [ ] Xuất `stop_start`, `stop_end`, `stop_minutes`
-  - [ ] Đổi tên thành dừng suy ra từ AIS, không gọi là neo đậu
-  - [ ] Thêm test trong `tests/test_core_logic.py`
-- [ ] 1.5 Kiểm chứng hành trình cho 3 đến 5 tàu
-  - [ ] Tàu đi qua nửa đêm
-  - [ ] Tàu có khoảng mất tín hiệu hơn 60 phút
-  - [ ] Tàu sát ranh giới vùng
-- [ ] 1.6 Ghi rõ vai trò dữ liệu: tháng 01 để đo xử lý, mẫu tháng 03 để minh họa hành trình, không kết luận lưu lượng trước và sau sự cố
+  - [x] Tạo `data/simulation/quality/raw_manifest.json` (không đặt trong `data/raw/` vì thư mục đó không commit): tên file, dung lượng nén, dung lượng giải nén, số dòng, sha256
+  - [x] `upload_hdfs.py` đo thời gian giải nén và nạp HDFS, đếm dòng
+- [x] 1.2 Đếm số dòng qua từng bước lọc (job riêng, một lần đọc)
+  - [x] Các bước: dòng thô, thiếu MMSI, thời gian lỗi, tọa độ không hợp lệ, SOG > 50, ngoài khung Baltimore–Virginia, `vessel_type` ngoài 70–79, trùng lặp
+  - [x] Chia thành dòng lỗi và dòng ngoài phạm vi
+  - [x] Lưu kết quả vào `data/simulation/quality/filter_funnel_<tập>.json` (biểu đồ chuyển sang 6.1)
+- [x] 1.3 Quy tắc khử trùng
+  - [x] Đếm số cặp (mmsi, thời gian) trùng nhưng khác tọa độ
+  - [x] Thay `dropDuplicates` bằng quy tắc xác định (`row_number` kèm thứ tự sắp)
+- [x] 1.4 Sửa sự kiện dừng
+  - [x] Gom điểm dừng liên tiếp thành đoạn, chỉ giữ đoạn từ `min_stop_minutes` (15 phút)
+  - [x] Xuất `stop_start`, `stop_end`, `stop_minutes`
+  - [x] Ghi rõ là dừng suy ra từ AIS, không gọi là neo đậu (giữ giá trị `event_type = stop` trong dữ liệu)
+  - [x] Thêm test trong `tests/test_spark_logic.py` (chạy trong container Spark)
+- [x] 1.5 Kiểm chứng hành trình cho 3 đến 5 tàu
+  - [x] Tàu đi qua nửa đêm
+  - [x] Tàu có khoảng mất tín hiệu hơn 60 phút
+  - [x] Tàu sát ranh giới vùng
+- [x] 1.6 Ghi rõ vai trò dữ liệu: tháng 01 để đo xử lý, mẫu tháng 03 để minh họa hành trình, không kết luận lưu lượng trước và sau sự cố
 
 Điều kiện xong: bảng đếm theo bước khớp tổng 221.847.844 dòng vào và 1.291.343 dòng ra của lượt 31d; test mới chạy qua.
 
@@ -137,7 +137,7 @@ Mục tiêu: trả lời câu "tại sao cần Big Data" bằng số đo.
 ## Giai đoạn 6: Notebook và dashboard
 
 - [ ] 6.1 Tách `notebooks/data_overview.ipynb` thành 3 notebook, mỗi cái có ô cấu hình đầu trang (dataset, đường dẫn kết quả, ngày hoặc `run_id`)
-  - [ ] `01_ais_data_and_quality.ipynb`
+  - [ ] `01_ais_data_and_quality.ipynb`, gồm biểu đồ số dòng theo bước lọc (từ 1.2) và bản đồ điểm gốc, điểm sạch, sự kiện của các tàu đã kiểm chứng (từ 1.5)
   - [ ] `02_scaling_and_bottlenecks.ipynb`
   - [ ] `03_ais_analysis_and_serving.ipynb`
 - [ ] 6.2 Dashboard trả lời một câu hỏi nghiệp vụ: chọn ngày và vùng, số tàu hàng duy nhất theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và các lần dừng
@@ -167,3 +167,5 @@ Ghi ngày và việc đã làm ở đây khi tích xong một mục.
 - 2026-12-18: tạo danh sách.
 - 2026-12-18: xong giai đoạn 0. `run_spark_benchmark.ps1` ghi `meta.json`, `stdout.log`, `resources.csv` (mẫu `docker stats` khoảng 2 giây một lần) cho từng lượt; `ais_etl.py` ghi `metrics.json` và `output_check.json` (đọc lại Parquet, ngoài khoảng đo giờ); `parse_spark_events.py` ghi `eventlog.json` vào đúng thư mục lượt; `build_run_index.py` dựng lại `index.csv`. Chạy thử 6 lượt 1d có nhãn `p0check`: đủ 6 file mỗi lượt, checksum đầu ra giống nhau ở cả 1, 2, 3 executor. Các lượt `p0check_*` đã xóa ở local và trên HDFS sau khi kiểm chứng. Thư mục `spark_benchmarks/` cũ giữ nguyên, dashboard và notebook vẫn đọc thư mục đó cho đến giai đoạn 6. Ghi nhận cho 2.4: VM Docker có 7,622 GiB RAM.
 - 2026-12-18: xong 1.1 phần URL. Nguồn https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/index.html, đã đối chiếu `ais-2024-01-01.csv.zst` cùng 196.492.824 byte. Ghi vào README.
+- 2026-12-18: xong giai đoạn 1, trừ hai biểu đồ đã chuyển sang 6.1. Kết quả trên 31 ngày: 221.847.844 dòng vào, 2.573 dòng lỗi (2.397 SOG ngoài khoảng, 176 trùng), 220.553.928 dòng ngoài phạm vi, còn 1.291.343 dòng. Cả 31 file tháng 01 khớp MD5 với NOAA; file tháng 03 không có trong `data/raw/` trên máy này nên chưa có trong manifest. 176 dòng trùng đều giống hệt nhau, không cặp nào khác tọa độ. Sự kiện dừng giảm từ 2.192 xuống 1.343 sau khi áp dụng ngưỡng 15 phút, tổng sự kiện từ 8.752 xuống 7.903. Tính lại độc lập cho 4 tàu khớp hoàn toàn với Spark (`vessel_audit_31d.json`).
+- Cần nhớ cho giai đoạn 2: các thư mục `/ais/processed/*` trên HDFS và `data/interim/parquet_export` vẫn là đầu ra theo logic cũ, phải tạo lại trước khi dùng. Báo cáo và notebook cũ vẫn ghi 8.752 sự kiện, sửa ở giai đoạn 6 và 7.

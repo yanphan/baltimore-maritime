@@ -64,6 +64,32 @@ class TestCoreLogic(unittest.TestCase):
             self.assertEqual(resource_peaks(path), (2, 2.0, 75.0))
             self.assertEqual(resource_peaks(os.path.join(tmp, "missing.csv")), (0, None, None))
 
+    def test_manifest_row_count(self) -> None:
+        # Same arithmetic as build_manifest.data_rows; that module needs zstandard, absent on some hosts.
+        try:
+            from src.ingestion.build_manifest import data_rows
+        except ImportError:
+            self.skipTest("zstandard not installed")
+        self.assertEqual(data_rows(3, True), 2)
+        self.assertEqual(data_rows(2, False), 2)
+
+    def test_vessel_recompute_segments_stops_zones(self) -> None:
+        from src.processing.audit_vessels import recompute
+
+        with open("configs/pipeline.json", "r", encoding="utf-8") as fh:
+            cfg = json.load(fh)
+
+        def p(time, sog, lat=39.25):
+            return {"base_date_time": f"2024-01-01 {time}", "longitude": -76.55, "latitude": lat, "sog": sog, "vessel_type": 70}
+
+        rows = [p("10:00:00", 0.0), p("10:10:00", 0.5), p("10:20:00", 9.0), p("10:30:00", 9.0, lat=39.10),
+                p("12:00:00", 0.0), p("12:16:00", 0.0), p("12:16:00", 0.0), p("12:20:00", 60.0)]
+        got = recompute(rows, cfg)
+        self.assertEqual(got["clean_points"], 6)  # one duplicate and one impossible speed removed
+        self.assertEqual(len(got["segments"]), 2)  # 90 min silence splits the track
+        self.assertEqual(got["stops"], [{"start": "2024-01-01 12:00:00", "minutes": 16.0}])
+        self.assertEqual(got["zone_changes"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
