@@ -4,10 +4,13 @@
 
 ## Cấu trúc dự án
 
-- `configs/pipeline.json` — Cấu hình tập dữ liệu 7 ngày, HDFS, khung tọa độ Baltimore–Virginia, vùng geofence, tham số Spark, NoSQL và mô phỏng chuyển cảng.
+- `configs/pipeline.json` — Cấu hình các tập dữ liệu (1, 3, 7, 31 ngày và mẫu tháng 03), HDFS, khung tọa độ Baltimore–Virginia, vùng geofence, tham số Spark, NoSQL và mô phỏng chuyển cảng.
 - `docker/` — `docker-compose.yml`, `hadoop.env`, `Dockerfile.python` (HDFS 3.4.2, Spark 3.5.8, MongoDB 7.0.37, Cassandra 4.1.12, Python 3.11.15).
 - `src/ingestion/upload_hdfs.py` — Giải nén `.csv.zst` tạm thời và nạp CSV theo ngày lên HDFS qua WebHDFS.
 - `src/processing/ais_etl.py` — PySpark ETL làm sạch, lọc Baltimore–Virginia và `vessel_type` 70–79, tái tạo hành trình, sự kiện và ghi Parquet lên HDFS.
+- `src/processing/duckdb_etl.py` & `compare_outputs.py` — Cùng quy tắc xử lý bằng DuckDB trên máy đơn và đối chiếu từng dòng với đầu ra Spark.
+- `src/processing/filter_funnel.py` & `audit_vessels.py` — Đếm dòng bị loại ở từng bước lọc; tính lại hành trình của bốn tàu để kiểm chứng.
+- `src/processing/build_run_index.py` — Dựng lại `data/simulation/runs/index.csv` từ các thư mục lượt đo.
 - `src/processing/parse_spark_events.py` — Đọc Spark event log từ HDFS để lấy timeline task và thông số stage.
 - `src/processing/export_raw_profile.py` — Đếm giá trị khuyết theo cột và trích điểm AIS gốc của các tàu đã kiểm chứng, phục vụ notebook 01.
 - `src/modeling/query_workload.py` — Hai truy vấn dùng chung: chọn mẫu truy vấn, đo độ trễ và đối chiếu kết quả.
@@ -15,9 +18,11 @@
 - `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95; đo cả DuckDB đọc thẳng Parquet.
 - `src/simulation/diversion.py` — Mô phỏng quyết định chờ Baltimore hoặc chuyển Virginia với giao diện thuật toán tối ưu mở.
 - `src/visualization/server.py` & `static/index.html` — Dashboard FastAPI + Plotly.js (cổng 8501): chọn ngày và vùng, xem số tàu hàng theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và lần dừng. Đọc thẳng `data/interim/parquet_31d` bằng DuckDB.
-- `scripts/` — Script PowerShell tự động chạy benchmark Spark (`run_spark_benchmark.ps1`) và NoSQL (`run_nosql_benchmark.ps1`).
+- `src/visualization/plot_*.py` & `build_report.py` — Vẽ các biểu đồ trong `docs/figures/` và dựng báo cáo HTML từ Markdown.
+- `scripts/` — Script PowerShell chạy các đợt đo: `run_spark_benchmark.ps1`, `run_duckdb_benchmark.ps1`, `run_spark_improvement.ps1`, `run_nosql_benchmark.ps1`.
+- `docs/report/` — Báo cáo, dùng các tệp `_ver2`. Các tệp `_ver1` giữ lại để tra cứu, số liệu đã cũ.
 - `notebooks/` — Ba notebook có output chạy sẵn, xem trực tiếp trên GitHub: `01_ais_data_and_quality.ipynb` (dữ liệu, lọc, kiểm chứng hành trình), `02_scaling_and_bottlenecks.ipynb` (Spark, tài nguyên, DuckDB), `03_ais_analysis_and_serving.ipynb` (tàu theo giờ, lần dừng, NoSQL và Parquet).
-- `tests/test_core_logic.py` — Kiểm thử logic thuần Python.
+- `tests/` — `test_core_logic.py` (Python thuần), `test_spark_logic.py` (cần container Spark), `test_dashboard.py` (cần image `docker-app`).
 
 ## Yêu cầu môi trường
 
@@ -143,10 +148,40 @@ Script cần đầu ra `/ais/processed/31d_e3_compact` trên HDFS, do `run_spark
 docker compose -f docker/docker-compose.yml --profile app up -d app
 ```
 
+### Ma trận benchmark và cấu trúc `runs/`
+
+Toàn bộ số đo trong báo cáo đến từ bốn lệnh dưới đây, chạy lần lượt, không chạy cùng lúc với việc nặng khác. Cần nạp sẵn tập 31 ngày lên HDFS (`upload_hdfs.py --subset 31d`).
+```powershell
+.\scripts\run_spark_benchmark.ps1 -Subset "1d","3d","7d","31d" -MeasuredRuns 3
+.\scripts\run_duckdb_benchmark.ps1 -Subset "1d","3d","7d","31d" -MeasuredRuns 3
+.\scripts\run_spark_improvement.ps1 -Subset "7d","31d" -MeasuredRuns 3
+.\scripts\run_nosql_benchmark.ps1 -MeasuredRuns 3
+```
+Script dừng lại nếu thư mục của lượt đo đã tồn tại. Thêm `-Resume` để bỏ qua các lượt đã xong, hoặc `-Tag <tên>` để đo một bộ mới mà không đụng bộ cũ.
+
+Mỗi lượt là một thư mục `data/simulation/runs/<run_id>/`, ví dụ `31d_e3_r1`, `31d_duckdb_csv_r1`, `31d_e3_compact_r1`, `31d_nosql_mongodb_r1`. Lượt làm nóng có hậu tố `_warmup` và không tính vào kết quả.
+
+| Tệp | Nội dung |
+| :--- | :--- |
+| `meta.json` | Cấu hình, phiên bản git, image, tài nguyên máy ảo, lệnh đã chạy, thời điểm, mã thoát |
+| `metrics.json` | Thời gian tổng và từng bước, số dòng; với NoSQL là thời gian nạp, dung lượng, độ trễ từng truy vấn |
+| `output_check.json` | Mã tổng kiểm hoặc kết quả đối chiếu đầu ra (Spark và DuckDB) |
+| `eventlog.json` | Stage và task rút từ Spark event log (chỉ Spark ETL) |
+| `resources.csv`, `vm.csv` | Tài nguyên từng container và bộ đếm CPU, đĩa, swap của máy ảo, khoảng 2 giây một mẫu |
+| `stdout.log` | Log của lượt chạy |
+
+`index.csv` tổng hợp mọi lượt, tạo lại bằng `python src/processing/build_run_index.py`. Ô trống nghĩa là chưa đo, không phải bằng 0.
+
 ### 6. Chạy lại notebook
 Mỗi notebook có ô cấu hình ở đầu trang. Notebook chỉ đọc kết quả đã lưu, không chạy lại Spark hay cơ sở dữ liệu:
 ```powershell
 docker run --rm -v "${PWD}:/workspace" docker-app sh -c "pip install -q -r notebooks/requirements.txt && cd notebooks && jupyter nbconvert --to notebook --execute --inplace 0*.ipynb"
+```
+
+### 7. Dựng lại báo cáo HTML
+Sửa tệp `docs/report/*_ver2.md` rồi chạy lệnh dưới đây. HTML mở được khi không có mạng:
+```powershell
+python -m src.visualization.build_report
 ```
 
 ### Kiểm thử logic thuần Python

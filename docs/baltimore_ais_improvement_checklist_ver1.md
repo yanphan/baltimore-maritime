@@ -11,7 +11,7 @@ Tệp này theo dõi tiến độ. Mỗi việc xong thì đổi `[ ]` thành `[
 - [x] Giai đoạn 4: Cải tiến Spark có đo trước và sau
 - [x] Giai đoạn 5: NoSQL so với Parquet
 - [x] Giai đoạn 6: Notebook và dashboard
-- [ ] Giai đoạn 7: Cập nhật tài liệu
+- [x] Giai đoạn 7: Cập nhật tài liệu
 
 Thứ tự làm: 0, 1.2, 1.4, 2, 3, 4, 6. Nếu thời gian gấp, tối thiểu làm giai đoạn 0, mục 2.1 đến 2.3, giai đoạn 3 và biểu đồ log-log DuckDB so với Spark.
 
@@ -154,9 +154,9 @@ Mục tiêu: trả lời câu "tại sao cần Big Data" bằng số đo.
 
 ## Giai đoạn 7: Cập nhật tài liệu
 
-- [ ] 7.1 Cập nhật README: nguồn dữ liệu, cách chạy ma trận benchmark, cấu trúc `runs/`
-- [ ] 7.2 Tạo bản `_ver2` cho các báo cáo trong `docs/report/`
-- [ ] 7.3 Rà lại mọi số liệu trong báo cáo có nguồn trong `runs/`, số chưa đo ghi `chưa đo`
+- [x] 7.1 Cập nhật README: nguồn dữ liệu, cách chạy ma trận benchmark, cấu trúc `runs/`
+- [x] 7.2 Tạo bản `_ver2` cho các báo cáo trong `docs/report/`
+- [x] 7.3 Rà lại mọi số liệu trong báo cáo có nguồn trong `runs/`, số chưa đo ghi `chưa đo`
 
 ---
 
@@ -167,7 +167,7 @@ Ghi ngày và việc đã làm ở đây khi tích xong một mục.
 - 2026-12-18: tạo danh sách.
 - 2026-12-18: xong giai đoạn 0. `run_spark_benchmark.ps1` ghi `meta.json`, `stdout.log`, `resources.csv` (mẫu `docker stats` khoảng 2 giây một lần) cho từng lượt; `ais_etl.py` ghi `metrics.json` và `output_check.json` (đọc lại Parquet, ngoài khoảng đo giờ); `parse_spark_events.py` ghi `eventlog.json` vào đúng thư mục lượt; `build_run_index.py` dựng lại `index.csv`. Chạy thử 6 lượt 1d có nhãn `p0check`: đủ 6 file mỗi lượt, checksum đầu ra giống nhau ở cả 1, 2, 3 executor. Các lượt `p0check_*` đã xóa ở local và trên HDFS sau khi kiểm chứng. Thư mục `spark_benchmarks/` cũ giữ nguyên, dashboard và notebook vẫn đọc thư mục đó cho đến giai đoạn 6. Ghi nhận cho 2.4: VM Docker có 7,622 GiB RAM.
 - 2026-12-18: xong 1.1 phần URL. Nguồn https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/index.html, đã đối chiếu `ais-2024-01-01.csv.zst` cùng 196.492.824 byte. Ghi vào README.
-- 2026-12-18: xong giai đoạn 1, trừ hai biểu đồ đã chuyển sang 6.1. Kết quả trên 31 ngày: 221.847.844 dòng vào, 2.573 dòng lỗi (2.397 SOG ngoài khoảng, 176 trùng), 220.553.928 dòng ngoài phạm vi, còn 1.291.343 dòng. Cả 31 file tháng 01 khớp MD5 với NOAA; file tháng 03 không có trong `data/raw/` trên máy này nên chưa có trong manifest. 176 dòng trùng đều giống hệt nhau, không cặp nào khác tọa độ. Sự kiện dừng giảm từ 2.192 xuống 1.343 sau khi áp dụng ngưỡng 15 phút, tổng sự kiện từ 8.752 xuống 7.903. Tính lại độc lập cho 4 tàu khớp hoàn toàn với Spark (`vessel_audit_31d.json`).
+- 2026-12-18: xong giai đoạn 1, trừ hai biểu đồ đã chuyển sang 6.1. Kết quả trên 31 ngày: 221.847.844 dòng vào, 2.573 dòng lỗi (2.397 SOG ngoài khoảng, 176 trùng), 220.553.928 dòng ngoài phạm vi, còn 1.291.343 dòng. Cả 31 file tháng 01 khớp MD5 với NOAA; ba file tháng 03 chưa có trong manifest. 176 dòng trùng đều giống hệt nhau, không cặp nào khác tọa độ. Sự kiện dừng giảm từ 2.192 xuống 1.343 sau khi áp dụng ngưỡng 15 phút, tổng sự kiện từ 8.752 xuống 7.903. Tính lại độc lập cho 4 tàu khớp hoàn toàn với Spark (`vessel_audit_31d.json`).
 - Cần nhớ cho giai đoạn 2: các thư mục `/ais/processed/*` trên HDFS và `data/interim/parquet_export` vẫn là đầu ra theo logic cũ, phải tạo lại trước khi dùng. Báo cáo và notebook cũ vẫn ghi 8.752 sự kiện, sửa ở giai đoạn 6 và 7.
 - 2026-12-18: xong giai đoạn 2. 48 lượt (36 lượt đo, 12 lượt làm nóng), mỗi tập chỉ có một checksum đầu ra ở mọi cấu hình. Trung vị 3 lượt đo, tính bằng giây:
 
@@ -227,3 +227,6 @@ Ghi ngày và việc đã làm ở đây khi tích xong một mục.
 - `audit_trajectory.py` chỉ đọc AIS gốc của ngày 1 nên tìm thấy 0 điểm gốc cho tàu 357357000. Script này được thay bằng `export_raw_profile.py`, lấy đủ 31 ngày và có 6.909 điểm gốc cho tàu đó. Hai tệp `trajectory_audit.json` cũ không còn được dùng.
 - Lần chạy đầu của `export_raw_profile.py` cùng lúc với MongoDB và Cassandra làm máy ảo Docker quá tải khoảng 20 phút. Sau đó HDFS kiểm tra lại vẫn HEALTHY, không mất khối nào. Cần tắt hai cơ sở dữ liệu trước khi chạy script này.
 - Cần sửa ở giai đoạn 7: báo cáo cũ vẫn ghi 8.752 sự kiện và giả thuyết nghẽn đĩa của DataNode.
+- 2026-12-18: xong giai đoạn 7. README có thêm ma trận benchmark và cấu trúc `runs/`. Ba báo cáo trong `docs/report/` có bản `_ver2` (Markdown và HTML mở được khi không có mạng); HTML dựng từ Markdown bằng `python -m src.visualization.build_report`. Bản `_ver1` giữ nguyên.
+- Các bảng số liệu chính trong ba báo cáo đã được đối chiếu tự động với số tính lại từ `runs/`, `quality/` và `spark_benchmarks/`, không có chỗ lệch. Riêng số đo hiệu năng mẫu tháng 03 vẫn lấy từ đợt đo cũ ngoài `runs/` và được ghi rõ là để tham khảo; với mã xử lý hiện tại: chưa đo.
+- Chưa làm: mục 5.4 (tùy chọn); kế hoạch và kiến trúc `_ver1` trong `docs/` chưa rà lại; bài toán tối ưu thứ tự tàu qua luồng mới ở mức mô phỏng ba chính sách.
