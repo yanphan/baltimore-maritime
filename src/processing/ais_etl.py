@@ -4,6 +4,8 @@ import argparse
 import json
 import os
 import time
+from contextlib import contextmanager
+
 from pyspark.sql import DataFrame, SparkSession, Window
 from pyspark.sql import functions as F
 from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, StructType
@@ -244,6 +246,7 @@ def main() -> None:
     out_base = f"{hdfs_base}{cfg['hdfs']['parquet_dir']}/{args.output_subdir}"
 
     spark_cfg = cfg["spark"]
+    t_init = time.perf_counter()
     spark = (
         SparkSession.builder.appName(f"AIS_ETL_{args.run_id}")
         .master(spark_cfg["master"])
@@ -260,21 +263,39 @@ def main() -> None:
     sc = spark.sparkContext
     app_id = sc.applicationId
 
+    spark_init_sec = round(time.perf_counter() - t_init, 3)
+    steps_sec = {}
+
+    @contextmanager
+    def step(name: str):
+        # The description lands in the event log, so each Spark stage can be traced back to its step.
+        sc.setJobDescription(name)
+        ts = time.perf_counter()
+        yield
+        steps_sec[name] = round(time.perf_counter() - ts, 3)
+
+    # Steps wrap the existing actions only; no extra Spark action is added for timing.
     t0 = time.perf_counter()
-    raw_df = spark.read.csv(input_paths, header=True, schema=AIS_SCHEMA)
-    input_rows = raw_df.count()
+    with step("count_input"):
+        raw_df = spark.read.csv(input_paths, header=True, schema=AIS_SCHEMA)
+        input_rows = raw_df.count()
 
-    clean_df = build_clean_points(raw_df, cfg).cache()
-    clean_rows = clean_df.count()
+    with step("read_filter_dedup"):
+        clean_df = build_clean_points(raw_df, cfg).cache()
+        clean_rows = clean_df.count()
 
-    trajectories_df, events_df = build_trajectories_and_events(clean_df, cfg)
-    traj_rows = trajectories_df.count()
-    event_rows = events_df.count()
+    with step("segment_events"):
+        trajectories_df, events_df = build_trajectories_and_events(clean_df, cfg)
+        traj_rows = trajectories_df.count()
+        event_rows = events_df.count()
 
-    clean_df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/ais_clean")
-    trajectories_df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/trajectories")
-    events_df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/events")
+    # trajectories and events are computed again here from the cached clean points.
+    with step("write_parquet"):
+        clean_df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/ais_clean")
+        trajectories_df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/trajectories")
+        events_df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/events")
     duration_sec = time.perf_counter() - t0
+    sc.setJobDescription("output_check")
     executors_active = max(0, int(sc._jsc.sc().getExecutorMemoryStatus().size()) - 1)
 
     result = {
@@ -292,6 +313,8 @@ def main() -> None:
         "clean_rows": clean_rows,
         "trajectory_rows": traj_rows,
         "event_rows": event_rows,
+        "spark_init_sec": spark_init_sec,
+        "steps_sec": steps_sec,
         "duration_sec": round(duration_sec, 3),
         "rows_per_sec": round(input_rows / duration_sec, 2) if duration_sec > 0 else 0.0,
         "output_path": out_base,

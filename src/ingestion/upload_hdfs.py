@@ -22,6 +22,12 @@ def _webhdfs_mkdirs(base_url: str, hdfs_path: str) -> None:
         resp.read()
 
 
+def _webhdfs_delete(base_url: str, hdfs_path: str) -> None:
+    req = urllib.request.Request(f"{base_url}/webhdfs/v1{hdfs_path}?op=DELETE", method="DELETE")
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        resp.read()
+
+
 def _webhdfs_upload(base_url: str, local_path: str, hdfs_path: str) -> None:
     opener = urllib.request.build_opener(_NoRedirectHandler)
     init_url = f"{base_url}/webhdfs/v1{hdfs_path}?op=CREATE&overwrite=true"
@@ -75,7 +81,8 @@ def _extract_sampled_csv(src_zst: str, dst_csv: str, sample_every: int, flt: dic
                     fout.write(line)
 
 
-def upload_dates(cfg: dict, dates: list[str], hdfs_dir: str | None = None, sample_every: int = 1) -> list[dict]:
+def upload_dates(cfg: dict, dates: list[str], hdfs_dir: str | None = None, sample_every: int = 1,
+                 measure_only: bool = False) -> list[dict]:
     webhdfs = cfg["hdfs"]["webhdfs_url"].rstrip("/")
     raw_dir = cfg["dataset"]["raw_dir"]
     hdfs_raw = (hdfs_dir or cfg["hdfs"]["raw_csv_dir"]).rstrip("/")
@@ -99,6 +106,8 @@ def upload_dates(cfg: dict, dates: list[str], hdfs_dir: str | None = None, sampl
             t1 = time.perf_counter()
             _webhdfs_upload(webhdfs, tmp_csv, hdfs_target)
             t2 = time.perf_counter()
+            if measure_only:
+                _webhdfs_delete(webhdfs, hdfs_target)
             timings.append({"date": day, "csv_bytes": os.path.getsize(tmp_csv),
                             "decompress_sec": round(t1 - t0, 3), "hdfs_upload_sec": round(t2 - t1, 3)})
             print(f"Uploaded {src_zst} -> {hdfs_target} (decompress {t1 - t0:.1f}s, upload {t2 - t1:.1f}s)")
@@ -113,13 +122,17 @@ def main() -> None:
     parser.add_argument("--hdfs-dir", default=None)
     parser.add_argument("--sample-every", type=int, default=1)
     parser.add_argument("--timing-out", default=None, help="JSON path for per-day decompress/upload seconds")
+    parser.add_argument("--measure-only", action="store_true", help="Delete each file after timing; requires --hdfs-dir")
     args = parser.parse_args()
+    if args.measure_only and not args.hdfs_dir:
+        parser.error("--measure-only deletes what it uploads, so give a scratch --hdfs-dir")
 
     with open(args.config, "r", encoding="utf-8") as fh:
         cfg = json.load(fh)
 
     dates = args.dates if args.dates else cfg["dataset"]["subsets"][args.subset]
-    timings = upload_dates(cfg, dates, hdfs_dir=args.hdfs_dir, sample_every=args.sample_every)
+    timings = upload_dates(cfg, dates, hdfs_dir=args.hdfs_dir, sample_every=args.sample_every,
+                           measure_only=args.measure_only)
     if args.timing_out:
         result = {"dates": dates, "sample_every": args.sample_every, "days": timings,
                   "decompress_sec": round(sum(t["decompress_sec"] for t in timings), 3),

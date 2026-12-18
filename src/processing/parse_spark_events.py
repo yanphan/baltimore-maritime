@@ -24,6 +24,7 @@ def parse_event_log_lines(lines: list[str]) -> dict:
     stages = {}
     executor_tasks = {}
     timeline = []
+    stage_step = {}
     app_id = None
 
     for line in lines:
@@ -33,6 +34,10 @@ def parse_event_log_lines(lines: list[str]) -> dict:
         etype = ev.get("Event")
         if etype == "SparkListenerApplicationStart":
             app_id = ev.get("App ID")
+        elif etype == "SparkListenerJobStart":
+            desc = (ev.get("Properties") or {}).get("spark.job.description")
+            for sid in ev.get("Stage IDs", []):
+                stage_step.setdefault(sid, desc)
         elif etype == "SparkListenerStageCompleted":
             info = ev.get("Stage Info", {})
             sid = info.get("Stage ID")
@@ -41,13 +46,23 @@ def parse_event_log_lines(lines: list[str]) -> dict:
                 "stage_id": sid,
                 "name": info.get("Stage Name"),
                 "num_tasks": info.get("Number of Tasks"),
+                "submit_ms": info.get("Submission Time"),
+                "complete_ms": info.get("Completion Time"),
                 "duration_ms": (info.get("Completion Time", 0) or 0) - (info.get("Submission Time", 0) or 0),
                 "shuffle_read_bytes": acc.get("internal.metrics.shuffle.read.remoteBytesRead", 0)
                 + acc.get("internal.metrics.shuffle.read.localBytesRead", 0),
                 "shuffle_write_bytes": acc.get("internal.metrics.shuffle.write.bytesWritten", 0),
+                "executor_run_ms": acc.get("internal.metrics.executorRunTime", 0),
+                "executor_cpu_ms": round(acc.get("internal.metrics.executorCpuTime", 0) / 1e6),  # logged in ns
+                "jvm_gc_ms": acc.get("internal.metrics.jvmGCTime", 0),
+                "memory_spill_bytes": acc.get("internal.metrics.memoryBytesSpilled", 0),
+                "disk_spill_bytes": acc.get("internal.metrics.diskBytesSpilled", 0),
+                "input_bytes": acc.get("internal.metrics.input.bytesRead", 0),
+                "output_bytes": acc.get("internal.metrics.output.bytesWritten", 0),
             }
         elif etype == "SparkListenerTaskEnd":
             tinfo = ev.get("Task Info", {})
+            tm = ev.get("Task Metrics") or {}
             exec_id = str(tinfo.get("Executor ID", "unknown"))
             executor_tasks[exec_id] = executor_tasks.get(exec_id, 0) + 1
             timeline.append(
@@ -57,8 +72,13 @@ def parse_event_log_lines(lines: list[str]) -> dict:
                     "task_id": tinfo.get("Task ID"),
                     "launch_ms": tinfo.get("Launch Time"),
                     "finish_ms": tinfo.get("Finish Time"),
+                    "run_ms": tm.get("Executor Run Time"),
+                    "cpu_ms": round(tm.get("Executor CPU Time", 0) / 1e6),
                 }
             )
+
+    for sid, stage in stages.items():
+        stage["step"] = stage_step.get(sid)
 
     return {
         "app_id": app_id,

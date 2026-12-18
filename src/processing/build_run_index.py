@@ -14,6 +14,9 @@ COLUMNS = [
     "git_commit", "git_dirty", "config_sha256", "app_id", "input_rows", "clean_rows", "trajectory_rows",
     "event_rows", "duration_sec", "rows_per_sec", "clean_checksum", "events_checksum", "resource_samples",
     "peak_mem_gib", "peak_cpu_perc", "has_eventlog", "has_stdout",
+    "spark_init_sec", "step_count_input", "step_read_filter_dedup", "step_segment_events", "step_write_parquet",
+    "executor_run_sec", "executor_cpu_sec", "cpu_to_run_ratio", "jvm_gc_sec", "shuffle_write_mb", "disk_spill_mb",
+    "vm_disk_read_gib", "vm_iowait_perc", "vm_swap_out_mib", "vm_min_available_gib",
 ]
 
 
@@ -47,6 +50,45 @@ def resource_peaks(path: str, prefixes: tuple = PIPELINE_CONTAINERS) -> tuple[in
     return len(mem), round(max(mem.values()) / 2**30, 3), round(max(cpu.values()), 1)
 
 
+def stage_totals(path: str) -> dict:
+    """Sum task metrics over the timed ETL stages (the output check runs after the clock stops)."""
+    stages = [s for s in _load(path).get("stages", []) if s.get("step") not in (None, "output_check")]
+    if not stages:
+        return {}
+    total = {k: sum(s[k] or 0 for s in stages) for k in
+             ("executor_run_ms", "executor_cpu_ms", "jvm_gc_ms", "shuffle_write_bytes", "disk_spill_bytes")}
+    return {
+        "executor_run_sec": round(total["executor_run_ms"] / 1000, 1),
+        "executor_cpu_sec": round(total["executor_cpu_ms"] / 1000, 1),
+        "cpu_to_run_ratio": round(total["executor_cpu_ms"] / total["executor_run_ms"], 3) if total["executor_run_ms"] else None,
+        "jvm_gc_sec": round(total["jvm_gc_ms"] / 1000, 1),
+        "shuffle_write_mb": round(total["shuffle_write_bytes"] / 1e6, 1),
+        "disk_spill_mb": round(total["disk_spill_bytes"] / 1e6, 1),
+    }
+
+
+def vm_totals(path: str) -> dict:
+    """Whole Docker VM: differences of the kernel counters between the first and last sample."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, "r", encoding="utf-8-sig", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh) if all(r.values())]
+    if len(rows) < 2:
+        return {}
+    first, last = rows[0], rows[-1]
+
+    def delta(k: str) -> int:
+        return int(last[k]) - int(first[k])
+
+    total = delta("cpu_total")
+    return {
+        "vm_disk_read_gib": round(delta("pgpgin_kb") / 2**20, 2),
+        "vm_iowait_perc": round(100 * delta("cpu_iowait") / total, 1) if total else None,
+        "vm_swap_out_mib": round(delta("pswpout_pages") * 4096 / 2**20, 1),
+        "vm_min_available_gib": round(min(int(r["mem_available_kb"]) for r in rows) / 2**20, 2),
+    }
+
+
 def _load(path: str) -> dict:
     if not os.path.exists(path):
         return {}
@@ -67,6 +109,10 @@ def build_row(run_dir: str) -> dict:
     row["resource_samples"] = samples
     row["peak_mem_gib"] = peak_mem
     row["peak_cpu_perc"] = peak_cpu
+    for name, sec in metrics.get("steps_sec", {}).items():
+        row[f"step_{name}"] = sec
+    row.update(stage_totals(os.path.join(run_dir, "eventlog.json")))
+    row.update(vm_totals(os.path.join(run_dir, "vm.csv")))
     row["has_eventlog"] = os.path.exists(os.path.join(run_dir, "eventlog.json"))
     row["has_stdout"] = os.path.exists(os.path.join(run_dir, "stdout.log"))
     return row
