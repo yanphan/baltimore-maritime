@@ -10,8 +10,9 @@
 - `src/processing/ais_etl.py` — PySpark ETL làm sạch, lọc Baltimore–Virginia và `vessel_type` 70–79, tái tạo hành trình, sự kiện và ghi Parquet lên HDFS.
 - `src/processing/parse_spark_events.py` — Đọc Spark event log từ HDFS để lấy timeline task và thông số stage.
 - `src/processing/audit_trajectory.py` — Đối chiếu 1 hành trình tàu thật giữa AIS gốc, Parquet sạch và sự kiện Spark.
-- `src/modeling/parquet_baseline.py` — Chạy mốc chuẩn truy vấn trên HDFS Parquet bằng một phiên Spark ấm.
-- `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95.
+- `src/modeling/query_workload.py` — Hai truy vấn dùng chung: chọn mẫu truy vấn, đo độ trễ và đối chiếu kết quả.
+- `src/modeling/parquet_baseline.py` — Chạy hai truy vấn trên HDFS Parquet bằng một phiên Spark ấm.
+- `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95; đo cả DuckDB đọc thẳng Parquet.
 - `src/simulation/diversion.py` — Mô phỏng quyết định chờ Baltimore hoặc chuyển Virginia với giao diện thuật toán tối ưu mở.
 - `src/visualization/server.py` & `static/index.html` — Dashboard web FastAPI + Plotly.js 4 màn hình (chạy bằng uvicorn, cổng 8501).
 - `scripts/` — Script PowerShell tự động chạy benchmark Spark (`run_spark_benchmark.ps1`) và NoSQL (`run_nosql_benchmark.ps1`).
@@ -67,6 +68,8 @@ docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app
 
 # 3. Chạy Spark ETL và benchmark 1, 2, 3 executor
 .\scripts\run_spark_benchmark.ps1 -Subset 7d -MeasuredRuns 3
+# Bước 4 cần đầu ra 31 ngày: nạp subset 31d lên HDFS rồi chạy
+.\scripts\run_spark_improvement.ps1 -Subset "31d" -MeasuredRuns 3
 
 # 4. Khởi động MongoDB, Cassandra và chạy benchmark NoSQL
 docker compose -f docker/docker-compose.yml --profile nosql up -d
@@ -131,7 +134,9 @@ Biểu đồ nằm ở `docs/figures/spark_improvement_ver1.html`. Chạy riêng
 ```powershell
 docker compose -f docker/docker-compose.yml --profile nosql up -d
 .\scripts\run_nosql_benchmark.ps1
+python -m src.visualization.plot_nosql
 ```
+Script cần đầu ra `/ais/processed/31d_e3_compact` trên HDFS, do `run_spark_improvement.ps1 -Subset "31d"` tạo ra. Dữ liệu được nạp vào cơ sở dữ liệu riêng `ais_bench`, bị xóa và tạo lại ở mỗi lượt. Kết quả từng lượt nằm ở `data/simulation/runs/31d_nosql_*`, biểu đồ ở `docs/figures/nosql_vs_parquet_ver1.html`.
 
 ### 5. Đối chiếu 1 hành trình thật và mở Dashboard
 ```powershell

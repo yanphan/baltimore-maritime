@@ -1,0 +1,2 @@
+ts_utc,cpu_total,cpu_idle,cpu_iowait,mem_available_kb,cached_kb,swap_free_kb,pgpgin_kb,pgpgout_kb,pswpin_pages,pswpout_pages
+2026-12-18T10:14:02.3593157Z,3538765,2901454,6897,2427212,1830772,1879376,184323409,5125378,1963,53247

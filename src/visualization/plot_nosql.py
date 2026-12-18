@@ -89,8 +89,8 @@ def main() -> None:
     head = "".join(f"<th>{h}</th>" for h in ("Cách lưu và đọc", "Nạp (s)", "Dung lượng (MB)", "Q1 trung vị (ms)", "Q1 P95 (ms)", "Q2 trung vị (ms)", "Q2 P95 (ms)"))
     n_runs, n_q = len(runs["mongodb"]), len(runs["mongodb"][0]["q1"]["latency_ms"])
     page = f"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NoSQL và Parquet trên cùng hai truy vấn</title><style>{CSS}{EXTRA_CSS}</style></head>
-<body><div class="viz-root"><div class="wrap"><h1>NoSQL và Parquet trên cùng hai truy vấn</h1>
-<p>Dữ liệu 31 ngày: 1.291.343 điểm và 7.903 sự kiện. Mỗi truy vấn chạy {n_q} lần trong mỗi lượt, {n_runs} lượt, từng truy vấn một, sau khi làm nóng. Mọi cách đọc trả về cùng các dòng kết quả.</p>
+<body><div class="viz-root"><div class="wrap"><h1>Parquet đọc bằng DuckDB chỉ chậm hơn NoSQL khoảng 1 ms và không cần nạp</h1>
+<p>Dữ liệu 31 ngày: 1.291.343 điểm và 7.903 sự kiện. Mỗi loại có {n_q} truy vấn khác nhau, đo {n_runs} lượt, chạy lần lượt từng truy vấn sau khi làm nóng. Mọi cách đọc trả về cùng các dòng kết quả.</p>
 <div class="panels">{strip("Q1: hành trình một tàu trong một ngày", "Mỗi chấm là một truy vấn, vạch là trung vị. Trục log.", "q1", runs)}{strip("Q2: sự kiện của một khu vực trong một ngày", "Mỗi chấm là một truy vấn, vạch là trung vị. Trục log.", "q2", runs)}
 {bars("Thời gian nạp", "Chỉ tính thời gian ghi từ một tiến trình Python, trung vị các lượt.", load_rows)}{bars("Dung lượng trên đĩa", "Gồm chỉ mục. Parquet giữ đủ các cột, hai cơ sở dữ liệu chỉ giữ cột cần truy vấn.", disk_rows)}</div>
 <h2>Số liệu</h2><div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></div><div id="tip" role="status"></div></div><script>{JS}</script></body></html>"""

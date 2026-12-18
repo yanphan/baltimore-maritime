@@ -9,7 +9,7 @@ Tệp này theo dõi tiến độ. Mỗi việc xong thì đổi `[ ]` thành `[
 - [x] Giai đoạn 2: Benchmark chặt hơn và đo tài nguyên
 - [x] Giai đoạn 3: Đối chứng máy đơn bằng DuckDB
 - [x] Giai đoạn 4: Cải tiến Spark có đo trước và sau
-- [ ] Giai đoạn 5: NoSQL so với Parquet
+- [x] Giai đoạn 5: NoSQL so với Parquet
 - [ ] Giai đoạn 6: Notebook và dashboard
 - [ ] Giai đoạn 7: Cập nhật tài liệu
 
@@ -125,9 +125,9 @@ Mục tiêu: trả lời câu "tại sao cần Big Data" bằng số đo.
 
 ## Giai đoạn 5: NoSQL so với Parquet
 
-- [ ] 5.1 Đo lại ổn định hơn: 3 lượt, tăng số truy vấn từ 20 lên khoảng 100
-- [ ] 5.2 Thêm cột đọc Parquet phân vùng với cùng 2 truy vấn (thời gian nạp, trung vị, P95, dung lượng)
-- [ ] 5.3 Biểu đồ strip plot độ trễ, thanh thời gian nạp và dung lượng
+- [x] 5.1 Đo lại ổn định hơn: 3 lượt, tăng số truy vấn từ 20 lên khoảng 100
+- [x] 5.2 Thêm cột đọc Parquet phân vùng với cùng 2 truy vấn (thời gian nạp, trung vị, P95, dung lượng)
+- [x] 5.3 Biểu đồ strip plot độ trễ, thanh thời gian nạp và dung lượng
 - [ ] 5.4 (Tùy chọn, chỉ khi thầy yêu cầu) Lưu `job_run` và `stage_metric` vào NoSQL
 
 Điều kiện xong: bảng so sánh Parquet, MongoDB, Cassandra cho cùng 2 truy vấn, mỗi số có nguồn trong `runs/`.
@@ -208,3 +208,16 @@ Ghi ngày và việc đã làm ở đây khi tích xong một mục.
 - Sau cải tiến, Spark ở 31d (95,3 giây) vẫn chậm hơn DuckDB đọc CSV (56,5 giây, có tính bước đếm).
 - Máy gặp lỗi màn hình xanh 0x1A khi đang chạy `31d_e3_baseline_r3`. Lượt này được chạy lại, và thêm vòng 4 để kiểm tra độ lệch: bản ghi gọn đo 96,35 giây trước và 96,34 giây sau khi khởi động lại. Nên kiểm tra RAM trước khi đo tiếp.
 - Phiên bản mặc định của `ais_etl.py` vẫn là bản gốc, để lặp lại được số đo giai đoạn 2; dùng `--variant compact` để chạy bản cải tiến. Biểu đồ: `docs/figures/spark_improvement_ver1.html`.
+- 2026-12-18: xong giai đoạn 5 (mục 5.4 tùy chọn chưa làm). Dữ liệu 31 ngày theo logic mới, 1.291.343 điểm và 7.903 sự kiện; 100 truy vấn khác nhau mỗi loại, 1 vòng làm nóng và 3 vòng đo, đổi thứ tự giữa các vòng. Mọi lượt trả về cùng các dòng kết quả. Nguồn số: `data/simulation/runs/31d_nosql_*`.
+
+  | Cách lưu và đọc | Nạp (s) | Dung lượng (MB) | Q1 trung vị / P95 (ms) | Q2 trung vị / P95 (ms) |
+  |---|---|---|---|---|
+  | MongoDB | 28,5 | 226,3 | 1,9 / 3,5 | 0,4 / 0,8 |
+  | Cassandra | 136,2 | 84,3 | 2,5 / 4,4 | 1,0 / 2,6 |
+  | Parquet, DuckDB | không cần | 35,4 | 2,9 / 3,9 | 1,4 / 1,7 |
+  | Parquet, Spark | không cần | 35,4 | 162,4 / 261,4 | 116,9 / 147,4 |
+
+- Q1 là hành trình một tàu trong một ngày, Q2 là sự kiện của một khu vực trong một ngày.
+- Giới hạn của phép đo: một máy khách Python gửi lần lượt từng truy vấn, dữ liệu đã nằm trong bộ nhớ đệm, mỗi cơ sở dữ liệu một nút. Chưa đo truy vấn đồng thời và chưa đo khi bộ nhớ đệm trống. Thời gian nạp chỉ tính phần ghi từ một tiến trình Python.
+- Chỉ mục MongoDB dao động từ 105,8 đến 155,7 MB giữa các lượt. Parquet giữ đủ các cột, còn hai cơ sở dữ liệu chỉ giữ cột cần truy vấn.
+- Số cũ trong `data/simulation/nosql_benchmarks/` dùng dữ liệu 7 ngày theo logic cũ và Parquet nằm sẵn trong RAM. Dashboard vẫn đọc số cũ này, chuyển sang số mới ở giai đoạn 6. Biểu đồ: `docs/figures/nosql_vs_parquet_ver1.html`.
