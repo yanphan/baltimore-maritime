@@ -76,7 +76,7 @@ def main() -> None:
     parser.add_argument("--out", default="docs/figures/duckdb_vs_spark_ver1.html")
     args = parser.parse_args()
     with open(os.path.join(args.runs_dir, "index.csv"), encoding="utf-8", newline="") as fh:
-        runs = [r for r in csv.DictReader(fh) if r["warmup"] == "False"]
+        runs = [r for r in csv.DictReader(fh) if r["warmup"] == "False" and not r["variant"]]
     with open(os.path.join(args.runs_dir, "ingest_31d.json"), encoding="utf-8") as fh:
         ingest_days = json.load(fh)["days"]
 

@@ -108,7 +108,9 @@ def main() -> None:
         if os.path.exists(os.path.join(run_dir, "eventlog.json")):
             continue
         with open(metrics_path, "r", encoding="utf-8") as fh:
-            pending[json.load(fh)["app_id"]] = run_dir
+            app_id = json.load(fh).get("app_id")
+        if app_id:  # DuckDB runs have no Spark event log
+            pending[app_id] = run_dir
 
     parsed_index = []
     for app_id, run_dir in sorted(pending.items()):

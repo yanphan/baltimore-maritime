@@ -223,6 +223,15 @@ def output_check(spark: SparkSession, out_base: str) -> dict:
     return result
 
 
+def manifest_row_count(manifest: dict, hdfs_bytes: dict[str, int]) -> int:
+    """Input rows from the verified raw manifest. A size mismatch means HDFS holds a different file, so stop."""
+    files = {e["date"]: e for e in manifest["files"]}
+    for day, size in hdfs_bytes.items():
+        if day not in files or files[day]["csv_bytes"] != size:
+            raise ValueError(f"{day}: HDFS file size {size} does not match the raw manifest")
+    return sum(files[day]["data_rows"] for day in hdfs_bytes)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Spark AIS ETL and record benchmark metrics")
     parser.add_argument("--config", default="configs/pipeline.json")
@@ -233,6 +242,10 @@ def main() -> None:
     parser.add_argument("--executors", type=int, default=1)
     parser.add_argument("--warmup", action="store_true")
     parser.add_argument("--output-subdir", default="latest")
+    # Each variant adds to the previous one: manifest skips the CSV scan that only counts rows; compact also keeps
+    # trajectories and events cached and writes one Parquet file per day instead of one per task and day.
+    parser.add_argument("--variant", choices=["baseline", "manifest", "compact"], default="baseline")
+    parser.add_argument("--manifest", default="data/simulation/quality/raw_manifest.json")
     parser.add_argument("--runs-dir", default="data/simulation/runs")
     args = parser.parse_args()
 
@@ -278,7 +291,15 @@ def main() -> None:
     t0 = time.perf_counter()
     with step("count_input"):
         raw_df = spark.read.csv(input_paths, header=True, schema=AIS_SCHEMA)
-        input_rows = raw_df.count()
+        if args.variant == "baseline":
+            input_rows = raw_df.count()
+        else:
+            hdfs_bytes = {}
+            for day, path in zip(dates, input_paths):
+                jpath = sc._jvm.org.apache.hadoop.fs.Path(path)
+                hdfs_bytes[day] = jpath.getFileSystem(sc._jsc.hadoopConfiguration()).getFileStatus(jpath).getLen()
+            with open(args.manifest, "r", encoding="utf-8") as fh:
+                input_rows = manifest_row_count(json.load(fh), hdfs_bytes)
 
     with step("read_filter_dedup"):
         clean_df = build_clean_points(raw_df, cfg).cache()
@@ -286,14 +307,17 @@ def main() -> None:
 
     with step("segment_events"):
         trajectories_df, events_df = build_trajectories_and_events(clean_df, cfg)
+        if args.variant == "compact":
+            trajectories_df, events_df = trajectories_df.cache(), events_df.cache()
         traj_rows = trajectories_df.count()
         event_rows = events_df.count()
 
-    # trajectories and events are computed again here from the cached clean points.
+    # Unless cached (compact), trajectories and events are computed again here from the cached clean points.
     with step("write_parquet"):
-        clean_df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/ais_clean")
-        trajectories_df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/trajectories")
-        events_df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/events")
+        for table, df in (("ais_clean", clean_df), ("trajectories", trajectories_df), ("events", events_df)):
+            if args.variant == "compact":
+                df = df.repartition("event_date")
+            df.write.mode("overwrite").partitionBy("event_date").parquet(f"{out_base}/{table}")
     duration_sec = time.perf_counter() - t0
     sc.setJobDescription("output_check")
     executors_active = max(0, int(sc._jsc.sc().getExecutorMemoryStatus().size()) - 1)
@@ -301,6 +325,7 @@ def main() -> None:
     result = {
         "run_id": args.run_id,
         "warmup": args.warmup,
+        "variant": args.variant,
         "app_id": app_id,
         "dates": dates,
         "executors_requested": args.executors,

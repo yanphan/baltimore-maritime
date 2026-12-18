@@ -61,6 +61,14 @@ class TestSparkLogic(unittest.TestCase):
         self.assertEqual(len(first), 1)
         self.assertEqual(first, second)
 
+    def test_manifest_rows_reject_a_changed_file(self) -> None:
+        from src.processing.ais_etl import manifest_row_count
+
+        manifest = {"files": [{"date": "d1", "csv_bytes": 10, "data_rows": 3}, {"date": "d2", "csv_bytes": 20, "data_rows": 4}]}
+        self.assertEqual(manifest_row_count(manifest, {"d1": 10, "d2": 20}), 7)
+        with self.assertRaises(ValueError):
+            manifest_row_count(manifest, {"d1": 11})
+
 
 if __name__ == "__main__":
     unittest.main()

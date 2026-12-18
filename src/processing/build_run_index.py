@@ -16,7 +16,7 @@ COLUMNS = [
     "peak_mem_gib", "peak_cpu_perc", "has_eventlog", "has_stdout",
     "spark_init_sec", "step_count_input", "step_read_filter_dedup", "step_segment_events", "step_write_parquet",
     "executor_run_sec", "executor_cpu_sec", "cpu_to_run_ratio", "jvm_gc_sec", "shuffle_write_mb", "disk_spill_mb",
-    "source", "threads", "process_peak_rss_gib", "identical_to_spark",
+    "variant", "source", "threads", "process_peak_rss_gib", "identical_to_spark",
     "vm_disk_read_gib", "vm_iowait_perc", "vm_swap_out_mib", "vm_min_available_gib",
 ]
 
@@ -106,6 +106,7 @@ def build_row(run_dir: str) -> dict:
     )
     row = {k: meta.get(k) for k in COLUMNS}
     row.update({k: metrics.get(k) for k in COLUMNS if k in metrics})
+    row["variant"] = meta.get("variant")  # set only for the improvement runs, empty for the scaling matrix
     row["run_id"] = os.path.basename(run_dir)
     row["clean_checksum"] = check.get("ais_clean", {}).get("checksum")
     row["events_checksum"] = check.get("events", {}).get("checksum")
