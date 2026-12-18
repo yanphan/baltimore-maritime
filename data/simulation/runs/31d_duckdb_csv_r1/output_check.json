@@ -1,0 +1,55 @@
+{
+  "ais_clean": {
+    "rows": 1291343,
+    "checksum": "-1582625820235432322409",
+    "columns": [
+      "mmsi",
+      "base_date_time",
+      "latitude",
+      "longitude"
+    ]
+  },
+  "trajectories": {
+    "rows": 854,
+    "checksum": "29107746009058871188",
+    "columns": [
+      "segment_id",
+      "start_ts",
+      "end_ts",
+      "point_count"
+    ]
+  },
+  "events": {
+    "rows": 7903,
+    "checksum": "-866021787885404233898",
+    "columns": [
+      "mmsi",
+      "segment_id",
+      "event_type",
+      "zone_id",
+      "event_time"
+    ],
+    "by_type": {
+      "enter_zone": 3707,
+      "leave_zone": 2853,
+      "stop": 1343
+    }
+  },
+  "compared_with": "hdfs://namenode:9000/ais/processed/31d_e3",
+  "checksums_match": true,
+  "differing_rows": {
+    "ais_clean": {
+      "only_duckdb": 0,
+      "only_spark": 0
+    },
+    "trajectories": {
+      "only_duckdb": 0,
+      "only_spark": 0
+    },
+    "events": {
+      "only_duckdb": 0,
+      "only_spark": 0
+    }
+  },
+  "identical": true
+}

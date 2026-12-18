@@ -1,0 +1,26 @@
+{
+    "run_id":  "31d_duckdb_zst_r1",
+    "engine":  "duckdb",
+    "subset":  "31d",
+    "source":  "zst",
+    "threads":  6,
+    "warmup":  false,
+    "repeat":  1,
+    "seq_in_batch":  28,
+    "git_commit":  "f66ca7a61f3488116738969003d2895851d8ef9d",
+    "git_dirty":  false,
+    "config_sha256":  "3f6b32699305dba9a62a312622e1942a9069ab905e032ae2b7662e3a6c2ae90d",
+    "images":  [
+                   "docker-app sha256:4a72c711e05e20f1881e8f28309f17758b3a558d3a433c6ac3e32d24e6eb6faf"
+               ],
+    "vm":  {
+               "mem_bytes":  8183877632,
+               "cpus":  12,
+               "swap_kb":  2097152,
+               "kernel":  "6.18.58.1-microsoft-standard-WSL2"
+           },
+    "command":  "docker run --rm --name ais_duckdb --cpus 6 --memory 4608m --memory-swap 4608m -v \"D:\\Code\\Projects\\School\\baltimore-maritime-bigdata\\src:/workspace/src\" -v \"D:\\Code\\Projects\\School\\baltimore-maritime-bigdata\\configs:/workspace/configs\" -v \"D:\\Code\\Projects\\School\\baltimore-maritime-bigdata\\data:/workspace/data\" -v ais_duckdb_work:/work docker-app python src/processing/duckdb_etl.py --subset 31d --source zst --run-id 31d_duckdb_zst_r1",
+    "started_at":  "2026-12-18T08:33:46.2059281Z",
+    "ended_at":  "2026-12-18T08:35:22.1019894Z",
+    "exit_code":  0
+}

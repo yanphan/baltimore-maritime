@@ -1,0 +1,29 @@
+{
+  "run_id": "3d_duckdb_zst_r2",
+  "warmup": false,
+  "engine_version": "1.5.6",
+  "source": "zst",
+  "dates": [
+    "2024-01-01",
+    "2024-01-02",
+    "2024-01-03"
+  ],
+  "threads": 6,
+  "memory_limit": "3GB",
+  "input_rows": 21873664,
+  "clean_rows": 122160,
+  "trajectory_rows": 100,
+  "event_rows": 641,
+  "engine_init_sec": 0.01,
+  "steps_sec": {
+    "count_input": 6.567,
+    "read_filter_dedup": 6.703,
+    "segment_events": 0.173,
+    "write_parquet": 0.125
+  },
+  "duration_sec": 13.568,
+  "rows_per_sec": 1612122.47,
+  "process_peak_rss_gib": 0.706,
+  "disk_spill_mb": 0.0,
+  "output_path": "/work/out/3d_duckdb_zst_r2"
+}

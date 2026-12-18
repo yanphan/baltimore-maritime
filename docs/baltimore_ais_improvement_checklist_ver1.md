@@ -7,7 +7,7 @@ Tệp này theo dõi tiến độ. Mỗi việc xong thì đổi `[ ]` thành `[
 - [x] Giai đoạn 0: Lưu đầy đủ log và kết quả
 - [x] Giai đoạn 1: Chất lượng dữ liệu và logic
 - [x] Giai đoạn 2: Benchmark chặt hơn và đo tài nguyên
-- [ ] Giai đoạn 3: Đối chứng máy đơn bằng DuckDB
+- [x] Giai đoạn 3: Đối chứng máy đơn bằng DuckDB
 - [ ] Giai đoạn 4: Cải tiến Spark có đo trước và sau
 - [ ] Giai đoạn 5: NoSQL so với Parquet
 - [ ] Giai đoạn 6: Notebook và dashboard
@@ -15,7 +15,7 @@ Tệp này theo dõi tiến độ. Mỗi việc xong thì đổi `[ ]` thành `[
 
 Thứ tự làm: 0, 1.2, 1.4, 2, 3, 4, 6. Nếu thời gian gấp, tối thiểu làm giai đoạn 0, mục 2.1 đến 2.3, giai đoạn 3 và biểu đồ log-log DuckDB so với Spark.
 
-Việc cần xác nhận trước khi làm: DuckDB có đọc trực tiếp `.csv.zst` được không (ảnh hưởng 3.3), và URL nguồn NOAA chính xác (ảnh hưởng 1.1, đã xác nhận ngày 2026-12-18).
+Việc cần xác nhận trước khi làm: DuckDB có đọc trực tiếp `.csv.zst` được không (ảnh hưởng 3.3, đã xác nhận là được ngày 2026-12-18), và URL nguồn NOAA chính xác (ảnh hưởng 1.1, đã xác nhận ngày 2026-12-18).
 
 ---
 
@@ -97,16 +97,16 @@ Mục tiêu: có ma trận đo đủ lượt, thứ tự công bằng, kèm số
 
 Mục tiêu: trả lời câu "tại sao cần Big Data" bằng số đo.
 
-- [ ] 3.1 Thêm DuckDB
-  - [ ] Pin phiên bản trong `docker/Dockerfile.python` và cập nhật danh sách pin trong `AGENTS.md`
-  - [ ] Viết `src/processing/duckdb_etl.py` tái tạo đúng logic ETL (lọc, khử trùng, tách segment, sự kiện, Parquet theo ngày)
-- [ ] 3.2 Cùng ngân sách tài nguyên với Spark 3 executor (`--cpus 6`, bộ nhớ tương đương, đặt `threads`, `memory_limit`, `temp_directory`)
-- [ ] 3.3 Hai kịch bản đo
-  - [ ] Cùng đầu vào CSV đã giải nén
-  - [ ] Toàn quy trình, tính cả giải nén và nạp HDFS bên Spark
-- [ ] 3.4 Kiểm tra đầu ra DuckDB và Spark giống nhau (số dòng từng bảng, từng loại sự kiện, checksum)
-- [ ] 3.5 Chạy tập lồng nhau 1, 3, 7, 31 ngày, mỗi ô từ 3 lượt
-- [ ] 3.6 Nếu chưa thấy điểm giao ở 31 ngày: tải thêm 60 hoặc 90 ngày và lặp lại (kiểm tra dung lượng ổ đĩa trước)
+- [x] 3.1 Thêm DuckDB
+  - [x] Pin phiên bản trong `docker/Dockerfile.python` và cập nhật danh sách pin trong `AGENTS.md`
+  - [x] Viết `src/processing/duckdb_etl.py` tái tạo đúng logic ETL (lọc, khử trùng, tách segment, sự kiện, Parquet theo ngày)
+- [x] 3.2 Cùng ngân sách tài nguyên với Spark 3 executor (`--cpus 6`, bộ nhớ tương đương, đặt `threads`, `memory_limit`, `temp_directory`)
+- [x] 3.3 Hai kịch bản đo
+  - [x] Cùng đầu vào CSV đã giải nén
+  - [x] Toàn quy trình, tính cả giải nén và nạp HDFS bên Spark
+- [x] 3.4 Kiểm tra đầu ra DuckDB và Spark giống nhau (số dòng từng bảng, từng loại sự kiện, checksum)
+- [x] 3.5 Chạy tập lồng nhau 1, 3, 7, 31 ngày, mỗi ô từ 3 lượt
+- [x] 3.6 Không làm, theo quyết định ngày 2026-12-18 (không thấy điểm giao ở 31 ngày). Phương án ban đầu: tải thêm 60 hoặc 90 ngày và lặp lại (kiểm tra dung lượng ổ đĩa trước)
 
 Điều kiện xong: có biểu đồ log-log thời gian theo số dòng đầu vào cho DuckDB, Spark e1, e2, e3, và đầu ra đã được đối chiếu giống nhau.
 
@@ -184,3 +184,16 @@ Ghi ngày và việc đã làm ở đây khi tích xong một mục.
 - Giải nén 31 ngày mất 88,2 giây, nạp HDFS mất 113,1 giây, đo một lượt (`runs/ingest_31d.json`).
 - Sự cố khi đo: 3 file thô trên HDFS (ngày 01, 05, 16) lỗi checksum ở lượt `31d_e2_r2`. Đã nạp lại từ bản gốc khớp MD5 với NOAA và chạy lại lượt đó. Chưa rõ nguyên nhân. 6 lượt 31d cuối ghi `git_dirty: true` vì `run_spark_benchmark.ps1` vừa thêm tùy chọn `-Resume`; code ETL không đổi.
 - Cần sửa ở giai đoạn 7: báo cáo cũ kết luận nghẽn băng thông đĩa của DataNode, trái với số đo mới.
+- 2026-12-18: xong giai đoạn 3. 32 lượt DuckDB 1.5.6 (24 lượt đo, 8 lượt làm nóng), mọi lượt giống đầu ra Spark ở từng dòng và từng cột (số thực so đến 9 chữ số thập phân). Trung vị 3 lượt đo, tính bằng giây:
+
+  | Tập | Spark 3 executor, ETL | DuckDB, CSV | Tỷ lệ | Spark 3 executor, toàn quy trình | DuckDB, tệp nén | Tỷ lệ |
+  |---|---|---|---|---|---|---|
+  | 1d | 24,6 | 1,7 | 14,3 | 35,2 | 5,6 | 6,3 |
+  | 3d | 29,3 | 4,5 | 6,5 | 52,3 | 13,6 | 3,9 |
+  | 7d | 50,0 | 10,6 | 4,7 | 97,8 | 33,8 | 2,9 |
+  | 31d | 143,1 | 56,5 | 2,5 | 344,5 | 93,3 | 3,7 |
+
+- Kết luận giai đoạn 3: không có điểm giao đến 221,8 triệu dòng. Ở quy mô này, trên một laptop, máy đơn đáp ứng tốt hơn. Từ 7d lên 31d, thời gian ETL tăng thêm của Spark (93,2 giây) vẫn gấp khoảng 2 lần của DuckDB (45,9 giây), nên số đo không cho thấy hai đường sẽ cắt nhau trên máy này. Kết quả không nói lên Spark chạy trên nhiều máy thật sẽ ra sao.
+- Giới hạn của DuckDB: RAM đỉnh của tiến trình ở 31d là 3,35 GiB (CSV) và 3,74 GiB (tệp nén), có ghi tạm ra đĩa 24 đến 38 MB. Với `memory_limit` 4 GB, đọc 31 tệp nén bị dừng vì vượt trần 4,5 GB của container; mọi lượt đo dùng 3 GB.
+- Điều kiện so sánh: cùng 6 nhân và 4,5 GB cho phần xử lý; driver và HDFS của Spark nằm ngoài mức này. Spark đọc HDFS, DuckDB đọc ổ cục bộ. Thời gian giải nén và nạp HDFS chỉ đo một lượt. Spark và DuckDB được đo vào hai khoảng thời gian khác nhau trong cùng buổi chiều.
+- Biểu đồ: `docs/figures/duckdb_vs_spark_ver1.html`, tạo lại bằng `python src/visualization/plot_engines.py`.

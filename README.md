@@ -113,6 +113,13 @@ docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app
 ```
 Script nhận `-Subset` là `1d`, `3d`, `7d`, `31d`, và cần nạp đúng tập con tương ứng lên HDFS ở bước 2 trước. Chạy nhiều tập một lần thì phải có dấu nháy: `-Subset "1d","3d","7d","31d"`. Nếu bị gián đoạn, thêm `-Resume` để bỏ qua các lượt đã xong. Script tự tắt MongoDB và Cassandra khi đo rồi bật lại. Log và số đo của từng lượt nằm ở `data/simulation/runs/<run_id>/`, bảng tổng hợp ở `data/simulation/runs/index.csv`.
 
+Đối chứng máy đơn bằng DuckDB, cùng 6 nhân và 4,5 GB RAM như Spark 3 executor. Cần có sẵn đầu ra `<tập>_e3` của Spark để đối chiếu, và khoảng 23 GB đĩa trống cho CSV giải nén trong volume `ais_duckdb_work`:
+```powershell
+.\scripts\run_duckdb_benchmark.ps1 -Subset "1d","3d","7d","31d" -MeasuredRuns 3
+python src/visualization/plot_engines.py
+```
+Biểu đồ so sánh nằm ở `docs/figures/duckdb_vs_spark_ver1.html`.
+
 ### 4. Khởi động MongoDB & Cassandra và chạy benchmark NoSQL
 ```powershell
 docker compose -f docker/docker-compose.yml --profile nosql up -d
