@@ -13,6 +13,7 @@
 - `src/processing/build_run_index.py` — Dựng lại `data/simulation/runs/index.csv` từ các thư mục lượt đo.
 - `src/processing/parse_spark_events.py` — Đọc Spark event log từ HDFS để lấy timeline task và thông số stage.
 - `src/processing/export_raw_profile.py` — Đếm giá trị khuyết theo cột và trích điểm AIS gốc của các tàu đã kiểm chứng, phục vụ notebook 01.
+- `src/processing/feed_gaps.py` — Tìm các khoảng trên 60 phút mà cả khu vực không có điểm AIS và đếm số hành trình bị cắt vì chúng.
 - `src/modeling/query_workload.py` — Hai truy vấn dùng chung: chọn mẫu truy vấn, đo độ trễ và đối chiếu kết quả.
 - `src/modeling/parquet_baseline.py` — Chạy hai truy vấn trên HDFS Parquet bằng một phiên Spark ấm.
 - `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95; đo cả DuckDB đọc thẳng Parquet.
@@ -20,7 +21,7 @@
 - `src/visualization/server.py` & `static/index.html` — Dashboard FastAPI + Plotly.js (cổng 8501): chọn ngày và vùng, xem số tàu hàng theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và lần dừng. Đọc thẳng `data/interim/parquet_31d` bằng DuckDB.
 - `src/visualization/plot_*.py` & `build_report.py` — Vẽ các biểu đồ trong `docs/figures/` và dựng báo cáo HTML từ Markdown.
 - `scripts/` — Script PowerShell chạy các đợt đo: `run_spark_benchmark.ps1`, `run_duckdb_benchmark.ps1`, `run_spark_improvement.ps1`, `run_nosql_benchmark.ps1`.
-- `docs/report/` — Báo cáo, dùng các tệp `_ver2`. Các tệp `_ver1` giữ lại để tra cứu, số liệu đã cũ.
+- `docs/report/` — Báo cáo. Đọc `baltimore_ais_full_report_ver1` để xem toàn bộ công việc, kết quả và biểu đồ; các tệp `_ver2` trình bày riêng từng phần. Các tệp `_ver1` giữ lại để tra cứu, số liệu đã cũ.
 - `notebooks/` — Ba notebook có output chạy sẵn, xem trực tiếp trên GitHub: `01_ais_data_and_quality.ipynb` (dữ liệu, lọc, kiểm chứng hành trình), `02_scaling_and_bottlenecks.ipynb` (Spark, tài nguyên, DuckDB), `03_ais_analysis_and_serving.ipynb` (tàu theo giờ, lần dừng, NoSQL và Parquet).
 - `tests/` — `test_core_logic.py` (Python thuần), `test_spark_logic.py` (cần container Spark), `test_dashboard.py` (cần image `docker-app`).
 
@@ -179,8 +180,9 @@ docker run --rm -v "${PWD}:/workspace" docker-app sh -c "pip install -q -r noteb
 ```
 
 ### 7. Dựng lại báo cáo HTML
-Sửa tệp `docs/report/*_ver2.md` rồi chạy lệnh dưới đây. HTML mở được khi không có mạng:
+Sửa tệp Markdown trong `docs/report/` (các tệp `_ver2` và `baltimore_ais_full_report_ver1.md`) rồi chạy lệnh thứ hai. Lệnh đầu vẽ lại biểu đồ của báo cáo tổng hợp, chỉ cần khi số liệu thay đổi. HTML mở được khi không có mạng:
 ```powershell
+docker run --rm -v "${PWD}:/workspace" docker-app python -m src.visualization.plot_report
 python -m src.visualization.build_report
 ```
 

@@ -1,9 +1,10 @@
-"""Turn docs/report/*_ver2.md into standalone HTML pages with navigation, cards and inline charts (stdlib only).
+"""Turn docs/report/*_ver2.md and the full report into standalone HTML pages with navigation, cards and inline charts (stdlib only).
 
 Run from the project root: python -m src.visualization.build_report
 shortcut: only the Markdown used in these reports (headings, paragraphs, tables, inline code, links, $math$), use a library if lists or nesting are needed.
 """
 
+import base64
 import glob
 import html
 import os
@@ -16,13 +17,13 @@ CSS = """
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
 .layout{display:grid;grid-template-columns:270px minmax(0,1fr)}nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px;background:#f7f7f7;border-right:1px solid var(--grid);font-size:14px}
 nav a{display:block;padding:6px 0;color:var(--ink2);text-decoration:none}nav a:hover{color:var(--ink);text-decoration:underline}nav hr{border:0;border-top:1px solid var(--grid);margin:14px 0}
-main{padding:40px 48px 80px;max-width:1080px}h1{font-size:28px;line-height:1.3;margin:0 0 16px;max-width:30ch}h2{font-size:20px;margin:44px 0 10px}p{margin:0 0 14px;max-width:75ch}a{color:#1660b0}
+main{padding:40px 48px 80px;max-width:1080px}h1{font-size:28px;line-height:1.3;margin:0 0 16px;max-width:30ch}h2{font-size:20px;margin:44px 0 10px}h3{font-size:16px;margin:26px 0 8px}p{margin:0 0 14px;max-width:75ch}a{color:#1660b0}
 code{font:0.88em ui-monospace,Consolas,monospace;background:#f3f3f3;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}i.m{font-family:Cambria,Georgia,serif}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}.cards div{border:1px solid var(--grid);border-radius:6px;padding:12px 14px}.cards span{display:block;font-size:13px;color:var(--ink2)}.cards em{font-style:normal;font-size:17px;line-height:1.35}
 .scroll{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:7px 12px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}th{font-weight:600;border-bottom-color:#999}.r{text-align:right;white-space:nowrap}
 .tag{padding:1px 8px;border-radius:10px;font-size:13px;white-space:nowrap}
 figure{margin:8px 0 22px;border:1px solid var(--grid);border-radius:6px;padding:16px}figcaption{font-size:14px;color:var(--ink2);margin-top:10px}figure h2{font-size:14px;margin:0 0 2px}figure p{font-size:13px;color:var(--ink2);margin:0 0 8px}
-.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}svg{width:100%;height:auto;display:block}svg text{fill:var(--ink2);font-size:12px}svg text.lab{fill:var(--ink)}svg .grid{stroke:var(--grid)}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}.flow{display:flex;flex-wrap:wrap}.flow section{flex:0 1 auto}figure img{width:100%;height:auto;display:block}svg{width:100%;height:auto;display:block}svg text{fill:var(--ink2);font-size:12px}svg text.lab{fill:var(--ink)}svg .grid{stroke:var(--grid)}
 .legend{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--ink2);margin-bottom:8px}.legend i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle}
 #tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #bbb;border-radius:4px;padding:6px 10px;font-size:13px;display:none}
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--grid)}main{padding:24px 18px 60px}}
@@ -59,9 +60,14 @@ def table(lines: list[str], cards: bool) -> str:
 
 
 def chart(caption: str, path: str) -> str:
-    """Copy the chart panels out of a figure page made by the plot_*.py scripts."""
+    """Copy the chart panels out of a figure page made by the plot_*.py scripts. "page.html#id" takes one <figure> of the page."""
+    path, _, name = path.partition("#")
     with open(path, encoding="utf-8") as fh:
         page = fh.read()
+    if name:
+        found = re.search(rf'<figure id="{name}">(.*?)</figure>', page, re.S)
+        assert found, f"no figure {name} in {path}"
+        return f"<figure>{found[1]}<figcaption>{html.escape(caption)}</figcaption></figure>"
     legend = re.search(r'<div class="legend">.*?</div>(?=<div class="panels">)', page, re.S)
     panels = re.findall(r"<section>.*?</section>", page, re.S)
     assert panels, f"no chart panels in {path}"
@@ -88,7 +94,7 @@ def pipeline() -> str:
     return "".join(out)
 
 
-def convert(md: str, base: str) -> str:
+def convert(md: str, base: str, version: str) -> str:
     title, nav, body, cards = "", [], [], False
     for block in re.split(r"\n\s*\n", md.strip()):
         lines = block.split("\n")
@@ -100,6 +106,8 @@ def convert(md: str, base: str) -> str:
         elif lines[0].startswith("## "):
             nav.append(f'<a href="#s{len(nav) + 1}">{inline(lines[0][3:])}</a>')
             body.append(f'<h2 id="s{len(nav)}">{inline(lines[0][3:])}</h2>')
+        elif lines[0].startswith("### "):
+            body.append(f"<h3>{inline(lines[0][4:])}</h3>")
         elif lines[0].startswith("|"):
             body.append(table(lines, cards))
             cards = False
@@ -107,19 +115,23 @@ def convert(md: str, base: str) -> str:
             body.append(pipeline())
         elif m := re.fullmatch(r"\[Biểu đồ: ([^\]]+)\]\(([^)]+)\)", block):
             body.append(chart(m[1][0].upper() + m[1][1:], os.path.join(base, m[2])))
+        elif m := re.fullmatch(r"!\[([^\]]+)\]\(([^)]+[.]png)\)", block):
+            with open(os.path.join(base, m[2]), "rb") as fh:
+                data = base64.b64encode(fh.read()).decode()
+            body.append(f'<figure><img alt="{html.escape(m[1])}" src="data:image/png;base64,{data}"><figcaption>{html.escape(m[1])}</figcaption></figure>')
         else:
             assert not re.match(r"[-*#>]|```|\d+\. ", block), f"unsupported Markdown: {block[:60]}"
             body.append(f"<p>{inline(' '.join(lines))}</p>")
     return f"""<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><style>{CSS}</style></head>
-<body><div class="layout"><nav aria-label="Mục lục">{"".join(nav)}<hr>Phiên bản 2, ngày 18/12/2026</nav><main>{"".join(body)}</main></div><div id="tip" role="status"></div><script>{JS}</script></body></html>
+<body><div class="layout"><nav aria-label="Mục lục">{"".join(nav)}<hr>Phiên bản {version}, ngày 18/12/2026</nav><main>{"".join(body)}</main></div><div id="tip" role="status"></div><script>{JS}</script></body></html>
 """
 
 
 def main() -> None:
-    for path in sorted(glob.glob("docs/report/*_ver2.md")):
+    for path in sorted(glob.glob("docs/report/*_ver2.md") + glob.glob("docs/report/*_full_report_ver*.md")):
         with open(path, encoding="utf-8") as fh:
-            page = convert(fh.read(), os.path.dirname(path))
+            page = convert(fh.read(), os.path.dirname(path), re.search(r"_ver(\d+)", path)[1])
         with open(path[:-3] + ".html", "w", encoding="utf-8", newline="\n") as fh:
             fh.write(page)
         print(f"Wrote {path[:-3]}.html")
