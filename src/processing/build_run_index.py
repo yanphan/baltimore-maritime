@@ -16,6 +16,7 @@ COLUMNS = [
     "peak_mem_gib", "peak_cpu_perc", "has_eventlog", "has_stdout",
     "spark_init_sec", "step_count_input", "step_read_filter_dedup", "step_segment_events", "step_write_parquet",
     "executor_run_sec", "executor_cpu_sec", "cpu_to_run_ratio", "jvm_gc_sec", "shuffle_write_mb", "disk_spill_mb",
+    "source", "threads", "process_peak_rss_gib", "identical_to_spark",
     "vm_disk_read_gib", "vm_iowait_perc", "vm_swap_out_mib", "vm_min_available_gib",
 ]
 
@@ -100,12 +101,15 @@ def build_row(run_dir: str) -> dict:
     meta = _load(os.path.join(run_dir, "meta.json"))
     metrics = _load(os.path.join(run_dir, "metrics.json"))
     check = _load(os.path.join(run_dir, "output_check.json"))
-    samples, peak_mem, peak_cpu = resource_peaks(os.path.join(run_dir, "resources.csv"))
+    samples, peak_mem, peak_cpu = resource_peaks(
+        os.path.join(run_dir, "resources.csv"), ("ais_duckdb",) if meta.get("engine") == "duckdb" else PIPELINE_CONTAINERS
+    )
     row = {k: meta.get(k) for k in COLUMNS}
     row.update({k: metrics.get(k) for k in COLUMNS if k in metrics})
     row["run_id"] = os.path.basename(run_dir)
     row["clean_checksum"] = check.get("ais_clean", {}).get("checksum")
     row["events_checksum"] = check.get("events", {}).get("checksum")
+    row["identical_to_spark"] = check.get("identical")
     row["resource_samples"] = samples
     row["peak_mem_gib"] = peak_mem
     row["peak_cpu_perc"] = peak_cpu
