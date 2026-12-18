@@ -1,0 +1,62 @@
+{
+ "run_id": "bridge_20240326_sensitivity_r1",
+ "instance": "data/simulation/optimization/bridge_20240326_ga_r1/instance.json",
+ "ga": {
+  "population_size": 50,
+  "num_generations": 1000,
+  "mutation_rate": 0.1,
+  "tournament_size": 3,
+  "elite": 1
+ },
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "grid": {
+  "baltimore_frame_capacity": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "virginia_frame_capacity": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "channel_open_shift_hours": [
+   -12,
+   -6,
+   0,
+   6,
+   12,
+   24
+  ],
+  "deadline_after_arrival_hours": [
+   48,
+   54,
+   60,
+   66,
+   72
+  ],
+  "port_hours_both": [
+   4,
+   8,
+   12,
+   16
+  ]
+ },
+ "started_at": "2026-12-18T13:06:29.689492+00:00",
+ "ended_at": "2026-12-18T13:08:06.527876+00:00",
+ "git_commit": "92c971da0eb53f51f9d6719b0acc89a828948aa1",
+ "code_sha256": {
+  "src/optimization/model.py": "c1c8ca945a0c073cbd14eef82c5969d23cf3bc4f7b3f18f290cfdadb9f6db986",
+  "src/optimization/ga.py": "60f4723ccf3125c1f32786a8003b2964a881e98d787cec5a800175543c69a0ac",
+  "src/optimization/run.py": "01b51cec97421780af7ad3eec0d2cb037778f64a960afa8cb3c8d06df4fc6d6c",
+  "src/optimization/exact.py": "538b718f53afca591cbfe9ea9ddfc9cdd63d73ef1564bd5ca0713b6655003367",
+  "src/optimization/sensitivity.py": "16a3b3b057c8055e144cabd7c5d6a31c7aea0ca0d3c2f2599d0b40b6c7b7ac38"
+ }
+}

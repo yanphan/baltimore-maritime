@@ -1,0 +1,72 @@
+{
+ "vessels": 15,
+ "eligible_virginia": 15,
+ "total_shipments": 1979,
+ "best_seed": 1,
+ "ga_best": {
+  "feasible": true,
+  "late_shipments": 549,
+  "late_hours": 54.5,
+  "unscheduled_vessels": 0,
+  "diverted": 6
+ },
+ "baselines": {
+  "all_wait": {
+   "feasible": true,
+   "late_shipments": 1792,
+   "late_hours": 201.207822114,
+   "unscheduled_vessels": 0,
+   "diverted": 0,
+   "reduction_late_shipments": 1243,
+   "reduction_percent": 69.36
+  },
+  "fcfs_divert": {
+   "feasible": true,
+   "late_shipments": 1338,
+   "late_hours": 102.0,
+   "unscheduled_vessels": 0,
+   "diverted": 6,
+   "reduction_late_shipments": 789,
+   "reduction_percent": 58.97
+  },
+  "priority_g": {
+   "feasible": true,
+   "late_shipments": 898,
+   "late_hours": 152.0,
+   "unscheduled_vessels": 0,
+   "diverted": 6,
+   "reduction_late_shipments": 349,
+   "reduction_percent": 38.86
+  }
+ },
+ "across_seeds": {
+  "late_shipments": {
+   "min": 549,
+   "median": 549.0,
+   "mean": 549,
+   "max": 549,
+   "stdev": 0.0
+  },
+  "late_hours": {
+   "min": 54.5,
+   "median": 54.5,
+   "mean": 54.5,
+   "max": 54.5,
+   "stdev": 0.0
+  },
+  "best_generation": {
+   "min": 4,
+   "median": 9.0,
+   "mean": 13.7,
+   "max": 48,
+   "stdev": 13.047349667014116
+  },
+  "seconds": {
+   "min": 3.499,
+   "median": 3.6585,
+   "mean": 3.6528,
+   "max": 3.764,
+   "stdev": 0.08227433783791065
+  }
+ }
+}

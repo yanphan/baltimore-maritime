@@ -18,12 +18,13 @@
 - `src/modeling/parquet_baseline.py` — Chạy hai truy vấn trên HDFS Parquet bằng một phiên Spark ấm.
 - `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95; đo cả DuckDB đọc thẳng Parquet.
 - `src/simulation/diversion.py` — Mô phỏng quyết định chờ Baltimore hoặc chuyển Virginia với giao diện thuật toán tối ưu mở.
-- `src/visualization/server.py` & `static/index.html` — Dashboard FastAPI + Plotly.js (cổng 8501): chọn ngày và vùng, xem số tàu hàng theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và lần dừng. Đọc thẳng `data/interim/parquet_31d` bằng DuckDB.
+- `src/optimization/` — Bài toán trong `docs/optimization_model.md`: `model.py` (giải mã và chấm điểm nghiệm), `ga.py` (thuật toán di truyền), `run.py` (dựng bộ dữ liệu từ AIS, chạy nhiều seed, lưu kết quả), `exact.py` (nghiệm chính xác để đối chiếu), `sensitivity.py` (độ nhạy theo từng tham số). Báo cáo ở `docs/report/baltimore_ais_optimization_report_ver1.md`. Tham số ở `configs/optimization.json`.
+- `src/visualization/server.py` & `static/index.html` — Dashboard FastAPI + Plotly.js (cổng 8000): chọn ngày và vùng, xem số tàu hàng theo giờ, giờ thiếu dữ liệu nguồn được tô nền và ghi rõ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và lần dừng. Tab Bản đồ luồng tàu phát lại vị trí tàu theo giờ, tô tuyến tàu hay đi và đếm lượt đi giữa các vùng (nền bản đồ cần Internet). Tab Thời gian xử lý hiện thời gian từng bước, tốc độ và RAM của Spark, DuckDB từ `data/simulation/runs/`; tab Tối ưu điều phối hiện kết quả GA từ `data/simulation/optimization/`. Đọc thẳng `data/interim/parquet_31d` bằng DuckDB.
 - `src/visualization/plot_*.py` & `build_report.py` — Vẽ các biểu đồ trong `docs/figures/` và dựng báo cáo HTML từ Markdown.
 - `scripts/` — Script PowerShell chạy các đợt đo: `run_spark_benchmark.ps1`, `run_duckdb_benchmark.ps1`, `run_spark_improvement.ps1`, `run_nosql_benchmark.ps1`.
 - `docs/report/` — Báo cáo. Đọc `baltimore_ais_full_report_ver1` để xem toàn bộ công việc, kết quả và biểu đồ; các tệp `_ver2` trình bày riêng từng phần. Các tệp `_ver1` giữ lại để tra cứu, số liệu đã cũ.
 - `notebooks/` — Ba notebook có output chạy sẵn, xem trực tiếp trên GitHub: `01_ais_data_and_quality.ipynb` (dữ liệu, lọc, kiểm chứng hành trình), `02_scaling_and_bottlenecks.ipynb` (Spark, tài nguyên, DuckDB), `03_ais_analysis_and_serving.ipynb` (tàu theo giờ, lần dừng, NoSQL và Parquet).
-- `tests/` — `test_core_logic.py` (Python thuần), `test_spark_logic.py` (cần container Spark), `test_dashboard.py` (cần image `docker-app`).
+- `tests/` — `test_core_logic.py` và `test_optimization.py` (Python thuần, riêng test thuật toán di truyền cần NumPy), `test_spark_logic.py` (cần container Spark), `test_dashboard.py` (cần image `docker-app`).
 
 ## Yêu cầu môi trường
 
@@ -74,7 +75,8 @@ docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app
 
 # 3. Chạy Spark ETL và benchmark 1, 2, 3 executor
 .\scripts\run_spark_benchmark.ps1 -Subset 7d -MeasuredRuns 3
-# Bước 4 cần đầu ra 31 ngày: nạp subset 31d lên HDFS rồi chạy
+# Bước 4 cần đầu ra 31 ngày: nạp đủ 31 ngày lên HDFS (cần có sẵn 31 tệp trong data/raw/) rồi chạy bản cải tiến
+docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app python src/ingestion/upload_hdfs.py --subset 31d
 .\scripts\run_spark_improvement.ps1 -Subset "31d" -MeasuredRuns 3
 
 # 4. Khởi động MongoDB, Cassandra và chạy benchmark NoSQL
@@ -87,7 +89,7 @@ docker compose -f docker/docker-compose.yml --profile app up -d app
 
 Địa chỉ giao diện:
 
-- `http://localhost:8501` Dashboard
+- `http://localhost:8000` Dashboard
 - `http://localhost:8080` Spark Master UI
 - `http://localhost:18080` Spark History Server
 - `http://localhost:9870` HDFS NameNode
@@ -122,7 +124,13 @@ docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app
 ```
 Script nhận `-Subset` là `1d`, `3d`, `7d`, `31d`, và cần nạp đúng tập con tương ứng lên HDFS ở bước 2 trước. Chạy nhiều tập một lần thì phải có dấu nháy: `-Subset "1d","3d","7d","31d"`. Nếu bị gián đoạn, thêm `-Resume` để bỏ qua các lượt đã xong. Script tự tắt MongoDB và Cassandra khi đo rồi bật lại. Log và số đo của từng lượt nằm ở `data/simulation/runs/<run_id>/`, bảng tổng hợp ở `data/simulation/runs/index.csv`.
 
-Đối chứng máy đơn bằng DuckDB, cùng 6 nhân và 4,5 GB RAM như Spark 3 executor. Cần có sẵn đầu ra `<tập>_e3` của Spark để đối chiếu, và khoảng 23 GB đĩa trống cho CSV giải nén trong volume `ais_duckdb_work`:
+Đối chứng máy đơn bằng DuckDB, cùng 6 nhân với Spark 3 executor. Cần có sẵn đầu ra `<tập>_e3` của Spark để đối chiếu, và khoảng 23 GB đĩa trống cho CSV giải nén trong volume `ais_duckdb_work`.
+
+| Bên | Giới hạn RAM khi đo |
+| :--- | :--- |
+| DuckDB | Container giới hạn 4,5 GiB (`--memory 4608m`, không thêm swap); trong đó DuckDB đặt `memory_limit=3GB` |
+| Spark | 3 executor, mỗi executor 1.536 MiB bộ nhớ heap (`executor_memory` trong `configs/pipeline.json`), tổng 4,5 GiB. Driver và HDFS nằm ngoài mức này |
+
 ```powershell
 .\scripts\run_duckdb_benchmark.ps1 -Subset "1d","3d","7d","31d" -MeasuredRuns 3
 python src/visualization/plot_engines.py
@@ -173,6 +181,31 @@ Mỗi lượt là một thư mục `data/simulation/runs/<run_id>/`, ví dụ `3
 
 `index.csv` tổng hợp mọi lượt, tạo lại bằng `python src/processing/build_run_index.py`. Ô trống nghĩa là chưa đo, không phải bằng 0.
 
+### Tối ưu điều phối tàu bằng thuật toán di truyền
+
+Bộ dữ liệu lấy từ `data/interim/mar_sample_parquet` tại 05:29 UTC ngày 26/03/2024, gồm các tàu đang chờ hoặc đang chạy về Baltimore. Kết quả ghi vào `data/simulation/optimization/<run_id>/`, không ghi đè lượt cũ:
+```powershell
+docker run --rm -v "${PWD}:/workspace" -w /workspace docker-app python -m src.optimization.run --run-id <tên lượt> --seeds 10
+```
+Thêm `--no-baseline-start` để khởi tạo hoàn toàn ngẫu nhiên, hoặc `--instance <đường dẫn instance.json>` để chạy lại đúng bộ tàu và kịch bản đã lưu mà không cần đọc AIS. Khi dùng `--instance`, phần `scenario` trong `configs/optimization.json` bị bỏ qua.
+
+| Tệp | Nội dung |
+| :--- | :--- |
+| `meta.json` | Tham số thuật toán, thời điểm, phiên bản git, mã băm của mã nguồn, phiên bản Python và NumPy |
+| `instance.json` | Kịch bản, tham số từng tàu và giá trị AIS gốc dùng để tính |
+| `metrics.json` | Nghiệm tốt nhất, ba phương án cơ sở, mức giảm, thống kê qua các seed |
+| `runs.csv`, `solutions.json` | Chỉ số và nghiệm đầy đủ của từng seed |
+| `schedule.csv` | Lịch từng tàu theo từng phương án: quyết định, thứ tự, giờ vào luồng, giờ giao, số giờ trễ |
+| `convergence.csv`, `convergence.html` | Quá trình hội tụ theo từng thế hệ |
+
+Độ nhạy và biểu đồ của báo cáo:
+```powershell
+docker run --rm -v "${PWD}:/workspace" -w /workspace docker-app python -m src.optimization.sensitivity --instance data/simulation/optimization/bridge_20240326_ga_r1/instance.json --run-id <tên lượt>
+docker run --rm -v "${PWD}:/workspace" -w /workspace docker-app python -m src.visualization.plot_optimization
+```
+
+Năng lực luồng, giờ mở luồng, thời gian qua luồng, thời gian làm hàng và hạn giao là tham số giả định, nên kết quả chỉ dùng để so các phương án trong cùng kịch bản.
+
 ### 6. Chạy lại notebook
 Mỗi notebook có ô cấu hình ở đầu trang. Notebook chỉ đọc kết quả đã lưu, không chạy lại Spark hay cơ sở dữ liệu:
 ```powershell
@@ -180,7 +213,7 @@ docker run --rm -v "${PWD}:/workspace" docker-app sh -c "pip install -q -r noteb
 ```
 
 ### 7. Dựng lại báo cáo HTML
-Sửa tệp Markdown trong `docs/report/` (các tệp `_ver2` và `baltimore_ais_full_report_ver1.md`) rồi chạy lệnh thứ hai. Lệnh đầu vẽ lại biểu đồ của báo cáo tổng hợp, chỉ cần khi số liệu thay đổi. HTML mở được khi không có mạng:
+Sửa tệp Markdown trong `docs/report/` (các tệp `_ver2`, `baltimore_ais_full_report_ver1.md` và `baltimore_ais_optimization_report_ver1.md`) rồi chạy lệnh thứ hai. Lệnh đầu vẽ lại biểu đồ của báo cáo tổng hợp, chỉ cần khi số liệu thay đổi. HTML mở được khi không có mạng:
 ```powershell
 docker run --rm -v "${PWD}:/workspace" docker-app python -m src.visualization.plot_report
 python -m src.visualization.build_report
@@ -196,4 +229,4 @@ python -m unittest discover -s tests -t .
 
 - `FileNotFoundError: Missing raw AIS file`: thiếu tệp trong `data/raw/`, xem mục Dữ liệu đầu vào.
 - `ais_spark_history` thoát ngay với lỗi kết nối socket: nó khởi động trước khi NameNode sẵn sàng. Chờ vài chục giây rồi chạy `docker start ais_spark_history`.
-- Cổng 9870, 9000, 8080, 7077, 8501, 27017, 9042 đã bị chương trình khác dùng: tắt chương trình đó hoặc đổi cổng trong `docker/docker-compose.yml`.
+- Cổng 9870, 9000, 8080, 7077, 8000, 27017, 9042 đã bị chương trình khác dùng: tắt chương trình đó hoặc đổi cổng trong `docker/docker-compose.yml`.

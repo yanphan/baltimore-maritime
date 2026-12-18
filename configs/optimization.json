@@ -1,0 +1,32 @@
+{
+  "scenario": {
+    "name": "bridge_20240326",
+    "parquet_dir": "data/interim/mar_sample_parquet",
+    "t0": "2024-03-26 05:29:00",
+    "max_position_age_hours": 2,
+    "moving_sog_knots": 1.0,
+    "inbound_cog_from": 300,
+    "inbound_cog_to": 45,
+    "inbound_lat_min": 36.96,
+    "horizon_hours": 120,
+    "frame_hours": 6,
+    "baltimore_frame_capacity": 2,
+    "virginia_frame_capacity": 3,
+    "virginia_total_capacity": 10,
+    "max_divert_draft_m": 15.0,
+    "deadline_after_arrival_hours": 54.0,
+    "standard_shipments": 120,
+    "channel_open_tiers": [[8.0, 36.0], [11.5, 42.0], [null, 48.0]],
+    "channel_transit_tiers": [
+      {"max_length_m": 200, "max_draft_m": 10.0, "hours": 1.0},
+      {"max_length_m": 250, "max_draft_m": 12.0, "hours": 1.5},
+      {"max_length_m": null, "max_draft_m": null, "hours": 2.0}
+    ],
+    "channel_transit_default_hours": 1.5,
+    "port_hours_baltimore": 8.0,
+    "road_hours_baltimore": 2.0,
+    "port_hours_virginia": 8.0,
+    "road_hours_virginia": 6.0
+  },
+  "ga": {"population_size": 50, "num_generations": 1000, "mutation_rate": 0.1, "tournament_size": 3, "elite": 1}
+}
