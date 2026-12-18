@@ -1,6 +1,7 @@
 """Parse Spark event logs from HDFS /spark-events into stage and executor timeline JSON."""
 
 import argparse
+import glob
 import json
 import os
 import urllib.request
@@ -70,7 +71,7 @@ def parse_event_log_lines(lines: list[str]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Parse Spark event logs from HDFS")
     parser.add_argument("--config", default="configs/pipeline.json")
-    parser.add_argument("--results-dir", default="data/simulation/spark_benchmarks")
+    parser.add_argument("--runs-dir", default="data/simulation/runs")
     args = parser.parse_args()
 
     with open(args.config, "r", encoding="utf-8") as fh:
@@ -78,16 +79,26 @@ def main() -> None:
 
     webhdfs = cfg["hdfs"]["webhdfs_url"].rstrip("/")
     events_dir = cfg["hdfs"]["spark_events_dir"].rstrip("/")
-    files = _webhdfs_list(webhdfs, events_dir)
+    files = set(_webhdfs_list(webhdfs, events_dir))
 
-    os.makedirs(args.results_dir, exist_ok=True)
-    parsed_index = []
-    for fname in files:
-        if fname.endswith(".inprogress"):
+    # Spark names each event log file after its app_id; match it to the run dir whose metrics.json holds that id.
+    pending = {}
+    for metrics_path in glob.glob(os.path.join(args.runs_dir, "*", "metrics.json")):
+        run_dir = os.path.dirname(metrics_path)
+        if os.path.exists(os.path.join(run_dir, "eventlog.json")):
             continue
-        lines = _webhdfs_read_lines(webhdfs, f"{events_dir}/{fname}")
+        with open(metrics_path, "r", encoding="utf-8") as fh:
+            pending[json.load(fh)["app_id"]] = run_dir
+
+    parsed_index = []
+    for app_id, run_dir in sorted(pending.items()):
+        if app_id not in files:
+            print(f"Event log not found (or still .inprogress) for {app_id}")
+            continue
+        lines = _webhdfs_read_lines(webhdfs, f"{events_dir}/{app_id}")
         summary = parse_event_log_lines(lines)
-        out_path = os.path.join(args.results_dir, f"eventlog_{fname}.json")
+        fname = app_id
+        out_path = os.path.join(run_dir, "eventlog.json")
         with open(out_path, "w", encoding="utf-8") as fh:
             json.dump(summary, fh, indent=2)
         parsed_index.append({"file": fname, "app_id": summary["app_id"], "stages": len(summary["stages"])})

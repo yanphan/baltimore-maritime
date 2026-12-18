@@ -152,6 +152,25 @@ def build_trajectories_and_events(clean_df: DataFrame, cfg: dict) -> tuple[DataF
     return trajectories, events
 
 
+CHECK_COLUMNS = {
+    "ais_clean": ["mmsi", "base_date_time", "latitude", "longitude"],
+    "trajectories": ["segment_id", "start_ts", "end_ts", "point_count"],
+    "events": ["mmsi", "segment_id", "event_type", "zone_id", "event_time"],
+}
+
+
+def output_check(spark: SparkSession, out_base: str) -> dict:
+    """Row count plus an order-independent checksum (sum of xxhash64) for each written table."""
+    result = {}
+    for table, cols in CHECK_COLUMNS.items():
+        df = spark.read.parquet(f"{out_base}/{table}")
+        row = df.agg(F.count("*").alias("rows"), F.sum(F.xxhash64(*cols).cast("decimal(38,0)")).alias("h")).first()
+        result[table] = {"rows": row["rows"], "checksum": str(row["h"]), "columns": cols}
+    by_type = spark.read.parquet(f"{out_base}/events").groupBy("event_type").count().collect()
+    result["events"]["by_type"] = {r["event_type"]: r["count"] for r in by_type}
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Spark AIS ETL and record benchmark metrics")
     parser.add_argument("--config", default="configs/pipeline.json")
@@ -162,7 +181,7 @@ def main() -> None:
     parser.add_argument("--executors", type=int, default=1)
     parser.add_argument("--warmup", action="store_true")
     parser.add_argument("--output-subdir", default="latest")
-    parser.add_argument("--results-dir", default="data/simulation/spark_benchmarks")
+    parser.add_argument("--runs-dir", default="data/simulation/runs")
     args = parser.parse_args()
 
     with open(args.config, "r", encoding="utf-8") as fh:
@@ -228,11 +247,18 @@ def main() -> None:
         "output_path": out_base,
     }
 
-    os.makedirs(args.results_dir, exist_ok=True)
-    out_json = os.path.join(args.results_dir, f"{args.run_id}.json")
-    with open(out_json, "w", encoding="utf-8") as fh:
+    run_dir = os.path.join(args.runs_dir, args.run_id)
+    os.makedirs(run_dir, exist_ok=True)
+    with open(os.path.join(run_dir, "metrics.json"), "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=2, ensure_ascii=False)
     print(json.dumps(result, ensure_ascii=False))
+
+    # Read back what was written, outside the timed window, so runs can be compared for identical output.
+    tc = time.perf_counter()
+    check = output_check(spark, out_base)
+    check["check_sec"] = round(time.perf_counter() - tc, 3)
+    with open(os.path.join(run_dir, "output_check.json"), "w", encoding="utf-8") as fh:
+        json.dump(check, fh, indent=2, ensure_ascii=False)
     spark.stop()
 
 

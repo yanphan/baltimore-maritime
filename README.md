@@ -31,7 +31,7 @@ Thư mục `data/raw/` không được commit lên Git (xem `.gitignore`). Cần
 - 7 ngày `ais-2024-01-01` đến `ais-2024-01-07` cho tập con `7d` (đủ để chạy toàn bộ các bước bên dưới).
 - Tùy chọn: `ais-2024-01-08` đến `ais-2024-01-31` cho tập `31d`, và `ais-2024-03-25` đến `ais-2024-03-27` cho tập `mar_sample`.
 
-Tên tệp khớp định dạng dữ liệu AIS công khai của NOAA theo ngày, nhưng nguồn tải chính xác cần được nhóm xác nhận. CẦN BỔ SUNG: đường dẫn tải.
+Nguồn tải: dữ liệu AIS công khai theo ngày của NOAA, danh mục năm 2024 tại https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/index.html. Mỗi tệp tải trực tiếp theo mẫu `https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/ais-YYYY-MM-DD.csv.zst`. Đã đối chiếu tệp `ais-2024-01-01.csv.zst`: dung lượng trên máy chủ và trong `data/raw/` cùng là 196.492.824 byte.
 
 ## Chạy nhanh từ đầu (Windows PowerShell)
 

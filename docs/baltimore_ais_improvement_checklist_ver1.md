@@ -1,0 +1,169 @@
+# Danh sách việc cải thiện dự án AIS Baltimore (ver1)
+
+Tệp này theo dõi tiến độ. Mỗi việc xong thì đổi `[ ]` thành `[x]`. Một giai đoạn chỉ coi là xong khi mọi việc trong đó đã tích và mục "Điều kiện xong" được đáp ứng. Số liệu chưa đo giữ nguyên là `chưa đo`.
+
+## Tiến độ tổng
+
+- [x] Giai đoạn 0: Lưu đầy đủ log và kết quả
+- [ ] Giai đoạn 1: Chất lượng dữ liệu và logic
+- [ ] Giai đoạn 2: Benchmark chặt hơn và đo tài nguyên
+- [ ] Giai đoạn 3: Đối chứng máy đơn bằng DuckDB
+- [ ] Giai đoạn 4: Cải tiến Spark có đo trước và sau
+- [ ] Giai đoạn 5: NoSQL so với Parquet
+- [ ] Giai đoạn 6: Notebook và dashboard
+- [ ] Giai đoạn 7: Cập nhật tài liệu
+
+Thứ tự làm: 0, 1.2, 1.4, 2, 3, 4, 6. Nếu thời gian gấp, tối thiểu làm giai đoạn 0, mục 2.1 đến 2.3, giai đoạn 3 và biểu đồ log-log DuckDB so với Spark.
+
+Việc cần xác nhận trước khi làm: DuckDB có đọc trực tiếp `.csv.zst` được không (ảnh hưởng 3.3), và URL nguồn NOAA chính xác (ảnh hưởng 1.1, đã xác nhận ngày 2026-12-18).
+
+---
+
+## Giai đoạn 0: Lưu đầy đủ log và kết quả
+
+Mục tiêu: mọi lượt chạy để lại dấu vết đủ để dựng lại biểu đồ mà không cần chạy lại.
+
+- [x] 0.1 Mỗi lượt chạy có thư mục `data/simulation/runs/<run_id>/`
+  - [x] `meta.json`: commit git, hash `pipeline.json`, image Docker, danh sách ngày, engine, số executor, thứ tự chạy, thời điểm bắt đầu và kết thúc
+  - [x] `metrics.json`: kết quả ETL (thời gian từng bước chưa có, làm ở 2.3)
+  - [x] `stdout.log`: log đầy đủ của `spark-submit` (dùng `Tee-Object`)
+  - [x] `eventlog.json`: event log Spark đã parse, ghép theo `run_id`
+  - [x] `resources.csv`: chuỗi số đo CPU, RAM, I/O theo thời gian (xem 2.2)
+  - [x] `output_check.json`: số dòng và checksum đầu ra
+- [x] 0.2 File chỉ mục `data/simulation/runs/index.csv`, mỗi lượt một dòng
+- [x] 0.3 Chỉ số chưa đo ghi `null`, báo cáo ghi `chưa đo`
+
+Điều kiện xong: chạy thử 1 lượt `1d` và thấy đủ các file trên trong thư mục `runs/`.
+
+---
+
+## Giai đoạn 1: Chất lượng dữ liệu và logic
+
+Mục tiêu: giải thích được 0,58% dòng giữ lại, sửa sự kiện dừng, kiểm chứng hành trình.
+
+- [ ] 1.1 Ghi nguồn dữ liệu
+  - [x] Xác nhận URL tải và ghi vào README (đang để `CẦN BỔ SUNG`)
+  - [ ] Tạo `data/raw/manifest.json`: tên file, dung lượng nén, dung lượng giải nén, số dòng, sha256
+  - [ ] `upload_hdfs.py` đo thời gian giải nén và nạp HDFS, đếm dòng
+- [ ] 1.2 Đếm số dòng qua từng bước lọc (job riêng, một lần đọc)
+  - [ ] Các bước: dòng thô, thiếu MMSI, thời gian lỗi, tọa độ không hợp lệ, SOG > 50, ngoài khung Baltimore–Virginia, `vessel_type` ngoài 70–79, trùng lặp
+  - [ ] Chia thành dòng lỗi và dòng ngoài phạm vi
+  - [ ] Lưu kết quả vào `runs/` và vẽ biểu đồ thanh ngang theo bước
+- [ ] 1.3 Quy tắc khử trùng
+  - [ ] Đếm số cặp (mmsi, thời gian) trùng nhưng khác tọa độ
+  - [ ] Thay `dropDuplicates` bằng quy tắc xác định (`row_number` kèm thứ tự sắp)
+- [ ] 1.4 Sửa sự kiện dừng
+  - [ ] Gom điểm dừng liên tiếp thành đoạn, chỉ giữ đoạn từ `min_stop_minutes` (15 phút)
+  - [ ] Xuất `stop_start`, `stop_end`, `stop_minutes`
+  - [ ] Đổi tên thành dừng suy ra từ AIS, không gọi là neo đậu
+  - [ ] Thêm test trong `tests/test_core_logic.py`
+- [ ] 1.5 Kiểm chứng hành trình cho 3 đến 5 tàu
+  - [ ] Tàu đi qua nửa đêm
+  - [ ] Tàu có khoảng mất tín hiệu hơn 60 phút
+  - [ ] Tàu sát ranh giới vùng
+- [ ] 1.6 Ghi rõ vai trò dữ liệu: tháng 01 để đo xử lý, mẫu tháng 03 để minh họa hành trình, không kết luận lưu lượng trước và sau sự cố
+
+Điều kiện xong: bảng đếm theo bước khớp tổng 221.847.844 dòng vào và 1.291.343 dòng ra của lượt 31d; test mới chạy qua.
+
+---
+
+## Giai đoạn 2: Benchmark chặt hơn và đo tài nguyên
+
+Mục tiêu: có ma trận đo đủ lượt, thứ tự công bằng, kèm số đo tài nguyên.
+
+- [ ] 2.1 Sửa `scripts/run_spark_benchmark.ps1`
+  - [ ] Thêm `31d` vào `ValidateSet`
+  - [ ] Luân phiên thứ tự executor theo vòng (1-2-3, 2-3-1, 3-1-2)
+  - [ ] Ít nhất 3 lượt đo mỗi ô, cộng 1 lượt warmup
+- [ ] 2.2 Đo tài nguyên theo thời gian
+  - [ ] Tiến trình nền chạy `docker stats` mỗi 1 đến 2 giây, ghi `resources.csv`
+  - [ ] Mở rộng `parse_spark_events.py`: spill bộ nhớ và đĩa, `executorRunTime`, `jvmGCTime`, bytes đọc và ghi
+- [ ] 2.3 Tách thời gian theo bước: giải nén, nạp HDFS, khởi tạo Spark, đọc và lọc, gom và sắp theo tàu, ghi Parquet
+- [ ] 2.4 Kiểm tra giả thuyết nghẽn I/O
+  - [ ] So CPU worker với Block I/O datanode trong stage đọc (cụm chỉ có 1 DataNode)
+  - [ ] Ghi giới hạn RAM và CPU của VM WSL2, và việc CPU có P-core lẫn E-core (đã quyết định giữ mặc định 7,622 GiB RAM, 12 luồng, swap 2 GiB, không tạo `.wslconfig`; mọi lượt giai đoạn 2 và 3 dùng cùng cấu hình này)
+  - [ ] Tắt MongoDB và Cassandra khi đo Spark, ghi cấu hình VM vào `meta.json`
+- [ ] 2.5 Chạy ma trận {1d, 3d, 7d, 31d} x {e1, e2, e3}, mỗi ô từ 3 lượt
+  - [ ] 1d
+  - [ ] 3d
+  - [ ] 7d
+  - [ ] 31d
+
+Điều kiện xong: `index.csv` có đủ 36 lượt đo (không tính warmup) và mỗi lượt có `resources.csv`.
+
+---
+
+## Giai đoạn 3: Đối chứng máy đơn bằng DuckDB
+
+Mục tiêu: trả lời câu "tại sao cần Big Data" bằng số đo.
+
+- [ ] 3.1 Thêm DuckDB
+  - [ ] Pin phiên bản trong `docker/Dockerfile.python` và cập nhật danh sách pin trong `AGENTS.md`
+  - [ ] Viết `src/processing/duckdb_etl.py` tái tạo đúng logic ETL (lọc, khử trùng, tách segment, sự kiện, Parquet theo ngày)
+- [ ] 3.2 Cùng ngân sách tài nguyên với Spark 3 executor (`--cpus 6`, bộ nhớ tương đương, đặt `threads`, `memory_limit`, `temp_directory`)
+- [ ] 3.3 Hai kịch bản đo
+  - [ ] Cùng đầu vào CSV đã giải nén
+  - [ ] Toàn quy trình, tính cả giải nén và nạp HDFS bên Spark
+- [ ] 3.4 Kiểm tra đầu ra DuckDB và Spark giống nhau (số dòng từng bảng, từng loại sự kiện, checksum)
+- [ ] 3.5 Chạy tập lồng nhau 1, 3, 7, 31 ngày, mỗi ô từ 3 lượt
+- [ ] 3.6 Nếu chưa thấy điểm giao ở 31 ngày: tải thêm 60 hoặc 90 ngày và lặp lại (kiểm tra dung lượng ổ đĩa trước)
+
+Điều kiện xong: có biểu đồ log-log thời gian theo số dòng đầu vào cho DuckDB, Spark e1, e2, e3, và đầu ra đã được đối chiếu giống nhau.
+
+---
+
+## Giai đoạn 4: Cải tiến Spark có đo trước và sau
+
+- [ ] 4.1 Bỏ `count()` quét CSV đầu vào, dùng số dòng từ manifest (đã đối chiếu với cách Spark đếm)
+- [ ] 4.2 (Tùy chọn) Tránh tính lại `trajectories` và `events` ở bước đếm rồi ghi (cache hoặc đọc lại Parquet)
+- [ ] 4.3 Đo trước và sau trên 7d và 31d, cùng số executor, mỗi bên từ 3 lượt
+- [ ] 4.4 Kiểm tra đầu ra trước và sau giống nhau
+
+Điều kiện xong: biểu đồ thanh xếp chồng theo bước, trước cạnh sau, ghi số giây tiết kiệm được.
+
+---
+
+## Giai đoạn 5: NoSQL so với Parquet
+
+- [ ] 5.1 Đo lại ổn định hơn: 3 lượt, tăng số truy vấn từ 20 lên khoảng 100
+- [ ] 5.2 Thêm cột đọc Parquet phân vùng với cùng 2 truy vấn (thời gian nạp, trung vị, P95, dung lượng)
+- [ ] 5.3 Biểu đồ strip plot độ trễ, thanh thời gian nạp và dung lượng
+- [ ] 5.4 (Tùy chọn, chỉ khi thầy yêu cầu) Lưu `job_run` và `stage_metric` vào NoSQL
+
+Điều kiện xong: bảng so sánh Parquet, MongoDB, Cassandra cho cùng 2 truy vấn, mỗi số có nguồn trong `runs/`.
+
+---
+
+## Giai đoạn 6: Notebook và dashboard
+
+- [ ] 6.1 Tách `notebooks/data_overview.ipynb` thành 3 notebook, mỗi cái có ô cấu hình đầu trang (dataset, đường dẫn kết quả, ngày hoặc `run_id`)
+  - [ ] `01_ais_data_and_quality.ipynb`
+  - [ ] `02_scaling_and_bottlenecks.ipynb`
+  - [ ] `03_ais_analysis_and_serving.ipynb`
+- [ ] 6.2 Dashboard trả lời một câu hỏi nghiệp vụ: chọn ngày và vùng, số tàu hàng duy nhất theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và các lần dừng
+- [ ] 6.3 Rà soát biểu đồ theo nguyên tắc
+  - [ ] Hiện từng lượt đo bằng chấm, không chỉ cột trung bình
+  - [ ] Dùng trục log khi dữ liệu trải nhiều bậc độ lớn
+  - [ ] Thanh xếp chồng cho thành phần, đường cho diễn biến theo thời gian, box hoặc strip cho phân bố
+  - [ ] Tiêu đề biểu đồ nêu kết luận
+- [ ] 6.4 Notebook chạy lại được từ kết quả đã lưu, output đã chạy sẵn
+
+Điều kiện xong: đổi `run_id` hoặc tập dữ liệu ở ô cấu hình thì notebook tự vẽ lại mà không chạy job nặng.
+
+---
+
+## Giai đoạn 7: Cập nhật tài liệu
+
+- [ ] 7.1 Cập nhật README: nguồn dữ liệu, cách chạy ma trận benchmark, cấu trúc `runs/`
+- [ ] 7.2 Tạo bản `_ver2` cho các báo cáo trong `docs/report/`
+- [ ] 7.3 Rà lại mọi số liệu trong báo cáo có nguồn trong `runs/`, số chưa đo ghi `chưa đo`
+
+---
+
+## Ghi chú tiến độ
+
+Ghi ngày và việc đã làm ở đây khi tích xong một mục.
+
+- 2026-12-18: tạo danh sách.
+- 2026-12-18: xong giai đoạn 0. `run_spark_benchmark.ps1` ghi `meta.json`, `stdout.log`, `resources.csv` (mẫu `docker stats` khoảng 2 giây một lần) cho từng lượt; `ais_etl.py` ghi `metrics.json` và `output_check.json` (đọc lại Parquet, ngoài khoảng đo giờ); `parse_spark_events.py` ghi `eventlog.json` vào đúng thư mục lượt; `build_run_index.py` dựng lại `index.csv`. Chạy thử 6 lượt 1d có nhãn `p0check`: đủ 6 file mỗi lượt, checksum đầu ra giống nhau ở cả 1, 2, 3 executor. Các lượt `p0check_*` đã xóa ở local và trên HDFS sau khi kiểm chứng. Thư mục `spark_benchmarks/` cũ giữ nguyên, dashboard và notebook vẫn đọc thư mục đó cho đến giai đoạn 6. Ghi nhận cho 2.4: VM Docker có 7,622 GiB RAM.
+- 2026-12-18: xong 1.1 phần URL. Nguồn https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/index.html, đã đối chiếu `ais-2024-01-01.csv.zst` cùng 196.492.824 byte. Ghi vào README.
