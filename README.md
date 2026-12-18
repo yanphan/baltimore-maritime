@@ -15,6 +15,7 @@
 - `src/simulation/diversion.py` — Mô phỏng quyết định chờ Baltimore hoặc chuyển Virginia với giao diện thuật toán tối ưu mở.
 - `src/visualization/server.py` & `static/index.html` — Dashboard web FastAPI + Plotly.js 4 màn hình (chạy bằng uvicorn, cổng 8501).
 - `scripts/` — Script PowerShell tự động chạy benchmark Spark (`run_spark_benchmark.ps1`) và NoSQL (`run_nosql_benchmark.ps1`).
+- `notebooks/data_overview.ipynb` — Tổng quan cấu trúc, thống kê dữ liệu thô 1 ngày, Parquet sạch, benchmark Spark và NoSQL. Output đã chạy sẵn, xem trực tiếp trên GitHub.
 - `tests/test_core_logic.py` — Kiểm thử logic thuần Python.
 
 ## Yêu cầu môi trường
