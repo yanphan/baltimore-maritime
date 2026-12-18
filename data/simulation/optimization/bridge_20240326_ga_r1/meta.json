@@ -1,0 +1,24 @@
+{
+ "run_id": "bridge_20240326_ga_r1",
+ "algorithm": "ga",
+ "ga": {
+  "population_size": 50,
+  "num_generations": 1000,
+  "mutation_rate": 0.1,
+  "tournament_size": 3,
+  "elite": 1
+ },
+ "seeds": 10,
+ "baseline_start": true,
+ "instance_from": "data/interim/mar_sample_parquet",
+ "started_at": "2026-12-18T13:01:07.104466+00:00",
+ "ended_at": "2026-12-18T13:01:44.068423+00:00",
+ "git_commit": "92c971da0eb53f51f9d6719b0acc89a828948aa1",
+ "code_sha256": {
+  "src/optimization/model.py": "c1c8ca945a0c073cbd14eef82c5969d23cf3bc4f7b3f18f290cfdadb9f6db986",
+  "src/optimization/ga.py": "60f4723ccf3125c1f32786a8003b2964a881e98d787cec5a800175543c69a0ac",
+  "src/optimization/run.py": "01b51cec97421780af7ad3eec0d2cb037778f64a960afa8cb3c8d06df4fc6d6c"
+ },
+ "python": "3.11.15",
+ "numpy": "2.4.6"
+}

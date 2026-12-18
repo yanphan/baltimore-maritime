@@ -16,6 +16,7 @@ app = FastAPI(title="Baltimore AIS Big Data Dashboard")
 STATIC_INDEX = os.path.join(os.path.dirname(__file__), "static", "index.html")
 PARQUET_DIR = "data/interim/parquet_31d"
 FEED_GAPS = "data/simulation/quality/feed_gaps_31d.json"
+RUNS_DIR, OPT_DIR = "data/simulation/runs", "data/simulation/optimization"
 FIGURES = {"engines": "duckdb_vs_spark_ver1.html", "improvement": "spark_improvement_ver1.html", "nosql": "nosql_vs_parquet_ver1.html"}
 # An empty zone means the whole study area.
 IN_SCOPE = "event_date = ?::DATE AND (? = '' OR zone_id = ?)"
@@ -42,7 +43,7 @@ def health() -> dict:
 
 @app.get("/")
 def index() -> FileResponse:
-    return FileResponse(STATIC_INDEX)
+    return FileResponse(STATIC_INDEX, headers={"Cache-Control": "no-cache"})  # otherwise browsers keep showing the old page after an update
 
 
 @app.get("/api/options")
@@ -136,6 +137,38 @@ def figure(name: str) -> FileResponse:
     if name not in FIGURES:
         raise HTTPException(404)
     return FileResponse(os.path.join("docs/figures", FIGURES[name]))
+
+
+@app.get("/api/benchmarks")
+def api_benchmarks() -> dict:
+    """Median of the measured ETL runs per setup and subset, with the spread of the total time. Warm-up runs are left out."""
+    df = pd.read_csv(f"{RUNS_DIR}/index.csv", dtype={"executors": "Int64"})
+    df = df[~df["warmup"] & (df["exit_code"] == 0) & df["engine"].isin(["spark", "duckdb"])]
+    keys = ["subset", "engine", "executors", "variant", "source"]
+    steps = ["step_count_input", "step_read_filter_dedup", "step_segment_events", "step_write_parquet"]
+    groups = df.groupby(keys, dropna=False)
+    out = groups[["input_rows", "duration_sec", "rows_per_sec", "peak_mem_gib", *steps]].median()
+    out = out.assign(runs=groups.size(), min_sec=groups["duration_sec"].min(), max_sec=groups["duration_sec"].max()).reset_index()
+    with open(f"{RUNS_DIR}/ingest_31d.json", "r", encoding="utf-8") as fh:
+        days = json.load(fh)["days"]
+    subsets = _load_cfg()["dataset"]["subsets"]
+    ingest = {s: round(sum(d["decompress_sec"] + d["hdfs_upload_sec"] for d in days[: len(subsets[s])]), 1) for s in df["subset"].unique()}
+    return {"setups": json.loads(out.to_json(orient="records")), "ingest_sec": ingest}
+
+
+@app.get("/api/optimization")
+def api_optimization(run: str = "") -> dict:
+    """One saved optimisation run: its metrics and the schedule of the GA and of each baseline. No run name means the first one."""
+    runs = sorted(d for d in os.listdir(OPT_DIR) if os.path.isfile(f"{OPT_DIR}/{d}/schedule.csv"))
+    run = run or runs[0]
+    if run not in runs:
+        raise HTTPException(404, "unknown run")
+    out = {"runs": runs, "run": run, "schedule": json.loads(pd.read_csv(f"{OPT_DIR}/{run}/schedule.csv", dtype={"mmsi": str}).to_json(orient="records"))}
+    for name in ("metrics", "meta", "instance"):
+        with open(f"{OPT_DIR}/{run}/{name}.json", "r", encoding="utf-8") as fh:
+            out[name] = json.load(fh)
+    out["scenario"] = out.pop("instance")["scenario"]
+    return out
 
 
 @app.get("/api/simulation")

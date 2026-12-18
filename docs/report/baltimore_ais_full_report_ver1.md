@@ -36,7 +36,7 @@ Tàu biển phát tín hiệu AIS gồm vị trí, tốc độ và thông tin đ
 
 Đề tài có hai mục tiêu. Mục tiêu thứ nhất là xây dựng quy trình biến dữ liệu AIS thô thành hành trình, lần dừng và số tàu theo giờ. Mục tiêu thứ hai là dùng chính bài toán này để đánh giá công cụ dữ liệu lớn bằng số đo lặp lại được.
 
-Phạm vi được giới hạn như sau. Tháng 01/2024 dùng để đo khả năng xử lý và mô tả tàu hàng. Mẫu ba ngày 25 đến 27/03/2024 chỉ minh họa một hành trình quanh thời điểm cầu sập. Hai khoảng này không đủ để kết luận lưu lượng thay đổi trước và sau sự cố. Phần tối ưu thứ tự tàu qua luồng mới dừng ở mô phỏng ba chính sách với tham số giả định.
+Phạm vi được giới hạn như sau. Tháng 01/2024 dùng để đo khả năng xử lý và mô tả tàu hàng. Mẫu ba ngày 25 đến 27/03/2024 chỉ minh họa một hành trình quanh thời điểm cầu sập. Hai khoảng này không đủ để kết luận lưu lượng thay đổi trước và sau sự cố. Báo cáo này chỉ trình bày mô phỏng ba chính sách với tham số giả định; phần tối ưu thứ tự tàu qua luồng nằm ở [báo cáo kết quả tối ưu](baltimore_ais_optimization_report_ver1.md).
 
 ## 3. Công việc đã thực hiện
 
@@ -404,11 +404,11 @@ Ba chính sách là tất cả chờ, chuyển theo thứ tự đến và ưu ti
 
 Với tham số mặc định, không phương án nào làm trễ hàng vì 48 giờ chờ vẫn ngắn hơn hạn 54 giờ. Khi thời gian chờ vượt 54 giờ, tất cả 4.800 lô đều trễ nếu chờ. Chuyển 10 tàu giảm còn 3.600 lô, chuyển 20 tàu còn 2.400 lô và chuyển 30 tàu còn 1.200 lô.
 
-Hai chính sách chuyển cảng cho cùng kết quả ở mọi điểm đã thử, vì mọi tàu có cùng khoảng thời gian đến hạn và cùng số lô giả định. Muốn phân biệt hai chính sách cần hạn giao và số lô khác nhau giữa các tàu, là dữ liệu đề tài chưa có. Kết quả chỉ minh họa cách hoạt động của mô hình, không phải dự báo, và chưa giải bài toán tối ưu thứ tự tàu qua luồng.
+Hai chính sách chuyển cảng cho cùng kết quả ở mọi điểm đã thử, vì mọi tàu có cùng khoảng thời gian đến hạn và cùng số lô giả định. Muốn phân biệt hai chính sách cần hạn giao và số lô khác nhau giữa các tàu, là dữ liệu đề tài chưa có. Kết quả chỉ minh họa cách hoạt động của mô hình, không phải dự báo. Bài toán tối ưu thứ tự tàu qua luồng được giải riêng trong [báo cáo kết quả tối ưu](baltimore_ais_optimization_report_ver1.md).
 
 ## 15. Dashboard và notebook
 
-Dashboard trả lời câu hỏi mỗi giờ có bao nhiêu tàu hàng trong một vùng và chúng đi đâu. Người dùng chọn ngày và vùng, bấm một cột giờ để xem danh sách tàu, rồi bấm tên tàu để xem hành trình trong ngày và các lần dừng. Giờ nào chạm vào khoảng trống của nguồn dữ liệu thì được tô nền và ghi "Thiếu dữ liệu AIS", để số 0 không bị đọc thành cảng vắng. Màn bản đồ phát lại vị trí tàu trong ngày, tô các tuyến tàu hay đi và đếm lượt đi giữa các vùng. Các màn còn lại hiển thị biểu đồ hiệu năng và mô phỏng chuyển cảng.
+Dashboard trả lời câu hỏi mỗi giờ có bao nhiêu tàu hàng trong một vùng và chúng đi đâu. Người dùng chọn ngày và vùng, bấm một cột giờ để xem danh sách tàu, rồi bấm tên tàu để xem hành trình trong ngày và các lần dừng. Giờ nào chạm vào khoảng trống của nguồn dữ liệu thì được tô nền và ghi "Thiếu dữ liệu AIS", để số 0 không bị đọc thành cảng vắng. Màn bản đồ phát lại vị trí tàu trong ngày, tô các tuyến tàu hay đi và đếm lượt đi giữa các vùng. Các màn còn lại hiển thị thời gian xử lý từng bước, biểu đồ hiệu năng, mô phỏng chuyển cảng và kết quả tối ưu điều phối.
 
 ![Hình 27. Màn hình chính của dashboard, cảng Baltimore ngày 01/01/2024](../figures/dashboard_ver1.png)
 

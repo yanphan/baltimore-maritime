@@ -49,6 +49,10 @@
     .note { background: #fdf1e7; color: var(--ink); border-left: 3px solid var(--orange); padding: 8px 12px; }
     .keys { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 13px; margin: 8px 0 12px; }
     .keys i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; } .keys i.sq { border-radius: 2px; margin-right: 0; width: 22px; }
+    .cal { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 16px 0 8px; align-items: start; }
+    .cal section { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; } .cal h3 { margin: 0; padding: 8px 12px; font-size: 14px; background: var(--soft); }
+    .ship { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 10px; margin: 8px; padding: 8px 10px; border-left: 4px solid var(--blue); background: #f1f6fd; border-radius: 3px; }
+    .ship.va { border-color: #00b894; background: #eaf8f4; } .ship time { font-weight: 600; font-variant-numeric: tabular-nums; } .ship div { color: var(--muted); font-size: 13px; } .ship .late { color: #a3410f; font-weight: 600; }
     [hidden] { display: none !important; }
     iframe { width: 100%; border: 0; display: block; height: 700px; }
     iframe.mid { height: 900px; } iframe.tall { height: 1100px; }
@@ -61,9 +65,10 @@
     <nav>
       <button class="active" data-tab="traffic">Tàu hàng theo giờ</button>
       <button data-tab="flow">Bản đồ luồng tàu</button>
-      <button data-tab="spark">Hiệu năng Spark và DuckDB</button>
+      <button data-tab="spark">Thời gian xử lý Spark, DuckDB</button>
       <button data-tab="nosql">NoSQL và Parquet</button>
       <button data-tab="sim">Mô phỏng chuyển cảng</button>
+      <button data-tab="opt">Tối ưu điều phối (GA)</button>
     </nav>
   </header>
 
@@ -133,6 +138,13 @@
     </section>
 
     <section id="spark" class="panel">
+      <div class="controls"><label>Dữ liệu <select id="bench-subset"><option value="31d">31 ngày</option><option value="7d">7 ngày</option><option value="3d">3 ngày</option><option value="1d">1 ngày</option></select></label></div>
+      <h2 id="bench-title"></h2>
+      <p id="bench-help"></p>
+      <div id="bench-chart" style="height:360px"></div>
+      <div class="keys" id="bench-keys"></div>
+      <div class="scroll" id="bench-table"></div>
+      <p style="margin-top:12px">RAM đỉnh là tổng các container tham gia: với Spark gồm cả HDFS, với DuckDB chỉ một container, nên chỉ so được giữa các dòng cùng công cụ. Hai dòng "đợt cải tiến" được đo ở một đợt riêng, chỉ so với nhau.</p>
       <iframe class="mid" data-src="/figures/engines" title="DuckDB và Spark theo số dòng đầu vào"></iframe>
       <iframe data-src="/figures/improvement" title="Spark trước và sau cải tiến"></iframe>
     </section>
@@ -150,6 +162,19 @@
       <h2 id="sim-title"></h2>
       <div id="sim-chart" style="height:260px"></div>
       <div id="sim-table"></div>
+    </section>
+    <section id="opt" class="panel">
+      <h2 id="opt-title"></h2>
+      <p>Chọn một cách điều phối để xem lịch tàu theo ngày, giờ UTC.</p>
+      <div class="seg" role="group" aria-label="Cách điều phối" id="opt-plans"></div>
+      <div id="plan-cal" class="cal"></div>
+      <div class="keys" id="plan-keys"></div>
+      <details>
+        <summary>Bảng chi tiết từng tàu</summary>
+        <div class="controls" style="margin-top:12px"><label>Lượt chạy đã lưu <select id="opt-run"></select></label></div>
+        <div id="plan-table" style="overflow-x:auto"></div>
+      </details>
+      <p style="margin-top:12px">Vị trí tàu lấy từ AIS lúc cầu sập, 26/03/2024. Giờ mở luồng, năng lực cảng và hạn giao là giả định.</p>
     </section>
   </main>
 
@@ -332,8 +357,8 @@
       }, +$('map-speed').value);
     }
 
-    function keys(items) {
-      $('map-keys').replaceChildren(...items.map(([color, label, square]) => {
+    function keys(items, el = 'map-keys') {
+      $(el).replaceChildren(...items.map(([color, label, square]) => {
         const s = document.createElement('span'), i = document.createElement('i');
         i.style.background = color; if (square) i.className = 'sq';
         s.append(i, ' ' + label); return s;
@@ -428,6 +453,87 @@
       loadMap();
     }
 
+    // --- Processing time tab: medians of the saved benchmark runs -----------------------------------------------------
+    const STEPS = [['step_count_input', 'Đếm đầu vào', '#257de0'], ['step_read_filter_dedup', 'Đọc, lọc, khử trùng', '#f47230'], ['step_segment_events', 'Tách hành trình, sự kiện', '#00b894'], ['step_write_parquet', 'Ghi Parquet', '#f2a600']];
+    const one = v => v == null ? '' : v.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const setupName = s => s.engine === 'duckdb' ? `DuckDB, ${s.source === 'csv' ? 'tệp CSV' : 'tệp nén .zst'}`
+      : s.variant === 'compact' ? 'Spark 3 đã cải tiến, đợt cải tiến' : s.variant === 'baseline' ? 'Spark 3 bản gốc, đợt cải tiến' : `Spark ${s.executors} executor`;
+    let bench = null;
+
+    async function loadBench() {
+      bench ??= await get('/api/benchmarks');
+      const sub = $('bench-subset').value, day = $('bench-subset').selectedOptions[0].text, rank = s => (s.engine === 'duckdb' ? 20 : s.variant ? 10 : 0) + (s.variant === 'compact' || s.source === 'zst' ? 1 : 0) + (s.variant ? 0 : s.executors ?? 0);
+      const rows = bench.setups.filter(s => s.subset === sub && s.variant !== 'manifest').sort((a, b) => rank(a) - rank(b)).map(s => ({ ...s, name: setupName(s) }));
+      const spark = rows.find(s => s.engine === 'spark' && !s.variant && s.executors === 3), duck = rows.find(s => s.source === 'csv');
+      $('bench-title').textContent = `${day}, ${(spark.input_rows / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} triệu dòng: Spark 3 executor mất ${one(spark.duration_sec)} giây, DuckDB mất ${one(duck.duration_sec)} giây`;
+      $('bench-help').textContent = `Trung vị các lượt đo trên cùng một laptop, chưa tính lượt làm nóng. Trước khi chạy, Spark cần thêm ${one(bench.ingest_sec[sub])} giây giải nén và nạp HDFS (đo một lượt). Mỗi bước là trung vị riêng và chưa gồm khởi động, nên tổng các bước có thể lệch với tổng thời gian.`;
+      const narrow = $('bench-chart').clientWidth < 600;
+      keys(STEPS.map(([, label, color]) => [color, label, true]), 'bench-keys');
+      await Plotly.react('bench-chart', [...STEPS.map(([key, label, color]) => ({ type: 'bar', orientation: 'h', y: rows.map(r => r.name), x: rows.map(r => r[key]), marker: { color },
+          text: rows.map(r => `${one(r[key])} giây`), textposition: 'none', hovertemplate: `${label}: %{text}<extra></extra>` })),
+        { type: 'scatter', mode: 'text', y: rows.map(r => r.name), x: rows.map(r => STEPS.reduce((a, [k]) => a + r[k], 0)), text: rows.map(r => `  ${one(r.duration_sec)} giây`), textposition: 'middle right', cliponaxis: false, hoverinfo: 'skip' }],
+        { ...LAYOUT, barmode: 'stack', margin: { l: narrow ? 130 : 220, r: narrow ? 70 : 90, t: 8, b: 44 }, xaxis: { title: 'Giây', rangemode: 'tozero', gridcolor: '#e6e6e6', fixedrange: true, nticks: narrow ? 4 : 8 },
+          yaxis: { autorange: 'reversed', fixedrange: true, tickvals: rows.map(r => r.name), ticktext: rows.map(r => narrow ? r.name.replace(', ', '<br>') : r.name) } }, CONFIG);
+      table($('bench-table'), [{ key: 'name', label: 'Cấu hình' }, { key: 'total', label: 'Tổng (giây)', num: true }, { key: 'range', label: 'Nhỏ nhất – lớn nhất', num: true }, { key: 'runs', label: 'Số lượt', num: true },
+        { key: 'speed', label: 'Triệu dòng/giây', num: true }, { key: 'ram', label: 'RAM đỉnh (GiB)', num: true }, ...STEPS.map(([k, label]) => ({ key: `${k}_s`, label: `${label} (giây)`, num: true }))],
+        rows.map(r => ({ name: r.name, runs: r.runs, total: one(r.duration_sec), range: `${one(r.min_sec)} – ${one(r.max_sec)}`, speed: one(r.rows_per_sec / 1e6), ram: one(r.peak_mem_gib), ...Object.fromEntries(STEPS.map(([k]) => [`${k}_s`, one(r[k])])) })), '');
+    }
+    $('bench-subset').onchange = loadBench;
+
+    // --- Optimisation tab: one saved run, four plans ------------------------------------------------------------------
+    const PLANS = { all_wait: 'Tất cả chờ', fcfs_divert: 'Đến trước chuyển trước', priority_g: 'Ưu tiên tàu gấp', ga_best: 'GA' };
+    let opt = null, planKey = 'ga_best';
+
+    async function loadOpt(run = '') {
+      opt = await get('/api/optimization', { run });
+      if (!$('opt-run').options.length) opt.runs.forEach(r => $('opt-run').add(new Option(r, r)));
+      $('opt-run').value = opt.run;
+      const m = opt.metrics, values = { ...m.baselines, ga_best: m.ga_best };
+      const lots = k => values[k].feasible ? `${values[k].late_shipments.toLocaleString('vi-VN')} lô trễ` : 'không xếp hết tàu';
+      $('opt-title').textContent = `GA: ${lots('ga_best')}, nếu tất cả tàu cùng chờ: ${lots('all_wait')}`;
+      $('opt-plans').replaceChildren(...['ga_best', 'priority_g', 'fcfs_divert', 'all_wait'].map(k => {
+        const b = document.createElement('button');
+        b.dataset.plan = k; b.textContent = `${PLANS[k]}: ${lots(k)}`; b.onclick = () => showPlan(k);
+        return b;
+      }));
+      showPlan(planKey);
+    }
+
+    function showPlan(key) {
+      planKey = key;
+      document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === key));
+      const rows = opt.schedule.filter(r => r.method === key).sort((a, b) => (a.queue_position ?? 99) - (b.queue_position ?? 99) || a.name.localeCompare(b.name));
+      const wait = r => r.decision !== 'divert_virginia', start = Date.parse(opt.scenario.t0.replace(' ', 'T') + 'Z');
+      const when = h => { const d = new Date(start + Math.round(h * 60) * 60000).toISOString(); return { day: d.slice(0, 10), time: d.slice(11, 16), label: `${d.slice(8, 10)}/${d.slice(5, 7)} ${d.slice(11, 16)}` }; };
+      const at = h => h == null ? '' : when(h).label, days = new Map();
+      const main = r => wait(r) ? r.enter_channel_h : r.arrive_virginia_h;  // the moment that puts a ship on the calendar
+      [...rows].sort((a, b) => (main(a) ?? 1e9) - (main(b) ?? 1e9)).forEach(r => {
+        const w = main(r) == null ? null : when(main(r)), key = w?.day ?? '';
+        if (!days.has(key)) days.set(key, []);
+        days.get(key).push({ ...r, time: w?.time ?? '' });
+      });
+      const add = (parent, tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; parent.append(e); return e; };
+      $('plan-cal').replaceChildren(...[...days].map(([day, ships]) => {
+        const col = document.createElement('section');
+        add(col, 'h3', day ? `${new Date(day).toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', timeZone: 'UTC' })} · ${ships.length} tàu` : `Chưa xếp được lịch · ${ships.length} tàu`);
+        ships.forEach(r => {
+          const card = add(col, 'div', '', wait(r) ? 'ship' : 'ship va');
+          add(card, 'time', r.time);
+          const box = document.createElement('span'); card.append(box);
+          add(box, 'b', r.name);
+          add(box, 'div', wait(r) ? `Vào luồng Baltimore, thứ ${r.queue_position}` : 'Tới cảng Virginia');
+          if (r.delivered_h != null) add(box, 'div', `Giao hàng ${at(r.delivered_h)}, ${r.late ? `trễ ${one(r.late_hours)} giờ` : 'đúng hạn'}`, r.late ? 'late' : '');
+        });
+        return col;
+      }));
+      keys([['#257de0', 'Chờ rồi vào Baltimore', true], ['#00b894', 'Chuyển sang Virginia', true]], 'plan-keys');
+      table($('plan-table'), [{ key: 'name', label: 'Tàu' }, { key: 'what', label: 'Quyết định' }, { key: 'queue', label: 'Thứ tự qua luồng', num: true }, { key: 'enter', label: 'Vào luồng' }, { key: 'va', label: 'Tới Virginia' },
+        { key: 'done', label: 'Giao hàng' }, { key: 'due', label: 'Hạn giao' }, { key: 'late', label: 'Trễ (giờ)', num: true }, { key: 'shipments', label: 'Số lô', num: true }],
+        rows.map(r => ({ name: r.name, what: wait(r) ? 'Chờ ở Baltimore' : 'Chuyển sang Virginia', queue: r.queue_position ?? '', enter: at(r.enter_channel_h), va: wait(r) ? '' : at(r.arrive_virginia_h), done: at(r.delivered_h), due: at(r.deadline_h),
+          late: r.late_hours == null ? '' : r.late ? one(r.late_hours) : '0', shipments: r.shipments })), '');
+    }
+    $('opt-run').onchange = () => loadOpt($('opt-run').value);
+
     async function loadSim() {
       $('cap-val').textContent = $('cap').value; $('wait-val').textContent = $('wait').value;
       const d = await get('/api/simulation', { virginia_capacity: $('cap').value, baltimore_wait: $('wait').value });
@@ -447,6 +553,8 @@
       document.querySelectorAll(`#${b.dataset.tab} iframe:not([src])`).forEach(f => f.src = f.dataset.src);
       stopPlay();
       if (b.dataset.tab === 'sim') loadSim();
+      if (b.dataset.tab === 'spark') loadBench();
+      if (b.dataset.tab === 'opt' && !opt) loadOpt();
       if (b.dataset.tab === 'flow') openMap();
     });
     $('cap').oninput = $('wait').oninput = loadSim;

@@ -1,4 +1,4 @@
-"""Turn docs/report/*_ver2.md and the full report into standalone HTML pages with navigation, cards and inline charts (stdlib only).
+"""Turn docs/report/*_ver2.md, the full report and the optimisation report into standalone HTML pages with navigation, cards and inline charts (stdlib only).
 
 Run from the project root: python -m src.visualization.build_report
 shortcut: only the Markdown used in these reports (headings, paragraphs, tables, inline code, links, $math$), use a library if lists or nesting are needed.
@@ -43,7 +43,7 @@ def inline(text: str) -> str:
             continue
         part = html.escape(part, quote=False)
         part = re.sub(r"\$([^$]+)\$", lambda m: '<i class="m">' + m[1].replace("\\max", "max").replace("-", "−") + "</i>", part)
-        parts[i] = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{re.sub(r"_ver2[.]md$", "_ver2.html", m[2])}">{m[1]}</a>', part)
+        parts[i] = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{re.sub(r"(_ver2|_optimization_report_ver1)[.]md$", r"\1.html", m[2])}">{m[1]}</a>', part)
     return "".join(parts)
 
 
@@ -129,7 +129,7 @@ def convert(md: str, base: str, version: str) -> str:
 
 
 def main() -> None:
-    for path in sorted(glob.glob("docs/report/*_ver2.md") + glob.glob("docs/report/*_full_report_ver*.md")):
+    for path in sorted(glob.glob("docs/report/*_ver2.md") + glob.glob("docs/report/*_full_report_ver*.md") + glob.glob("docs/report/*_optimization_report_ver*.md")):
         with open(path, encoding="utf-8") as fh:
             page = convert(fh.read(), os.path.dirname(path), re.search(r"_ver(\d+)", path)[1])
         with open(path[:-3] + ".html", "w", encoding="utf-8", newline="\n") as fh:

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kế hoạch triển khai hệ thống phân tích dữ liệu AIS cảng Baltimore</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-light: #1a3d5c;
+      --teal: #0e7490;
+      --teal-soft: #ecfeff;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --emerald-bg: #d1fae5;
+      --emerald-fg: #047857;
+      --amber-bg: #fef3c7;
+      --amber-fg: #b45309;
+      --slate-bg: #f1f5f9;
+      --slate-fg: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 16px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--navy);
+      color: #e2e8f0;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--navy-light);
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 8px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      line-height: 1.4;
+      color: #ffffff;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-list a:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+
+    .sidebar-footer {
+      font-size: 12px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 14px;
+    }
+
+    .main {
+      padding: 40px 48px 72px;
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #164e63 100%);
+      color: #ffffff;
+      padding: 36px 40px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 25px rgba(15, 41, 66, 0.12);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 27px;
+      line-height: 1.3;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 15.5px;
+      max-width: 840px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--teal);
+      margin-top: 6px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px 34px;
+      margin-bottom: 26px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .section h2 {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section p {
+      margin-bottom: 14px;
+      color: var(--text);
+      text-align: justify;
+    }
+
+    .callout {
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      padding: 15px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+      font-size: 14.5px;
+      color: #164e63;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 600;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .badge-ready { background: var(--emerald-bg); color: var(--emerald-fg); }
+    .badge-unmeasured { background: var(--amber-bg); color: var(--amber-fg); }
+    .badge-plan { background: var(--slate-bg); color: var(--slate-fg); }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .main { padding: 24px 18px 48px; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-eyebrow">Kế hoạch triển khai</div>
+        <div class="brand-title">Phân tích dữ liệu AIS, benchmark Spark, so sánh NoSQL và dashboard cảng Baltimore</div>
+        <ul class="nav-list">
+          <li><a href="#muc-tieu">1. Mục tiêu và câu hỏi</a></li>
+          <li><a href="#hien-trang">2. Hiện trạng và phần cứng</a></li>
+          <li><a href="#ha-tang">3. Hạ tầng Docker Compose</a></li>
+          <li><a href="#xu-ly-ais">4. Xử lý dữ liệu AIS</a></li>
+          <li><a href="#benchmark-spark">5. Benchmark Spark</a></li>
+          <li><a href="#so-sanh-nosql">6. So sánh NoSQL</a></li>
+          <li><a href="#dashboard">7. Dashboard và chuyển cảng</a></li>
+          <li><a href="#lo-trinh">8. Lộ trình và điểm mở</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">
+        Dự án baltimore-maritime-bigdata<br>
+        Phiên bản kế hoạch: ver2
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <div class="hero-eyebrow">Kế hoạch thực hiện đồ án</div>
+        <h1>Quy trình từ dữ liệu AIS gốc đến dashboard hiệu năng và ví dụ điều phối cảng Baltimore</h1>
+        <p>Tài liệu tổng hợp kế hoạch triển khai hạ tầng Docker, đường ống HDFS và Apache Spark, thử nghiệm mở rộng 1–2–3 executor, đối chiếu Parquet với MongoDB và Cassandra, cùng dashboard FastAPI minh họa quyết định chờ Baltimore hay chuyển Virginia. Phiên bản 2 thay Streamlit bằng FastAPI và Plotly.js cho phần dashboard; các phần khác giữ nguyên nội dung của phiên bản 1.</p>
+      </header>
+
+      <section class="metrics-grid" aria-label="Thông số môi trường đã kiểm tra">
+        <div class="metric-card">
+          <div class="metric-label">Máy chủ vật lý</div>
+          <div class="metric-value">8 nhân / 15,73 GB</div>
+          <div class="metric-sub">Intel Core i5-12450H (12 luồng)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Docker image đã tải</div>
+          <div class="metric-value">5 / 5 image</div>
+          <div class="metric-sub">Hadoop, Spark, Mongo, Cassandra, Python</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Dữ liệu AIS trong data/raw</div>
+          <div class="metric-value">7 tệp ngày</div>
+          <div class="metric-sub">01/01/2024 đến 07/01/2024 (.csv.zst)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Số liệu thực nghiệm</div>
+          <div class="metric-value">Chưa đo</div>
+          <div class="metric-sub">Đo sau khi dựng xong từng giai đoạn</div>
+        </div>
+      </section>
+
+      <section id="muc-tieu" class="section">
+        <div class="section-eyebrow">Phần 1</div>
+        <h2>Mục tiêu và bốn câu hỏi thực nghiệm</h2>
+        <p>Mục tiêu của đề tài là xây dựng một quy trình hoàn chỉnh, có khả năng tái lập từ tệp AIS nén gốc đến lưu trữ phân tán trên HDFS, xử lý song song bằng Apache Spark, đánh giá hiệu năng theo số lượng executor, so sánh truy vấn giữa Apache Parquet, MongoDB và Cassandra, và trực quan hóa trên dashboard viết bằng FastAPI và Plotly.js. Thứ tự ưu tiên triển khai đặt trọng tâm vào việc hoàn thành trước cụm HDFS, luồng xử lý Spark, bộ benchmark và dashboard hiệu năng; ví dụ minh họa quyết định chuyển cảng Baltimore sang Virginia được tích hợp ngay sau khi các thành phần nền tảng vận hành ổn định.</p>
+        <p>Bốn câu hỏi thực nghiệm mà hệ thống cần trả lời bằng số liệu đo được gồm: thứ nhất, Apache Spark biến đổi các điểm AIS rời rạc thành hành trình và sự kiện tàu như thế nào; thứ hai, trên cùng một khối lượng dữ liệu, cấu hình 1, 2 và 3 executor xử lý mất bao lâu, giai đoạn nào tốn thời gian nhất và nguyên nhân; thứ ba, MongoDB và Cassandra khác nhau như thế nào khi nạp cùng tập dữ liệu và phục vụ cùng bộ truy vấn; thứ tư, kết quả xử lý AIS có thể dùng như thế nào để minh họa quyết định chờ tại Baltimore hoặc chuyển sang cảng thay thế tại Virginia.</p>
+      </section>
+
+      <section id="hien-trang" class="section">
+        <div class="section-eyebrow">Phần 2</div>
+        <h2>Hiện trạng workspace và ràng buộc phần cứng thực tế</h2>
+        <p>Qua kiểm tra trực tiếp môi trường tại thời điểm lập kế hoạch, toàn bộ dự án chạy trên một máy chủ vật lý Windows với bộ vi xử lý Intel Core i5-12450H (8 nhân vật lý, 12 luồng xử lý) và dung lượng RAM 15,73 GB. Các thư mục <code>configs</code>, <code>docker</code>, <code>scripts</code> và <code>src</code> hiện mới ở dạng khung rỗng, chưa có tệp <code>AGENTS.md</code>. Thư mục <code>data/raw</code> đã có sẵn bảy tệp dữ liệu AIS nén từ ngày 01 đến 07 tháng 01 năm 2024, đủ dùng cho cả kịch bản một ngày và ba ngày mà không cần tải thêm.</p>
+        <div class="callout">
+          Chiến lược quản lý tài nguyên trên 15,73 GB RAM: sử dụng Docker Compose profiles để tách biệt giai đoạn benchmark Spark (tạm tắt MongoDB và Cassandra khi đo 1, 2, 3 executor) và cố định mỗi executor 2 nhân cùng khoảng 1,5 đến 2 GB RAM nhằm tránh tràn bộ nhớ.
+        </div>
+      </section>
+
+      <section id="ha-tang" class="section">
+        <div class="section-eyebrow">Phần 3</div>
+        <h2>Kiến trúc hạ tầng Docker Compose và bảng thành phần</h2>
+        <p>Hạ tầng được tổ chức trong <code>docker/docker-compose.yml</code> sử dụng đúng năm image đã chốt, kết nối qua một mạng nội bộ chung và gắn volume bền vững cho dữ liệu HDFS, event log của Spark, cơ sở dữ liệu NoSQL và kết quả benchmark. Số lượng executor thực tế tham gia từng lần chạy sẽ được xác nhận trực tiếp từ Spark UI và tệp event log lưu trên HDFS.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thành phần</th>
+                <th>Image Docker</th>
+                <th>Vai trò và ghi chú cấu hình</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>HDFS NameNode và DataNode</td>
+                <td><code>apache/hadoop:3.4.2</code></td>
+                <td>Lưu trữ tệp AIS gốc, các bảng Parquet đầu ra và thư mục <code>/spark-events</code></td>
+                <td><span class="badge badge-ready">Đã tải (3,51 GB)</span></td>
+              </tr>
+              <tr>
+                <td>Spark Master, 3 Worker, History Server, spark-submit</td>
+                <td><code>apache/spark:3.5.8-scala2.12-java17-python3-ubuntu</code></td>
+                <td>Dùng chung một image; điều chỉnh 1, 2 hoặc 3 executor qua tham số <code>spark-submit</code></td>
+                <td><span class="badge badge-ready">Đã tải (1,85 GB)</span></td>
+              </tr>
+              <tr>
+                <td>MongoDB</td>
+                <td><code>mongo:7.0.37</code></td>
+                <td>Lưu điểm AIS sạch và sự kiện hành trình để benchmark truy vấn tài liệu</td>
+                <td><span class="badge badge-ready">Đã tải (1,19 GB)</span></td>
+              </tr>
+              <tr>
+                <td>Cassandra</td>
+                <td><code>cassandra:4.1.12</code></td>
+                <td>Nạp cùng tập điểm AIS và sự kiện để đối chiếu với MongoDB</td>
+                <td><span class="badge badge-ready">Đã tải (504 MB)</span></td>
+              </tr>
+              <tr>
+                <td>Python ứng dụng và dashboard</td>
+                <td><code>python:3.11.15-slim-bookworm</code></td>
+                <td>Cài <code>pyarrow==20.0.0</code>, <code>pymongo==4.13.2</code>, <code>cassandra-driver==3.29.2</code>, <code>pandas==2.2.3</code>, <code>fastapi==0.115.12</code>, <code>uvicorn==0.34.0</code>, <code>plotly==6.1.2</code>, <code>zstandard==0.23.0</code></td>
+                <td><span class="badge badge-ready">Đã tải (198 MB)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="diagram-box" aria-label="Sơ đồ luồng dữ liệu và thành phần hệ thống">
+          <svg viewBox="0 0 920 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7490"/>
+              </marker>
+            </defs>
+            <rect x="10" y="25" width="150" height="145" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="85" y="55" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">1. AIS Raw</text>
+            <text x="85" y="80" text-anchor="middle" font-size="11.5" fill="#475569">7 tệp .csv.zst</text>
+            <text x="85" y="100" text-anchor="middle" font-size="11.5" fill="#475569">Giải nén lên HDFS</text>
+            <text x="85" y="145" text-anchor="middle" font-size="11" fill="#0e7490">src/ingestion</text>
+
+            <line x1="160" y1="97" x2="190" y2="97" stroke="#0e7490" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="195" y="25" width="175" height="145" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="282" y="55" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">2. Apache Spark</text>
+            <text x="282" y="80" text-anchor="middle" font-size="11.5" fill="#475569">Đo 1, 2, 3 executor</text>
+            <text x="282" y="100" text-anchor="middle" font-size="11.5" fill="#475569">Tạo hành trình, sự kiện</text>
+            <text x="282" y="120" text-anchor="middle" font-size="11.5" fill="#475569">Lưu Parquet + Event log</text>
+            <text x="282" y="145" text-anchor="middle" font-size="11" fill="#0e7490">src/processing</text>
+
+            <line x1="370" y1="97" x2="400" y2="97" stroke="#0e7490" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="405" y="25" width="165" height="145" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="487" y="55" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">3. Benchmark DB</text>
+            <text x="487" y="80" text-anchor="middle" font-size="11.5" fill="#475569">Mốc Parquet (Spark)</text>
+            <text x="487" y="100" text-anchor="middle" font-size="11.5" fill="#475569">MongoDB 7.0.37</text>
+            <text x="487" y="120" text-anchor="middle" font-size="11.5" fill="#475569">Cassandra 4.1.12</text>
+            <text x="487" y="145" text-anchor="middle" font-size="11" fill="#0e7490">ID ổn định</text>
+
+            <line x1="570" y1="97" x2="600" y2="97" stroke="#0e7490" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="605" y="25" width="145" height="145" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="1.5"/>
+            <text x="677" y="55" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">4. Chuyển cảng</text>
+            <text x="677" y="80" text-anchor="middle" font-size="11.5" fill="#164e63">Chờ Baltimore</text>
+            <text x="677" y="100" text-anchor="middle" font-size="11.5" fill="#164e63">hay chuyển Virginia</text>
+            <text x="677" y="145" text-anchor="middle" font-size="11" fill="#0e7490">src/simulation</text>
+
+            <line x1="750" y1="97" x2="780" y2="97" stroke="#0e7490" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="785" y="25" width="125" height="145" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="847" y="55" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">5. Dashboard</text>
+            <text x="847" y="80" text-anchor="middle" font-size="11.5" fill="#475569">FastAPI, Plotly.js</text>
+            <text x="847" y="100" text-anchor="middle" font-size="11.5" fill="#475569">Plotly 6.1.2</text>
+            <text x="847" y="145" text-anchor="middle" font-size="11" fill="#0e7490">4 màn hình</text>
+          </svg>
+        </div>
+      </section>
+
+      <section id="xu-ly-ais" class="section">
+        <div class="section-eyebrow">Phần 4</div>
+        <h2>Quy trình xử lý dữ liệu AIS và kiểm chứng hành trình thật</h2>
+        <p>Toàn bộ tham số lọc vùng tọa độ Baltimore–Virginia, mã tàu hàng <code>vessel_type</code> từ 70 đến 79, ngưỡng tốc độ dừng, ngưỡng thời gian mất tín hiệu để tách đoạn hành trình và đa giác vùng địa lý được đưa vào tệp cấu hình <code>configs/pipeline.yaml</code>. Mã nguồn <code>src/ingestion</code> giải nén tệp <code>.csv.zst</code> và nạp CSV theo ngày lên HDFS, còn <code>src/processing</code> chạy PySpark với lược đồ 17 cột khai báo tường minh, chuẩn hóa giờ UTC, loại bỏ tọa độ lỗi và bản ghi trùng lặp.</p>
+        <p>Sau bước lọc không gian và lọc tàu hàng, Spark gom điểm theo <code>mmsi</code>, sắp xếp theo thời gian qua nhiều ngày và tách đoạn khi mất tín hiệu quá ngưỡng. Hệ thống nhận diện sự kiện tàu vào vùng, dừng và rời vùng; những hành trình thiếu dữ liệu để xác định vùng tiếp theo được ghi trạng thái <code>chua_xac_dinh</code>. Ba bảng đầu ra gồm điểm AIS sạch, hành trình và sự kiện được ghi dưới dạng Parquet trên HDFS. Sau khi chạy xong dữ liệu một ngày đầu tiên, nhóm chọn ít nhất một hành trình tàu thật để đối chiếu trực tiếp giữa điểm AIS gốc, đường đi trên bản đồ và sự kiện Spark trích xuất.</p>
+      </section>
+
+      <section id="benchmark-spark" class="section">
+        <div class="section-eyebrow">Phần 5</div>
+        <h2>Kế hoạch benchmark Apache Spark với 1, 2 và 3 executor</h2>
+        <p>Thử nghiệm benchmark Spark dùng cùng một mã ETL, cùng tập tệp đầu vào (bắt đầu với dữ liệu một ngày và mở rộng sang ba ngày) và cùng cấu hình phân vùng cho cả ba mức 1, 2 và 3 executor. Tài nguyên nhân xử lý và RAM của mỗi executor được giữ cố định, đồng thời ghi rõ tổng tài nguyên từng lần chạy và số máy vật lý (1 máy).</p>
+        <p>Thời gian được đo từ lúc đọc CSV trên HDFS đến lúc ghi xong Parquet. Mỗi cấu hình có một lượt làm nóng riêng, sau đó chạy lặp lại (dự kiến 3 lượt đo) để lấy giá trị trung vị. Kết quả lưu theo mã <code>run_id</code> gồm cấu hình, số dòng vào, số dòng ra, thời gian hoàn thành, dòng mỗi giây, số task theo executor, thời gian và lượng shuffle theo stage, kèm event log trên HDFS để mở lại bằng History Server. Đầu ra của cả ba cấu hình được kiểm tra tương đương. Mọi chỉ số hiện đang ở trạng thái <span class="badge badge-unmeasured">chưa đo</span>.</p>
+      </section>
+
+      <section id="so-sanh-nosql" class="section">
+        <div class="section-eyebrow">Phần 6</div>
+        <h2>Kế hoạch lưu trữ nhật ký và so sánh Parquet, MongoDB, Cassandra</h2>
+        <p>Hệ thống tách biệt hai mục đích dữ liệu: điểm AIS sạch và sự kiện hành trình dùng để so sánh MongoDB và Cassandra, còn Spark event log trên HDFS dùng để trực quan hóa timeline executor và phân tích hiệu năng. Cùng một bộ Parquet được xuất từ HDFS sang vùng làm việc rồi dùng Python nạp vào hai cơ sở dữ liệu với ID ổn định để chạy lại phép nạp mà vẫn kiểm soát được số bản ghi. Parquet truy vấn qua một phiên Spark đang chạy sẵn đóng vai trò mốc chuẩn, đồng thời tách riêng thời gian chuẩn bị, thời gian nạp và thời gian truy vấn.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hệ thống lưu trữ</th>
+                <th>Thiết kế bảng và chỉ mục cho hai truy vấn</th>
+                <th>Chỉ số cần đo</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Apache Parquet (Spark session)</td>
+                <td>Phân vùng theo ngày trên HDFS làm mốc chuẩn đối chiếu kết quả</td>
+                <td>Độ trễ trung vị và P95 trên cùng tập truy vấn</td>
+                <td><span class="badge badge-unmeasured">Chưa đo</span></td>
+              </tr>
+              <tr>
+                <td>MongoDB 7.0.37</td>
+                <td>Chỉ mục ghép <code>(mmsi, event_date, base_date_time)</code> và <code>(zone_id, event_date, event_time)</code></td>
+                <td>Thời gian chuẩn bị, thời gian nạp, dung lượng, độ trễ trung vị và P95</td>
+                <td><span class="badge badge-unmeasured">Chưa đo</span></td>
+              </tr>
+              <tr>
+                <td>Cassandra 4.1.12</td>
+                <td><code>PRIMARY KEY ((mmsi, event_date), base_date_time, point_id)</code> và <code>PRIMARY KEY ((zone_id, event_date), event_time, event_id)</code></td>
+                <td>Thời gian chuẩn bị, thời gian nạp, dung lượng, độ trễ trung vị và P95</td>
+                <td><span class="badge badge-unmeasured">Chưa đo</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section">
+        <div class="section-eyebrow">Phần 7</div>
+        <h2>Thiết kế dashboard FastAPI và ví dụ điều phối chuyển cảng</h2>
+        <p>Dashboard gồm phần máy chủ viết bằng FastAPI 0.115.12, chạy trên Uvicorn 0.34.0 và trả dữ liệu qua các đường dẫn <code>/api</code>, cùng một trang HTML vẽ biểu đồ bằng Plotly.js 2.35.2. Dashboard chạy ở địa chỉ <code>http://localhost:8000</code> và gồm bốn màn hình. Màn hình thứ nhất hiển thị hành trình AIS trên bản đồ, điểm dừng và nhật ký sự kiện của tàu. Màn hình thứ hai trình bày timeline task theo từng executor, biểu đồ thời gian chạy với 1, 2 và 3 executor, cùng thời gian và lượng shuffle theo stage. Màn hình thứ ba so sánh Parquet, MongoDB và Cassandra trên cùng hai truy vấn chuẩn.</p>
+        <p>Màn hình thứ tư minh họa kịch bản chuyển cảng với hai phương án là chờ tại Baltimore hoặc chuyển sang Virginia. Mỗi tàu nhận một phương án duy nhất; tàu chuyển phải đáp ứng điều kiện phù hợp và tổng số tàu chuyển nằm trong năng lực tiếp nhận giả định của Virginia. Hệ thống so sánh kết quả tại cùng điểm nhận hàng dựa trên số lô hàng giao trễ và tổng giờ vượt hạn, gắn nhãn rõ ràng các tham số mô phỏng và giữ thiết kế mở để thay thế thuật toán tối ưu.</p>
+      </section>
+
+      <section id="lo-trinh" class="section">
+        <div class="section-eyebrow">Phần 8</div>
+        <h2>Lộ trình triển khai theo từng giai đoạn và điểm còn mở</h2>
+        <p>Quy trình thực hiện được chia thành sáu giai đoạn tuần tự; sau mỗi giai đoạn đều chạy kiểm tra xác nhận, lưu số liệu thực nghiệm vào tệp kết quả riêng và cập nhật lệnh tái lập vào <code>README.md</code>.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Giai đoạn</th>
+                <th>Nội dung công việc chính</th>
+                <th>Tiêu chí hoàn thành</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Giai đoạn 0: Hạ tầng Docker</td>
+                <td>Dựng <code>docker-compose.yml</code> cho HDFS, Spark (1 Master, 3 Worker, History Server), MongoDB, Cassandra, Python</td>
+                <td>HDFS đọc ghi được; Spark UI và History Server truy cập được</td>
+                <td><span class="badge badge-plan">Kế hoạch</span></td>
+              </tr>
+              <tr>
+                <td>Giai đoạn 1: Luồng AIS thật 1 ngày</td>
+                <td>Viết <code>src/ingestion</code> và <code>src/processing</code>, chạy ETL 1 ngày ghi Parquet trên HDFS</td>
+                <td>Kiểm chứng khớp 1 hành trình tàu thật giữa AIS gốc, bản đồ và sự kiện</td>
+                <td><span class="badge badge-plan">Kế hoạch</span></td>
+              </tr>
+              <tr>
+                <td>Giai đoạn 2: Benchmark Spark</td>
+                <td>Đo 1, 2 và 3 executor trên dữ liệu 1 ngày và 3 ngày (1 lượt làm nóng + các lượt đo)</td>
+                <td>Lưu đủ nhật ký <code>run_id</code>, event log HDFS và kiểm tra đầu ra tương đương</td>
+                <td><span class="badge badge-plan">Kế hoạch</span></td>
+              </tr>
+              <tr>
+                <td>Giai đoạn 3: So sánh NoSQL</td>
+                <td>Nạp MongoDB và Cassandra bằng ID ổn định, chạy 2 truy vấn và đối chiếu mốc Parquet</td>
+                <td>Có đủ số liệu thời gian nạp, dung lượng, độ trễ trung vị và P95</td>
+                <td><span class="badge badge-plan">Kế hoạch</span></td>
+              </tr>
+              <tr>
+                <td>Giai đoạn 4: Dashboard hiệu năng</td>
+                <td>Xây dựng 3 màn hình đầu của dashboard FastAPI từ dữ liệu thực nghiệm đã lưu</td>
+                <td>Hiển thị đầy đủ hành trình, timeline executor và biểu đồ so sánh DB</td>
+                <td><span class="badge badge-plan">Kế hoạch</span></td>
+              </tr>
+              <tr>
+                <td>Giai đoạn 5: Ví dụ chuyển cảng</td>
+                <td>Tích hợp màn hình chờ Baltimore hay chuyển Virginia và hoàn thiện <code>README.md</code></td>
+                <td>So sánh số lô trễ, giờ vượt hạn và đầy đủ lệnh tái lập</td>
+                <td><span class="badge badge-plan">Kế hoạch</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Các điểm còn mở cần rà soát trước khi chạy benchmark gồm việc kiểm tra giới hạn bộ nhớ cấp cho Docker Desktop / WSL2 trên Windows để bảo đảm cấu hình 3 executor không bị ngắt tiến trình, chốt tọa độ đa giác chính xác cho vùng luồng Baltimore và cảng Virginia trong <code>configs/pipeline.yaml</code>, và xác nhận có cần tạo tệp <code>AGENTS.md</code> cho nhóm phát triển hay không.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -33,6 +33,25 @@ class TestDashboard(unittest.TestCase):
         self.assertGreater(stop["end"], "2024-01-03")
         self.assertNotIn(stop, server.api_track("2024-01-08", "352001121")["stops"])
 
+    def test_benchmarks_are_medians_of_measured_runs(self) -> None:
+        got = server.api_benchmarks()
+        pick = lambda **w: [s for s in got["setups"] if all(s[k] == v for k, v in w.items())]
+        spark, = pick(subset="31d", engine="spark", executors=3, variant=None)
+        duck, = pick(subset="31d", engine="duckdb", source="csv")
+        self.assertEqual((spark["runs"], round(spark["duration_sec"], 1)), (3, 143.1))  # the numbers of the report
+        self.assertEqual((duck["runs"], round(duck["duration_sec"], 1)), (3, 56.5))
+        self.assertTrue(all(s["min_sec"] <= s["duration_sec"] <= s["max_sec"] for s in got["setups"]))
+        self.assertEqual(set(got["ingest_sec"]), {"1d", "3d", "7d", "31d"})
+
+    def test_optimization_schedule_adds_up_to_metrics(self) -> None:
+        got = server.api_optimization()
+        for method, value in {**got["metrics"]["baselines"], "ga_best": got["metrics"]["ga_best"]}.items():
+            rows = [r for r in got["schedule"] if r["method"] == method]
+            self.assertEqual(len(rows), got["metrics"]["vessels"])
+            self.assertEqual(sum(r["shipments"] for r in rows if r["late"]), value["late_shipments"])
+        with self.assertRaises(server.HTTPException):
+            server.api_optimization("../runs")
+
     def test_map_positions_match_hourly_counts(self) -> None:
         vessels = server.api_map_positions("2024-01-15")
         hours = server.api_hours("2024-01-15", "")

@@ -1,0 +1,53 @@
+{
+ "late_shipments": 549,
+ "late_hours": 54.5,
+ "diverted_mmsi": [
+  "245953000",
+  "311072300",
+  "354199000",
+  "538003784",
+  "563175100",
+  "636016305"
+ ],
+ "baseline_choice_with_best_order": {
+  "all_wait": {
+   "own_order": {
+    "feasible": true,
+    "late_shipments": 1792,
+    "late_hours": 201.207822114,
+    "unscheduled_vessels": 0,
+    "diverted": 0
+   },
+   "best_order": {
+    "late_shipments": 1511,
+    "late_hours": 199.859513
+   }
+  },
+  "fcfs_divert": {
+   "own_order": {
+    "feasible": true,
+    "late_shipments": 1338,
+    "late_hours": 102.0,
+    "unscheduled_vessels": 0,
+    "diverted": 6
+   },
+   "best_order": {
+    "late_shipments": 1140,
+    "late_hours": 77.0
+   }
+  },
+  "priority_g": {
+   "own_order": {
+    "feasible": true,
+    "late_shipments": 898,
+    "late_hours": 152.0,
+    "unscheduled_vessels": 0,
+    "diverted": 6
+   },
+   "best_order": {
+    "late_shipments": 549,
+    "late_hours": 54.5
+   }
+  }
+ }
+}
