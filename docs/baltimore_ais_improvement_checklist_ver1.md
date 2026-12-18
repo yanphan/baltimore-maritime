@@ -10,7 +10,7 @@ Tệp này theo dõi tiến độ. Mỗi việc xong thì đổi `[ ]` thành `[
 - [x] Giai đoạn 3: Đối chứng máy đơn bằng DuckDB
 - [x] Giai đoạn 4: Cải tiến Spark có đo trước và sau
 - [x] Giai đoạn 5: NoSQL so với Parquet
-- [ ] Giai đoạn 6: Notebook và dashboard
+- [x] Giai đoạn 6: Notebook và dashboard
 - [ ] Giai đoạn 7: Cập nhật tài liệu
 
 Thứ tự làm: 0, 1.2, 1.4, 2, 3, 4, 6. Nếu thời gian gấp, tối thiểu làm giai đoạn 0, mục 2.1 đến 2.3, giai đoạn 3 và biểu đồ log-log DuckDB so với Spark.
@@ -136,17 +136,17 @@ Mục tiêu: trả lời câu "tại sao cần Big Data" bằng số đo.
 
 ## Giai đoạn 6: Notebook và dashboard
 
-- [ ] 6.1 Tách `notebooks/data_overview.ipynb` thành 3 notebook, mỗi cái có ô cấu hình đầu trang (dataset, đường dẫn kết quả, ngày hoặc `run_id`)
-  - [ ] `01_ais_data_and_quality.ipynb`, gồm biểu đồ số dòng theo bước lọc (từ 1.2) và bản đồ điểm gốc, điểm sạch, sự kiện của các tàu đã kiểm chứng (từ 1.5)
-  - [ ] `02_scaling_and_bottlenecks.ipynb`
-  - [ ] `03_ais_analysis_and_serving.ipynb`
-- [ ] 6.2 Dashboard trả lời một câu hỏi nghiệp vụ: chọn ngày và vùng, số tàu hàng duy nhất theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và các lần dừng
-- [ ] 6.3 Rà soát biểu đồ theo nguyên tắc
-  - [ ] Hiện từng lượt đo bằng chấm, không chỉ cột trung bình
-  - [ ] Dùng trục log khi dữ liệu trải nhiều bậc độ lớn
-  - [ ] Thanh xếp chồng cho thành phần, đường cho diễn biến theo thời gian, box hoặc strip cho phân bố
-  - [ ] Tiêu đề biểu đồ nêu kết luận
-- [ ] 6.4 Notebook chạy lại được từ kết quả đã lưu, output đã chạy sẵn
+- [x] 6.1 Tách `notebooks/data_overview.ipynb` thành 3 notebook, mỗi cái có ô cấu hình đầu trang (dataset, đường dẫn kết quả, ngày hoặc `run_id`)
+  - [x] `01_ais_data_and_quality.ipynb`, gồm biểu đồ số dòng theo bước lọc (từ 1.2) và bản đồ điểm gốc, điểm sạch, sự kiện của các tàu đã kiểm chứng (từ 1.5)
+  - [x] `02_scaling_and_bottlenecks.ipynb`
+  - [x] `03_ais_analysis_and_serving.ipynb`
+- [x] 6.2 Dashboard trả lời một câu hỏi nghiệp vụ: chọn ngày và vùng, số tàu hàng duy nhất theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và các lần dừng
+- [x] 6.3 Rà soát biểu đồ theo nguyên tắc
+  - [x] Hiện từng lượt đo bằng chấm, không chỉ cột trung bình
+  - [x] Dùng trục log khi dữ liệu trải nhiều bậc độ lớn
+  - [x] Thanh xếp chồng cho thành phần, đường cho diễn biến theo thời gian, box hoặc strip cho phân bố
+  - [x] Tiêu đề biểu đồ nêu kết luận
+- [x] 6.4 Notebook chạy lại được từ kết quả đã lưu, output đã chạy sẵn
 
 Điều kiện xong: đổi `run_id` hoặc tập dữ liệu ở ô cấu hình thì notebook tự vẽ lại mà không chạy job nặng.
 
@@ -221,3 +221,9 @@ Ghi ngày và việc đã làm ở đây khi tích xong một mục.
 - Giới hạn của phép đo: một máy khách Python gửi lần lượt từng truy vấn, dữ liệu đã nằm trong bộ nhớ đệm, mỗi cơ sở dữ liệu một nút. Chưa đo truy vấn đồng thời và chưa đo khi bộ nhớ đệm trống. Thời gian nạp chỉ tính phần ghi từ một tiến trình Python.
 - Chỉ mục MongoDB dao động từ 105,8 đến 155,7 MB giữa các lượt. Parquet giữ đủ các cột, còn hai cơ sở dữ liệu chỉ giữ cột cần truy vấn.
 - Số cũ trong `data/simulation/nosql_benchmarks/` dùng dữ liệu 7 ngày theo logic cũ và Parquet nằm sẵn trong RAM. Dashboard vẫn đọc số cũ này, chuyển sang số mới ở giai đoạn 6. Biểu đồ: `docs/figures/nosql_vs_parquet_ver1.html`.
+- 2026-12-18: xong giai đoạn 6. `data_overview.ipynb` được thay bằng ba notebook, đã chạy với cấu hình mặc định và một cấu hình khác (1 ngày, 7 ngày, tàu, vùng và ngày khác). Tiêu đề biểu đồ tính từ dữ liệu nên đổi theo cấu hình; phần nhận xét bằng chữ viết cho cấu hình mặc định.
+- Đầu ra 31 ngày theo logic mới nằm ở `data/interim/parquet_31d`, dashboard và notebook đều đọc thư mục này. `data/interim/parquet_export` vẫn là logic cũ và không còn được dùng.
+- Dashboard: màn đầu trả lời số tàu hàng theo giờ, danh sách tàu, hành trình và lần dừng. Hai màn hiệu năng hiển thị các biểu đồ trong `docs/figures/`. Màn mô phỏng chuyển cảng giữ nguyên tham số giả định; với tham số mặc định (chờ 48 giờ, hạn 54 giờ) không chiến lược nào làm trễ hàng.
+- `audit_trajectory.py` chỉ đọc AIS gốc của ngày 1 nên tìm thấy 0 điểm gốc cho tàu 357357000. Script này được thay bằng `export_raw_profile.py`, lấy đủ 31 ngày và có 6.909 điểm gốc cho tàu đó. Hai tệp `trajectory_audit.json` cũ không còn được dùng.
+- Lần chạy đầu của `export_raw_profile.py` cùng lúc với MongoDB và Cassandra làm máy ảo Docker quá tải khoảng 20 phút. Sau đó HDFS kiểm tra lại vẫn HEALTHY, không mất khối nào. Cần tắt hai cơ sở dữ liệu trước khi chạy script này.
+- Cần sửa ở giai đoạn 7: báo cáo cũ vẫn ghi 8.752 sự kiện và giả thuyết nghẽn đĩa của DataNode.

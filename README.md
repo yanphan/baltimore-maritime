@@ -9,14 +9,14 @@
 - `src/ingestion/upload_hdfs.py` — Giải nén `.csv.zst` tạm thời và nạp CSV theo ngày lên HDFS qua WebHDFS.
 - `src/processing/ais_etl.py` — PySpark ETL làm sạch, lọc Baltimore–Virginia và `vessel_type` 70–79, tái tạo hành trình, sự kiện và ghi Parquet lên HDFS.
 - `src/processing/parse_spark_events.py` — Đọc Spark event log từ HDFS để lấy timeline task và thông số stage.
-- `src/processing/audit_trajectory.py` — Đối chiếu 1 hành trình tàu thật giữa AIS gốc, Parquet sạch và sự kiện Spark.
+- `src/processing/export_raw_profile.py` — Đếm giá trị khuyết theo cột và trích điểm AIS gốc của các tàu đã kiểm chứng, phục vụ notebook 01.
 - `src/modeling/query_workload.py` — Hai truy vấn dùng chung: chọn mẫu truy vấn, đo độ trễ và đối chiếu kết quả.
 - `src/modeling/parquet_baseline.py` — Chạy hai truy vấn trên HDFS Parquet bằng một phiên Spark ấm.
 - `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95; đo cả DuckDB đọc thẳng Parquet.
 - `src/simulation/diversion.py` — Mô phỏng quyết định chờ Baltimore hoặc chuyển Virginia với giao diện thuật toán tối ưu mở.
-- `src/visualization/server.py` & `static/index.html` — Dashboard web FastAPI + Plotly.js 4 màn hình (chạy bằng uvicorn, cổng 8501).
+- `src/visualization/server.py` & `static/index.html` — Dashboard FastAPI + Plotly.js (cổng 8501): chọn ngày và vùng, xem số tàu hàng theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và lần dừng. Đọc thẳng `data/interim/parquet_31d` bằng DuckDB.
 - `scripts/` — Script PowerShell tự động chạy benchmark Spark (`run_spark_benchmark.ps1`) và NoSQL (`run_nosql_benchmark.ps1`).
-- `notebooks/data_overview.ipynb` — Tổng quan cấu trúc, thống kê dữ liệu thô 1 ngày, Parquet sạch, benchmark Spark và NoSQL. Output đã chạy sẵn, xem trực tiếp trên GitHub.
+- `notebooks/` — Ba notebook có output chạy sẵn, xem trực tiếp trên GitHub: `01_ais_data_and_quality.ipynb` (dữ liệu, lọc, kiểm chứng hành trình), `02_scaling_and_bottlenecks.ipynb` (Spark, tài nguyên, DuckDB), `03_ais_analysis_and_serving.ipynb` (tàu theo giờ, lần dừng, NoSQL và Parquet).
 - `tests/test_core_logic.py` — Kiểm thử logic thuần Python.
 
 ## Yêu cầu môi trường
@@ -138,10 +138,15 @@ python -m src.visualization.plot_nosql
 ```
 Script cần đầu ra `/ais/processed/31d_e3_compact` trên HDFS, do `run_spark_improvement.ps1 -Subset "31d"` tạo ra. Dữ liệu được nạp vào cơ sở dữ liệu riêng `ais_bench`, bị xóa và tạo lại ở mỗi lượt. Kết quả từng lượt nằm ở `data/simulation/runs/31d_nosql_*`, biểu đồ ở `docs/figures/nosql_vs_parquet_ver1.html`.
 
-### 5. Đối chiếu 1 hành trình thật và mở Dashboard
+### 5. Mở Dashboard
 ```powershell
-docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app python src/processing/audit_trajectory.py
 docker compose -f docker/docker-compose.yml --profile app up -d app
+```
+
+### 6. Chạy lại notebook
+Mỗi notebook có ô cấu hình ở đầu trang. Notebook chỉ đọc kết quả đã lưu, không chạy lại Spark hay cơ sở dữ liệu:
+```powershell
+docker run --rm -v "${PWD}:/workspace" docker-app sh -c "pip install -q -r notebooks/requirements.txt && cd notebooks && jupyter nbconvert --to notebook --execute --inplace 0*.ipynb"
 ```
 
 ### Kiểm thử logic thuần Python
