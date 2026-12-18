@@ -1,0 +1,22 @@
+{
+  "rows": 221847844,
+  "missing": {
+    "mmsi": 0,
+    "base_date_time": 0,
+    "longitude": 0,
+    "latitude": 0,
+    "sog": 462811,
+    "cog": 35595441,
+    "heading": 113283185,
+    "vessel_name": 242121,
+    "imo": 128698409,
+    "call_sign": 23435353,
+    "vessel_type": 1150620,
+    "status": 70262705,
+    "length": 4124711,
+    "width": 7004612,
+    "draft": 90021422,
+    "cargo": 63609560,
+    "transceiver": 0
+  }
+}

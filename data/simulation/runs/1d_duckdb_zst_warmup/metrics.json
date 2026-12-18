@@ -1,0 +1,27 @@
+{
+  "run_id": "1d_duckdb_zst_warmup",
+  "warmup": true,
+  "engine_version": "1.5.6",
+  "source": "zst",
+  "dates": [
+    "2024-01-01"
+  ],
+  "threads": 6,
+  "memory_limit": "3GB",
+  "input_rows": 7293408,
+  "clean_rows": 36961,
+  "trajectory_rows": 75,
+  "event_rows": 249,
+  "engine_init_sec": 0.012,
+  "steps_sec": {
+    "count_input": 3.373,
+    "read_filter_dedup": 3.246,
+    "segment_events": 0.105,
+    "write_parquet": 0.036
+  },
+  "duration_sec": 6.76,
+  "rows_per_sec": 1078847.38,
+  "process_peak_rss_gib": 0.722,
+  "disk_spill_mb": 0.0,
+  "output_path": "/work/out/1d_duckdb_zst_warmup"
+}

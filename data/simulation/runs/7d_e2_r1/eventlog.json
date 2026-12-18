@@ -1,0 +1,3062 @@
+{
+  "app_id": "app-20261218071303-0045",
+  "stages": [
+    {
+      "stage_id": 0,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 41,
+      "submit_ms": 1797577986980,
+      "complete_ms": 1797577993996,
+      "duration_ms": 7016,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 2419,
+      "executor_run_ms": 24299,
+      "executor_cpu_ms": 20536,
+      "jvm_gc_ms": 520,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 5230640417,
+      "output_bytes": 0,
+      "step": "count_input"
+    },
+    {
+      "stage_id": 2,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "submit_ms": 1797577994067,
+      "complete_ms": 1797577994248,
+      "duration_ms": 181,
+      "shuffle_read_bytes": 2419,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 101,
+      "executor_cpu_ms": 68,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "count_input"
+    },
+    {
+      "stage_id": 3,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 41,
+      "submit_ms": 1797577994886,
+      "complete_ms": 1797578013721,
+      "duration_ms": 18835,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 14659226,
+      "executor_run_ms": 71330,
+      "executor_cpu_ms": 68564,
+      "jvm_gc_ms": 1568,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 5230640417,
+      "output_bytes": 0,
+      "step": "read_filter_dedup"
+    },
+    {
+      "stage_id": 5,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578013833,
+      "complete_ms": 1797578015373,
+      "duration_ms": 1540,
+      "shuffle_read_bytes": 14659226,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 5189,
+      "executor_cpu_ms": 4153,
+      "jvm_gc_ms": 60,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "read_filter_dedup"
+    },
+    {
+      "stage_id": 7,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578015406,
+      "complete_ms": 1797578015545,
+      "duration_ms": 139,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 708,
+      "executor_run_ms": 147,
+      "executor_cpu_ms": 106,
+      "jvm_gc_ms": 9,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 0,
+      "step": "read_filter_dedup"
+    },
+    {
+      "stage_id": 10,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "submit_ms": 1797578015574,
+      "complete_ms": 1797578015633,
+      "duration_ms": 59,
+      "shuffle_read_bytes": 708,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 15,
+      "executor_cpu_ms": 6,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "read_filter_dedup"
+    },
+    {
+      "stage_id": 12,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578016313,
+      "complete_ms": 1797578016547,
+      "duration_ms": 234,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 2398433,
+      "executor_run_ms": 559,
+      "executor_cpu_ms": 492,
+      "jvm_gc_ms": 7,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 15,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 2,
+      "submit_ms": 1797578016715,
+      "complete_ms": 1797578018051,
+      "duration_ms": 1336,
+      "shuffle_read_bytes": 2398433,
+      "shuffle_write_bytes": 118,
+      "executor_run_ms": 2375,
+      "executor_cpu_ms": 1878,
+      "jvm_gc_ms": 28,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 19,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "submit_ms": 1797578018082,
+      "complete_ms": 1797578018125,
+      "duration_ms": 43,
+      "shuffle_read_bytes": 118,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 16,
+      "executor_cpu_ms": 14,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 21,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578018398,
+      "complete_ms": 1797578018583,
+      "duration_ms": 185,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 2504407,
+      "executor_run_ms": 301,
+      "executor_cpu_ms": 244,
+      "jvm_gc_ms": 22,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 22,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578018416,
+      "complete_ms": 1797578018701,
+      "duration_ms": 285,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 2504407,
+      "executor_run_ms": 171,
+      "executor_cpu_ms": 158,
+      "jvm_gc_ms": 24,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 23,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578018491,
+      "complete_ms": 1797578018892,
+      "duration_ms": 401,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 2893602,
+      "executor_run_ms": 545,
+      "executor_cpu_ms": 493,
+      "jvm_gc_ms": 41,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 25,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 2,
+      "submit_ms": 1797578018808,
+      "complete_ms": 1797578019457,
+      "duration_ms": 649,
+      "shuffle_read_bytes": 2504407,
+      "shuffle_write_bytes": 2256004,
+      "executor_run_ms": 904,
+      "executor_cpu_ms": 877,
+      "jvm_gc_ms": 13,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 27,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 2,
+      "submit_ms": 1797578018992,
+      "complete_ms": 1797578019554,
+      "duration_ms": 562,
+      "shuffle_read_bytes": 2893602,
+      "shuffle_write_bytes": 2256400,
+      "executor_run_ms": 915,
+      "executor_cpu_ms": 883,
+      "jvm_gc_ms": 13,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 34,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 3,
+      "submit_ms": 1797578019732,
+      "complete_ms": 1797578020397,
+      "duration_ms": 665,
+      "shuffle_read_bytes": 7016811,
+      "shuffle_write_bytes": 177,
+      "executor_run_ms": 1397,
+      "executor_cpu_ms": 1335,
+      "jvm_gc_ms": 28,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 42,
+      "name": "count at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "submit_ms": 1797578020443,
+      "complete_ms": 1797578020476,
+      "duration_ms": 33,
+      "shuffle_read_bytes": 177,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 11,
+      "executor_cpu_ms": 9,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "segment_events"
+    },
+    {
+      "stage_id": 44,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578020732,
+      "complete_ms": 1797578027213,
+      "duration_ms": 6481,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 19878,
+      "executor_cpu_ms": 4467,
+      "jvm_gc_ms": 48,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 10279789,
+      "step": "write_parquet"
+    },
+    {
+      "stage_id": 46,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578027963,
+      "complete_ms": 1797578028070,
+      "duration_ms": 107,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 3374516,
+      "executor_run_ms": 222,
+      "executor_cpu_ms": 212,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 0,
+      "step": "write_parquet"
+    },
+    {
+      "stage_id": 49,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 3,
+      "submit_ms": 1797578028172,
+      "complete_ms": 1797578030937,
+      "duration_ms": 2765,
+      "shuffle_read_bytes": 3374516,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 6759,
+      "executor_cpu_ms": 2125,
+      "jvm_gc_ms": 17,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 86792,
+      "step": "write_parquet"
+    },
+    {
+      "stage_id": 51,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578031294,
+      "complete_ms": 1797578031413,
+      "duration_ms": 119,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 6069808,
+      "executor_run_ms": 195,
+      "executor_cpu_ms": 195,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 0,
+      "step": "write_parquet"
+    },
+    {
+      "stage_id": 52,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578031304,
+      "complete_ms": 1797578031506,
+      "duration_ms": 202,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 6069808,
+      "executor_run_ms": 197,
+      "executor_cpu_ms": 197,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 0,
+      "step": "write_parquet"
+    },
+    {
+      "stage_id": 53,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 12,
+      "submit_ms": 1797578031314,
+      "complete_ms": 1797578031636,
+      "duration_ms": 322,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 6069808,
+      "executor_run_ms": 230,
+      "executor_cpu_ms": 233,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 25814680,
+      "output_bytes": 0,
+      "step": "write_parquet"
+    },
+    {
+      "stage_id": 55,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 4,
+      "submit_ms": 1797578031605,
+      "complete_ms": 1797578031971,
+      "duration_ms": 366,
+      "shuffle_read_bytes": 6069808,
+      "shuffle_write_bytes": 5283629,
+      "executor_run_ms": 1076,
+      "executor_cpu_ms": 1023,
+      "jvm_gc_ms": 22,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "write_parquet"
+    },
+    {
+      "stage_id": 57,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 4,
+      "submit_ms": 1797578031748,
+      "complete_ms": 1797578032243,
+      "duration_ms": 495,
+      "shuffle_read_bytes": 6069808,
+      "shuffle_write_bytes": 5310904,
+      "executor_run_ms": 864,
+      "executor_cpu_ms": 832,
+      "jvm_gc_ms": 12,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "write_parquet"
+    },
+    {
+      "stage_id": 64,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 3,
+      "submit_ms": 1797578032422,
+      "complete_ms": 1797578034809,
+      "duration_ms": 2387,
+      "shuffle_read_bytes": 16664341,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 6133,
+      "executor_cpu_ms": 2270,
+      "jvm_gc_ms": 31,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 131310,
+      "step": "write_parquet"
+    },
+    {
+      "stage_id": 65,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "submit_ms": 1797578035107,
+      "complete_ms": 1797578035184,
+      "duration_ms": 77,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 32,
+      "executor_cpu_ms": 8,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 66,
+      "name": "first at /workspace/src/processing/ais_etl.py:219",
+      "num_tasks": 4,
+      "submit_ms": 1797578035355,
+      "complete_ms": 1797578036009,
+      "duration_ms": 654,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 340,
+      "executor_run_ms": 2400,
+      "executor_cpu_ms": 1304,
+      "jvm_gc_ms": 24,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 5878826,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 68,
+      "name": "first at /workspace/src/processing/ais_etl.py:219",
+      "num_tasks": 1,
+      "submit_ms": 1797578036037,
+      "complete_ms": 1797578036069,
+      "duration_ms": 32,
+      "shuffle_read_bytes": 340,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 12,
+      "executor_cpu_ms": 10,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 69,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "submit_ms": 1797578036224,
+      "complete_ms": 1797578036265,
+      "duration_ms": 41,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 13,
+      "executor_cpu_ms": 6,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 70,
+      "name": "first at /workspace/src/processing/ais_etl.py:219",
+      "num_tasks": 4,
+      "submit_ms": 1797578036314,
+      "complete_ms": 1797578036459,
+      "duration_ms": 145,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 332,
+      "executor_run_ms": 488,
+      "executor_cpu_ms": 221,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 61262,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 72,
+      "name": "first at /workspace/src/processing/ais_etl.py:219",
+      "num_tasks": 1,
+      "submit_ms": 1797578036478,
+      "complete_ms": 1797578036507,
+      "duration_ms": 29,
+      "shuffle_read_bytes": 332,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 7,
+      "executor_cpu_ms": 4,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 73,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "submit_ms": 1797578036577,
+      "complete_ms": 1797578036616,
+      "duration_ms": 39,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 8,
+      "executor_cpu_ms": 2,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 74,
+      "name": "first at /workspace/src/processing/ais_etl.py:219",
+      "num_tasks": 4,
+      "submit_ms": 1797578036707,
+      "complete_ms": 1797578036873,
+      "duration_ms": 166,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 335,
+      "executor_run_ms": 496,
+      "executor_cpu_ms": 225,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 80985,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 76,
+      "name": "first at /workspace/src/processing/ais_etl.py:219",
+      "num_tasks": 1,
+      "submit_ms": 1797578036887,
+      "complete_ms": 1797578036917,
+      "duration_ms": 30,
+      "shuffle_read_bytes": 335,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 11,
+      "executor_cpu_ms": 9,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 77,
+      "name": "parquet at NativeMethodAccessorImpl.java:0",
+      "num_tasks": 1,
+      "submit_ms": 1797578036985,
+      "complete_ms": 1797578037030,
+      "duration_ms": 45,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 8,
+      "executor_cpu_ms": 2,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 78,
+      "name": "collect at /workspace/src/processing/ais_etl.py:221",
+      "num_tasks": 4,
+      "submit_ms": 1797578037103,
+      "complete_ms": 1797578037299,
+      "duration_ms": 196,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 499,
+      "executor_run_ms": 593,
+      "executor_cpu_ms": 276,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 46929,
+      "output_bytes": 0,
+      "step": "output_check"
+    },
+    {
+      "stage_id": 80,
+      "name": "collect at /workspace/src/processing/ais_etl.py:221",
+      "num_tasks": 1,
+      "submit_ms": 1797578037324,
+      "complete_ms": 1797578037356,
+      "duration_ms": 32,
+      "shuffle_read_bytes": 499,
+      "shuffle_write_bytes": 0,
+      "executor_run_ms": 13,
+      "executor_cpu_ms": 12,
+      "jvm_gc_ms": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 0,
+      "output_bytes": 0,
+      "step": "output_check"
+    }
+  ],
+  "executor_task_counts": {
+    "1": 133,
+    "0": 132
+  },
+  "task_timeline": [
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 2,
+      "launch_ms": 1797577987070,
+      "finish_ms": 1797577989060,
+      "run_ms": 1496,
+      "cpu_ms": 811
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 1,
+      "launch_ms": 1797577987069,
+      "finish_ms": 1797577989064,
+      "run_ms": 1509,
+      "cpu_ms": 1172
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 0,
+      "launch_ms": 1797577987058,
+      "finish_ms": 1797577989065,
+      "run_ms": 1496,
+      "cpu_ms": 1234
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 3,
+      "launch_ms": 1797577987071,
+      "finish_ms": 1797577989066,
+      "run_ms": 1516,
+      "cpu_ms": 924
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 6,
+      "launch_ms": 1797577989050,
+      "finish_ms": 1797577989586,
+      "run_ms": 512,
+      "cpu_ms": 477
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 7,
+      "launch_ms": 1797577989054,
+      "finish_ms": 1797577989660,
+      "run_ms": 579,
+      "cpu_ms": 545
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 5,
+      "launch_ms": 1797577989046,
+      "finish_ms": 1797577989664,
+      "run_ms": 588,
+      "cpu_ms": 556
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 4,
+      "launch_ms": 1797577989042,
+      "finish_ms": 1797577989685,
+      "run_ms": 617,
+      "cpu_ms": 574
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 8,
+      "launch_ms": 1797577989584,
+      "finish_ms": 1797577990128,
+      "run_ms": 528,
+      "cpu_ms": 493
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 9,
+      "launch_ms": 1797577989659,
+      "finish_ms": 1797577990184,
+      "run_ms": 504,
+      "cpu_ms": 482
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 10,
+      "launch_ms": 1797577989662,
+      "finish_ms": 1797577990190,
+      "run_ms": 503,
+      "cpu_ms": 480
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 11,
+      "launch_ms": 1797577989682,
+      "finish_ms": 1797577990226,
+      "run_ms": 523,
+      "cpu_ms": 502
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 12,
+      "launch_ms": 1797577990127,
+      "finish_ms": 1797577990523,
+      "run_ms": 383,
+      "cpu_ms": 369
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 14,
+      "launch_ms": 1797577990185,
+      "finish_ms": 1797577990634,
+      "run_ms": 432,
+      "cpu_ms": 421
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 13,
+      "launch_ms": 1797577990182,
+      "finish_ms": 1797577990639,
+      "run_ms": 438,
+      "cpu_ms": 427
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 15,
+      "launch_ms": 1797577990224,
+      "finish_ms": 1797577990647,
+      "run_ms": 405,
+      "cpu_ms": 392
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 16,
+      "launch_ms": 1797577990521,
+      "finish_ms": 1797577990874,
+      "run_ms": 338,
+      "cpu_ms": 324
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 19,
+      "launch_ms": 1797577990646,
+      "finish_ms": 1797577991089,
+      "run_ms": 428,
+      "cpu_ms": 415
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 18,
+      "launch_ms": 1797577990637,
+      "finish_ms": 1797577991155,
+      "run_ms": 497,
+      "cpu_ms": 484
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 17,
+      "launch_ms": 1797577990632,
+      "finish_ms": 1797577991172,
+      "run_ms": 523,
+      "cpu_ms": 508
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 20,
+      "launch_ms": 1797577990873,
+      "finish_ms": 1797577991326,
+      "run_ms": 440,
+      "cpu_ms": 429
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 21,
+      "launch_ms": 1797577991088,
+      "finish_ms": 1797577991547,
+      "run_ms": 443,
+      "cpu_ms": 432
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 22,
+      "launch_ms": 1797577991154,
+      "finish_ms": 1797577991647,
+      "run_ms": 477,
+      "cpu_ms": 449
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 23,
+      "launch_ms": 1797577991171,
+      "finish_ms": 1797577991651,
+      "run_ms": 463,
+      "cpu_ms": 441
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 24,
+      "launch_ms": 1797577991325,
+      "finish_ms": 1797577991766,
+      "run_ms": 426,
+      "cpu_ms": 412
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 25,
+      "launch_ms": 1797577991546,
+      "finish_ms": 1797577992046,
+      "run_ms": 486,
+      "cpu_ms": 465
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 26,
+      "launch_ms": 1797577991645,
+      "finish_ms": 1797577992111,
+      "run_ms": 445,
+      "cpu_ms": 428
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 27,
+      "launch_ms": 1797577991649,
+      "finish_ms": 1797577992148,
+      "run_ms": 483,
+      "cpu_ms": 465
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 28,
+      "launch_ms": 1797577991764,
+      "finish_ms": 1797577992242,
+      "run_ms": 461,
+      "cpu_ms": 448
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 29,
+      "launch_ms": 1797577992045,
+      "finish_ms": 1797577992653,
+      "run_ms": 594,
+      "cpu_ms": 474
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 30,
+      "launch_ms": 1797577992109,
+      "finish_ms": 1797577992841,
+      "run_ms": 715,
+      "cpu_ms": 478
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 31,
+      "launch_ms": 1797577992146,
+      "finish_ms": 1797577992902,
+      "run_ms": 738,
+      "cpu_ms": 504
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 32,
+      "launch_ms": 1797577992241,
+      "finish_ms": 1797577993112,
+      "run_ms": 836,
+      "cpu_ms": 540
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 35,
+      "launch_ms": 1797577992901,
+      "finish_ms": 1797577993275,
+      "run_ms": 360,
+      "cpu_ms": 342
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 33,
+      "launch_ms": 1797577992652,
+      "finish_ms": 1797577993307,
+      "run_ms": 643,
+      "cpu_ms": 512
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 34,
+      "launch_ms": 1797577992839,
+      "finish_ms": 1797577993473,
+      "run_ms": 616,
+      "cpu_ms": 526
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 36,
+      "launch_ms": 1797577993110,
+      "finish_ms": 1797577993509,
+      "run_ms": 383,
+      "cpu_ms": 310
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 37,
+      "launch_ms": 1797577993273,
+      "finish_ms": 1797577993635,
+      "run_ms": 349,
+      "cpu_ms": 290
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 38,
+      "launch_ms": 1797577993305,
+      "finish_ms": 1797577993670,
+      "run_ms": 352,
+      "cpu_ms": 288
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 0,
+      "task_id": 39,
+      "launch_ms": 1797577993472,
+      "finish_ms": 1797577993785,
+      "run_ms": 300,
+      "cpu_ms": 289
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 0,
+      "task_id": 40,
+      "launch_ms": 1797577993507,
+      "finish_ms": 1797577993994,
+      "run_ms": 474,
+      "cpu_ms": 422
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 2,
+      "task_id": 41,
+      "launch_ms": 1797577994080,
+      "finish_ms": 1797577994247,
+      "run_ms": 101,
+      "cpu_ms": 68
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 45,
+      "launch_ms": 1797577994910,
+      "finish_ms": 1797577997537,
+      "run_ms": 2483,
+      "cpu_ms": 2214
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 43,
+      "launch_ms": 1797577994909,
+      "finish_ms": 1797577997539,
+      "run_ms": 2484,
+      "cpu_ms": 2248
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 42,
+      "launch_ms": 1797577994909,
+      "finish_ms": 1797577997661,
+      "run_ms": 2607,
+      "cpu_ms": 2301
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 44,
+      "launch_ms": 1797577994910,
+      "finish_ms": 1797577997666,
+      "run_ms": 2608,
+      "cpu_ms": 2398
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 46,
+      "launch_ms": 1797577997536,
+      "finish_ms": 1797577999202,
+      "run_ms": 1652,
+      "cpu_ms": 1608
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 47,
+      "launch_ms": 1797577997538,
+      "finish_ms": 1797577999231,
+      "run_ms": 1676,
+      "cpu_ms": 1628
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 49,
+      "launch_ms": 1797577997664,
+      "finish_ms": 1797577999380,
+      "run_ms": 1701,
+      "cpu_ms": 1654
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 48,
+      "launch_ms": 1797577997660,
+      "finish_ms": 1797577999410,
+      "run_ms": 1735,
+      "cpu_ms": 1689
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 50,
+      "launch_ms": 1797577999200,
+      "finish_ms": 1797578001001,
+      "run_ms": 1787,
+      "cpu_ms": 1735
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 51,
+      "launch_ms": 1797577999230,
+      "finish_ms": 1797578001024,
+      "run_ms": 1782,
+      "cpu_ms": 1732
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 52,
+      "launch_ms": 1797577999379,
+      "finish_ms": 1797578001234,
+      "run_ms": 1841,
+      "cpu_ms": 1794
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 53,
+      "launch_ms": 1797577999409,
+      "finish_ms": 1797578001284,
+      "run_ms": 1861,
+      "cpu_ms": 1813
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 55,
+      "launch_ms": 1797578001023,
+      "finish_ms": 1797578002897,
+      "run_ms": 1861,
+      "cpu_ms": 1815
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 54,
+      "launch_ms": 1797578001001,
+      "finish_ms": 1797578002950,
+      "run_ms": 1932,
+      "cpu_ms": 1885
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 57,
+      "launch_ms": 1797578001282,
+      "finish_ms": 1797578003122,
+      "run_ms": 1826,
+      "cpu_ms": 1780
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 56,
+      "launch_ms": 1797578001233,
+      "finish_ms": 1797578003144,
+      "run_ms": 1895,
+      "cpu_ms": 1848
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 58,
+      "launch_ms": 1797578002896,
+      "finish_ms": 1797578004560,
+      "run_ms": 1648,
+      "cpu_ms": 1602
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 59,
+      "launch_ms": 1797578002949,
+      "finish_ms": 1797578004587,
+      "run_ms": 1623,
+      "cpu_ms": 1574
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 60,
+      "launch_ms": 1797578003121,
+      "finish_ms": 1797578004776,
+      "run_ms": 1642,
+      "cpu_ms": 1592
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 61,
+      "launch_ms": 1797578003143,
+      "finish_ms": 1797578004803,
+      "run_ms": 1648,
+      "cpu_ms": 1595
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 62,
+      "launch_ms": 1797578004558,
+      "finish_ms": 1797578006297,
+      "run_ms": 1726,
+      "cpu_ms": 1676
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 63,
+      "launch_ms": 1797578004585,
+      "finish_ms": 1797578006315,
+      "run_ms": 1717,
+      "cpu_ms": 1667
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 64,
+      "launch_ms": 1797578004775,
+      "finish_ms": 1797578006510,
+      "run_ms": 1721,
+      "cpu_ms": 1673
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 65,
+      "launch_ms": 1797578004802,
+      "finish_ms": 1797578006514,
+      "run_ms": 1699,
+      "cpu_ms": 1653
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 67,
+      "launch_ms": 1797578006314,
+      "finish_ms": 1797578008107,
+      "run_ms": 1782,
+      "cpu_ms": 1734
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 66,
+      "launch_ms": 1797578006296,
+      "finish_ms": 1797578008120,
+      "run_ms": 1812,
+      "cpu_ms": 1758
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 69,
+      "launch_ms": 1797578006513,
+      "finish_ms": 1797578008315,
+      "run_ms": 1790,
+      "cpu_ms": 1740
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 68,
+      "launch_ms": 1797578006509,
+      "finish_ms": 1797578008422,
+      "run_ms": 1901,
+      "cpu_ms": 1848
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 71,
+      "launch_ms": 1797578008119,
+      "finish_ms": 1797578009806,
+      "run_ms": 1670,
+      "cpu_ms": 1616
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 70,
+      "launch_ms": 1797578008106,
+      "finish_ms": 1797578009824,
+      "run_ms": 1704,
+      "cpu_ms": 1642
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 72,
+      "launch_ms": 1797578008314,
+      "finish_ms": 1797578009922,
+      "run_ms": 1587,
+      "cpu_ms": 1539
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 73,
+      "launch_ms": 1797578008421,
+      "finish_ms": 1797578010043,
+      "run_ms": 1606,
+      "cpu_ms": 1557
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 77,
+      "launch_ms": 1797578010041,
+      "finish_ms": 1797578011261,
+      "run_ms": 1206,
+      "cpu_ms": 1171
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 75,
+      "launch_ms": 1797578009823,
+      "finish_ms": 1797578011544,
+      "run_ms": 1709,
+      "cpu_ms": 1659
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 74,
+      "launch_ms": 1797578009805,
+      "finish_ms": 1797578011608,
+      "run_ms": 1787,
+      "cpu_ms": 1738
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 76,
+      "launch_ms": 1797578009921,
+      "finish_ms": 1797578011795,
+      "run_ms": 1858,
+      "cpu_ms": 1804
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 78,
+      "launch_ms": 1797578011260,
+      "finish_ms": 1797578012398,
+      "run_ms": 1127,
+      "cpu_ms": 1096
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 79,
+      "launch_ms": 1797578011543,
+      "finish_ms": 1797578012708,
+      "run_ms": 1153,
+      "cpu_ms": 1116
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 3,
+      "task_id": 80,
+      "launch_ms": 1797578011606,
+      "finish_ms": 1797578012739,
+      "run_ms": 1120,
+      "cpu_ms": 1082
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 81,
+      "launch_ms": 1797578011793,
+      "finish_ms": 1797578012857,
+      "run_ms": 1051,
+      "cpu_ms": 1014
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 3,
+      "task_id": 82,
+      "launch_ms": 1797578012397,
+      "finish_ms": 1797578013720,
+      "run_ms": 1312,
+      "cpu_ms": 1279
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 86,
+      "launch_ms": 1797578013855,
+      "finish_ms": 1797578014789,
+      "run_ms": 818,
+      "cpu_ms": 573
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 84,
+      "launch_ms": 1797578013853,
+      "finish_ms": 1797578014789,
+      "run_ms": 818,
+      "cpu_ms": 593
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 85,
+      "launch_ms": 1797578013854,
+      "finish_ms": 1797578014868,
+      "run_ms": 826,
+      "cpu_ms": 575
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 83,
+      "launch_ms": 1797578013853,
+      "finish_ms": 1797578014871,
+      "run_ms": 826,
+      "cpu_ms": 611
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 88,
+      "launch_ms": 1797578014786,
+      "finish_ms": 1797578015063,
+      "run_ms": 264,
+      "cpu_ms": 252
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 87,
+      "launch_ms": 1797578014785,
+      "finish_ms": 1797578015066,
+      "run_ms": 266,
+      "cpu_ms": 254
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 90,
+      "launch_ms": 1797578014869,
+      "finish_ms": 1797578015153,
+      "run_ms": 270,
+      "cpu_ms": 261
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 89,
+      "launch_ms": 1797578014867,
+      "finish_ms": 1797578015173,
+      "run_ms": 291,
+      "cpu_ms": 280
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 91,
+      "launch_ms": 1797578015062,
+      "finish_ms": 1797578015284,
+      "run_ms": 208,
+      "cpu_ms": 195
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 5,
+      "task_id": 92,
+      "launch_ms": 1797578015064,
+      "finish_ms": 1797578015284,
+      "run_ms": 209,
+      "cpu_ms": 193
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 94,
+      "launch_ms": 1797578015172,
+      "finish_ms": 1797578015368,
+      "run_ms": 184,
+      "cpu_ms": 173
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 5,
+      "task_id": 93,
+      "launch_ms": 1797578015152,
+      "finish_ms": 1797578015372,
+      "run_ms": 209,
+      "cpu_ms": 194
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 97,
+      "launch_ms": 1797578015426,
+      "finish_ms": 1797578015503,
+      "run_ms": 28,
+      "cpu_ms": 20
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 98,
+      "launch_ms": 1797578015428,
+      "finish_ms": 1797578015504,
+      "run_ms": 30,
+      "cpu_ms": 11
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 96,
+      "launch_ms": 1797578015425,
+      "finish_ms": 1797578015505,
+      "run_ms": 30,
+      "cpu_ms": 27
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 95,
+      "launch_ms": 1797578015424,
+      "finish_ms": 1797578015505,
+      "run_ms": 28,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 99,
+      "launch_ms": 1797578015499,
+      "finish_ms": 1797578015517,
+      "run_ms": 3,
+      "cpu_ms": 3
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 100,
+      "launch_ms": 1797578015500,
+      "finish_ms": 1797578015519,
+      "run_ms": 3,
+      "cpu_ms": 4
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 101,
+      "launch_ms": 1797578015501,
+      "finish_ms": 1797578015522,
+      "run_ms": 5,
+      "cpu_ms": 4
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 102,
+      "launch_ms": 1797578015502,
+      "finish_ms": 1797578015525,
+      "run_ms": 4,
+      "cpu_ms": 4
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 103,
+      "launch_ms": 1797578015515,
+      "finish_ms": 1797578015533,
+      "run_ms": 4,
+      "cpu_ms": 4
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 105,
+      "launch_ms": 1797578015521,
+      "finish_ms": 1797578015539,
+      "run_ms": 5,
+      "cpu_ms": 5
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 7,
+      "task_id": 106,
+      "launch_ms": 1797578015523,
+      "finish_ms": 1797578015540,
+      "run_ms": 4,
+      "cpu_ms": 4
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 7,
+      "task_id": 104,
+      "launch_ms": 1797578015519,
+      "finish_ms": 1797578015544,
+      "run_ms": 3,
+      "cpu_ms": 3
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 10,
+      "task_id": 107,
+      "launch_ms": 1797578015593,
+      "finish_ms": 1797578015632,
+      "run_ms": 15,
+      "cpu_ms": 6
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 109,
+      "launch_ms": 1797578016330,
+      "finish_ms": 1797578016435,
+      "run_ms": 64,
+      "cpu_ms": 53
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 111,
+      "launch_ms": 1797578016331,
+      "finish_ms": 1797578016444,
+      "run_ms": 63,
+      "cpu_ms": 48
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 108,
+      "launch_ms": 1797578016329,
+      "finish_ms": 1797578016453,
+      "run_ms": 79,
+      "cpu_ms": 59
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 110,
+      "launch_ms": 1797578016331,
+      "finish_ms": 1797578016458,
+      "run_ms": 84,
+      "cpu_ms": 66
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 112,
+      "launch_ms": 1797578016434,
+      "finish_ms": 1797578016487,
+      "run_ms": 35,
+      "cpu_ms": 36
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 113,
+      "launch_ms": 1797578016443,
+      "finish_ms": 1797578016491,
+      "run_ms": 34,
+      "cpu_ms": 34
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 114,
+      "launch_ms": 1797578016452,
+      "finish_ms": 1797578016496,
+      "run_ms": 30,
+      "cpu_ms": 31
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 115,
+      "launch_ms": 1797578016457,
+      "finish_ms": 1797578016501,
+      "run_ms": 30,
+      "cpu_ms": 31
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 118,
+      "launch_ms": 1797578016495,
+      "finish_ms": 1797578016538,
+      "run_ms": 30,
+      "cpu_ms": 28
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 117,
+      "launch_ms": 1797578016489,
+      "finish_ms": 1797578016539,
+      "run_ms": 37,
+      "cpu_ms": 37
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 12,
+      "task_id": 119,
+      "launch_ms": 1797578016500,
+      "finish_ms": 1797578016541,
+      "run_ms": 29,
+      "cpu_ms": 29
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 12,
+      "task_id": 116,
+      "launch_ms": 1797578016485,
+      "finish_ms": 1797578016546,
+      "run_ms": 44,
+      "cpu_ms": 40
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 15,
+      "task_id": 120,
+      "launch_ms": 1797578016732,
+      "finish_ms": 1797578017995,
+      "run_ms": 1161,
+      "cpu_ms": 963
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 15,
+      "task_id": 121,
+      "launch_ms": 1797578016732,
+      "finish_ms": 1797578018050,
+      "run_ms": 1214,
+      "cpu_ms": 915
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 19,
+      "task_id": 122,
+      "launch_ms": 1797578018089,
+      "finish_ms": 1797578018124,
+      "run_ms": 16,
+      "cpu_ms": 14
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 125,
+      "launch_ms": 1797578018412,
+      "finish_ms": 1797578018503,
+      "run_ms": 37,
+      "cpu_ms": 21
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 124,
+      "launch_ms": 1797578018412,
+      "finish_ms": 1797578018506,
+      "run_ms": 42,
+      "cpu_ms": 37
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 123,
+      "launch_ms": 1797578018411,
+      "finish_ms": 1797578018507,
+      "run_ms": 41,
+      "cpu_ms": 32
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 126,
+      "launch_ms": 1797578018413,
+      "finish_ms": 1797578018510,
+      "run_ms": 40,
+      "cpu_ms": 22
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 127,
+      "launch_ms": 1797578018500,
+      "finish_ms": 1797578018534,
+      "run_ms": 20,
+      "cpu_ms": 20
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 128,
+      "launch_ms": 1797578018503,
+      "finish_ms": 1797578018537,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 129,
+      "launch_ms": 1797578018505,
+      "finish_ms": 1797578018542,
+      "run_ms": 20,
+      "cpu_ms": 20
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 130,
+      "launch_ms": 1797578018508,
+      "finish_ms": 1797578018543,
+      "run_ms": 19,
+      "cpu_ms": 19
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 134,
+      "launch_ms": 1797578018541,
+      "finish_ms": 1797578018562,
+      "run_ms": 9,
+      "cpu_ms": 9
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 21,
+      "task_id": 133,
+      "launch_ms": 1797578018540,
+      "finish_ms": 1797578018564,
+      "run_ms": 10,
+      "cpu_ms": 10
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 131,
+      "launch_ms": 1797578018533,
+      "finish_ms": 1797578018576,
+      "run_ms": 22,
+      "cpu_ms": 19
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 21,
+      "task_id": 132,
+      "launch_ms": 1797578018536,
+      "finish_ms": 1797578018581,
+      "run_ms": 24,
+      "cpu_ms": 18
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 135,
+      "launch_ms": 1797578018561,
+      "finish_ms": 1797578018600,
+      "run_ms": 13,
+      "cpu_ms": 13
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 136,
+      "launch_ms": 1797578018563,
+      "finish_ms": 1797578018604,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 140,
+      "launch_ms": 1797578018603,
+      "finish_ms": 1797578018632,
+      "run_ms": 10,
+      "cpu_ms": 11
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 139,
+      "launch_ms": 1797578018599,
+      "finish_ms": 1797578018632,
+      "run_ms": 18,
+      "cpu_ms": 14
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 138,
+      "launch_ms": 1797578018579,
+      "finish_ms": 1797578018646,
+      "run_ms": 12,
+      "cpu_ms": 12
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 137,
+      "launch_ms": 1797578018572,
+      "finish_ms": 1797578018647,
+      "run_ms": 14,
+      "cpu_ms": 15
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 142,
+      "launch_ms": 1797578018631,
+      "finish_ms": 1797578018665,
+      "run_ms": 17,
+      "cpu_ms": 12
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 22,
+      "task_id": 141,
+      "launch_ms": 1797578018629,
+      "finish_ms": 1797578018667,
+      "run_ms": 23,
+      "cpu_ms": 14
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 143,
+      "launch_ms": 1797578018644,
+      "finish_ms": 1797578018671,
+      "run_ms": 13,
+      "cpu_ms": 13
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 144,
+      "launch_ms": 1797578018647,
+      "finish_ms": 1797578018673,
+      "run_ms": 13,
+      "cpu_ms": 14
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 147,
+      "launch_ms": 1797578018669,
+      "finish_ms": 1797578018693,
+      "run_ms": 11,
+      "cpu_ms": 12
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 22,
+      "task_id": 148,
+      "launch_ms": 1797578018672,
+      "finish_ms": 1797578018696,
+      "run_ms": 10,
+      "cpu_ms": 10
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 145,
+      "launch_ms": 1797578018664,
+      "finish_ms": 1797578018759,
+      "run_ms": 59,
+      "cpu_ms": 59
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 146,
+      "launch_ms": 1797578018665,
+      "finish_ms": 1797578018760,
+      "run_ms": 66,
+      "cpu_ms": 50
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 149,
+      "launch_ms": 1797578018692,
+      "finish_ms": 1797578018776,
+      "run_ms": 56,
+      "cpu_ms": 56
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 150,
+      "launch_ms": 1797578018695,
+      "finish_ms": 1797578018784,
+      "run_ms": 60,
+      "cpu_ms": 44
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 153,
+      "launch_ms": 1797578018775,
+      "finish_ms": 1797578018833,
+      "run_ms": 44,
+      "cpu_ms": 40
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 151,
+      "launch_ms": 1797578018758,
+      "finish_ms": 1797578018838,
+      "run_ms": 52,
+      "cpu_ms": 49
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 154,
+      "launch_ms": 1797578018779,
+      "finish_ms": 1797578018840,
+      "run_ms": 41,
+      "cpu_ms": 40
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 152,
+      "launch_ms": 1797578018759,
+      "finish_ms": 1797578018861,
+      "run_ms": 57,
+      "cpu_ms": 43
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 156,
+      "launch_ms": 1797578018837,
+      "finish_ms": 1797578018881,
+      "run_ms": 18,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 155,
+      "launch_ms": 1797578018831,
+      "finish_ms": 1797578018883,
+      "run_ms": 37,
+      "cpu_ms": 38
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 23,
+      "task_id": 157,
+      "launch_ms": 1797578018839,
+      "finish_ms": 1797578018890,
+      "run_ms": 39,
+      "cpu_ms": 40
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 23,
+      "task_id": 158,
+      "launch_ms": 1797578018858,
+      "finish_ms": 1797578018891,
+      "run_ms": 16,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 25,
+      "task_id": 160,
+      "launch_ms": 1797578018882,
+      "finish_ms": 1797578019263,
+      "run_ms": 354,
+      "cpu_ms": 331
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 27,
+      "task_id": 161,
+      "launch_ms": 1797578019000,
+      "finish_ms": 1797578019416,
+      "run_ms": 390,
+      "cpu_ms": 360
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 25,
+      "task_id": 159,
+      "launch_ms": 1797578018881,
+      "finish_ms": 1797578019456,
+      "run_ms": 550,
+      "cpu_ms": 546
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 27,
+      "task_id": 162,
+      "launch_ms": 1797578019001,
+      "finish_ms": 1797578019553,
+      "run_ms": 525,
+      "cpu_ms": 522
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 34,
+      "task_id": 164,
+      "launch_ms": 1797578019743,
+      "finish_ms": 1797578020083,
+      "run_ms": 299,
+      "cpu_ms": 291
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 34,
+      "task_id": 163,
+      "launch_ms": 1797578019741,
+      "finish_ms": 1797578020260,
+      "run_ms": 483,
+      "cpu_ms": 460
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 34,
+      "task_id": 165,
+      "launch_ms": 1797578019743,
+      "finish_ms": 1797578020396,
+      "run_ms": 615,
+      "cpu_ms": 584
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 42,
+      "task_id": 166,
+      "launch_ms": 1797578020449,
+      "finish_ms": 1797578020475,
+      "run_ms": 11,
+      "cpu_ms": 9
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 44,
+      "task_id": 168,
+      "launch_ms": 1797578020755,
+      "finish_ms": 1797578022445,
+      "run_ms": 1614,
+      "cpu_ms": 819
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 44,
+      "task_id": 167,
+      "launch_ms": 1797578020755,
+      "finish_ms": 1797578022831,
+      "run_ms": 2004,
+      "cpu_ms": 867
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 44,
+      "task_id": 169,
+      "launch_ms": 1797578020755,
+      "finish_ms": 1797578022832,
+      "run_ms": 1998,
+      "cpu_ms": 788
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 44,
+      "task_id": 170,
+      "launch_ms": 1797578020756,
+      "finish_ms": 1797578023246,
+      "run_ms": 2436,
+      "cpu_ms": 824
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 44,
+      "task_id": 173,
+      "launch_ms": 1797578022830,
+      "finish_ms": 1797578023323,
+      "run_ms": 475,
+      "cpu_ms": 187
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 44,
+      "task_id": 175,
+      "launch_ms": 1797578023322,
+      "finish_ms": 1797578023678,
+      "run_ms": 342,
+      "cpu_ms": 135
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 44,
+      "task_id": 174,
+      "launch_ms": 1797578023245,
+      "finish_ms": 1797578023989,
+      "run_ms": 728,
+      "cpu_ms": 124
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 44,
+      "task_id": 172,
+      "launch_ms": 1797578022829,
+      "finish_ms": 1797578024530,
+      "run_ms": 1683,
+      "cpu_ms": 172
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 44,
+      "task_id": 171,
+      "launch_ms": 1797578022439,
+      "finish_ms": 1797578024535,
+      "run_ms": 2075,
+      "cpu_ms": 200
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 44,
+      "task_id": 177,
+      "launch_ms": 1797578023989,
+      "finish_ms": 1797578025262,
+      "run_ms": 1261,
+      "cpu_ms": 116
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 44,
+      "task_id": 176,
+      "launch_ms": 1797578023678,
+      "finish_ms": 1797578026287,
+      "run_ms": 2596,
+      "cpu_ms": 110
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 44,
+      "task_id": 178,
+      "launch_ms": 1797578024533,
+      "finish_ms": 1797578027212,
+      "run_ms": 2666,
+      "cpu_ms": 124
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 46,
+      "task_id": 179,
+      "launch_ms": 1797578027969,
+      "finish_ms": 1797578028012,
+      "run_ms": 23,
+      "cpu_ms": 23
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 46,
+      "task_id": 181,
+      "launch_ms": 1797578027970,
+      "finish_ms": 1797578028014,
+      "run_ms": 25,
+      "cpu_ms": 19
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 46,
+      "task_id": 182,
+      "launch_ms": 1797578027970,
+      "finish_ms": 1797578028017,
+      "run_ms": 25,
+      "cpu_ms": 19
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 46,
+      "task_id": 180,
+      "launch_ms": 1797578027970,
+      "finish_ms": 1797578028020,
+      "run_ms": 29,
+      "cpu_ms": 30
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 46,
+      "task_id": 184,
+      "launch_ms": 1797578028013,
+      "finish_ms": 1797578028039,
+      "run_ms": 14,
+      "cpu_ms": 14
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 46,
+      "task_id": 183,
+      "launch_ms": 1797578028011,
+      "finish_ms": 1797578028041,
+      "run_ms": 15,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 46,
+      "task_id": 186,
+      "launch_ms": 1797578028018,
+      "finish_ms": 1797578028044,
+      "run_ms": 15,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 46,
+      "task_id": 185,
+      "launch_ms": 1797578028016,
+      "finish_ms": 1797578028048,
+      "run_ms": 18,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 46,
+      "task_id": 187,
+      "launch_ms": 1797578028038,
+      "finish_ms": 1797578028065,
+      "run_ms": 15,
+      "cpu_ms": 15
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 46,
+      "task_id": 190,
+      "launch_ms": 1797578028047,
+      "finish_ms": 1797578028067,
+      "run_ms": 10,
+      "cpu_ms": 11
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 46,
+      "task_id": 188,
+      "launch_ms": 1797578028040,
+      "finish_ms": 1797578028067,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 46,
+      "task_id": 189,
+      "launch_ms": 1797578028043,
+      "finish_ms": 1797578028069,
+      "run_ms": 16,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 49,
+      "task_id": 192,
+      "launch_ms": 1797578028191,
+      "finish_ms": 1797578029902,
+      "run_ms": 1681,
+      "cpu_ms": 614
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 49,
+      "task_id": 193,
+      "launch_ms": 1797578028192,
+      "finish_ms": 1797578030579,
+      "run_ms": 2360,
+      "cpu_ms": 771
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 49,
+      "task_id": 191,
+      "launch_ms": 1797578028191,
+      "finish_ms": 1797578030936,
+      "run_ms": 2718,
+      "cpu_ms": 741
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 51,
+      "task_id": 196,
+      "launch_ms": 1797578031303,
+      "finish_ms": 1797578031339,
+      "run_ms": 13,
+      "cpu_ms": 13
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 51,
+      "task_id": 194,
+      "launch_ms": 1797578031302,
+      "finish_ms": 1797578031341,
+      "run_ms": 14,
+      "cpu_ms": 14
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 51,
+      "task_id": 197,
+      "launch_ms": 1797578031303,
+      "finish_ms": 1797578031346,
+      "run_ms": 16,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 51,
+      "task_id": 195,
+      "launch_ms": 1797578031302,
+      "finish_ms": 1797578031349,
+      "run_ms": 18,
+      "cpu_ms": 18
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 51,
+      "task_id": 198,
+      "launch_ms": 1797578031338,
+      "finish_ms": 1797578031368,
+      "run_ms": 16,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 51,
+      "task_id": 199,
+      "launch_ms": 1797578031340,
+      "finish_ms": 1797578031373,
+      "run_ms": 19,
+      "cpu_ms": 19
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 51,
+      "task_id": 201,
+      "launch_ms": 1797578031348,
+      "finish_ms": 1797578031381,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 51,
+      "task_id": 200,
+      "launch_ms": 1797578031345,
+      "finish_ms": 1797578031384,
+      "run_ms": 19,
+      "cpu_ms": 18
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 51,
+      "task_id": 203,
+      "launch_ms": 1797578031372,
+      "finish_ms": 1797578031403,
+      "run_ms": 14,
+      "cpu_ms": 14
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 51,
+      "task_id": 202,
+      "launch_ms": 1797578031366,
+      "finish_ms": 1797578031404,
+      "run_ms": 19,
+      "cpu_ms": 19
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 51,
+      "task_id": 205,
+      "launch_ms": 1797578031382,
+      "finish_ms": 1797578031409,
+      "run_ms": 13,
+      "cpu_ms": 14
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 51,
+      "task_id": 204,
+      "launch_ms": 1797578031379,
+      "finish_ms": 1797578031412,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 206,
+      "launch_ms": 1797578031401,
+      "finish_ms": 1797578031440,
+      "run_ms": 16,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 207,
+      "launch_ms": 1797578031402,
+      "finish_ms": 1797578031443,
+      "run_ms": 18,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 208,
+      "launch_ms": 1797578031408,
+      "finish_ms": 1797578031447,
+      "run_ms": 15,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 209,
+      "launch_ms": 1797578031411,
+      "finish_ms": 1797578031449,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 210,
+      "launch_ms": 1797578031440,
+      "finish_ms": 1797578031470,
+      "run_ms": 17,
+      "cpu_ms": 18
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 211,
+      "launch_ms": 1797578031442,
+      "finish_ms": 1797578031472,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 213,
+      "launch_ms": 1797578031448,
+      "finish_ms": 1797578031475,
+      "run_ms": 15,
+      "cpu_ms": 15
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 212,
+      "launch_ms": 1797578031446,
+      "finish_ms": 1797578031477,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 214,
+      "launch_ms": 1797578031469,
+      "finish_ms": 1797578031498,
+      "run_ms": 17,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 52,
+      "task_id": 215,
+      "launch_ms": 1797578031471,
+      "finish_ms": 1797578031500,
+      "run_ms": 15,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 216,
+      "launch_ms": 1797578031474,
+      "finish_ms": 1797578031503,
+      "run_ms": 16,
+      "cpu_ms": 16
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 52,
+      "task_id": 217,
+      "launch_ms": 1797578031476,
+      "finish_ms": 1797578031505,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 219,
+      "launch_ms": 1797578031499,
+      "finish_ms": 1797578031537,
+      "run_ms": 15,
+      "cpu_ms": 15
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 218,
+      "launch_ms": 1797578031498,
+      "finish_ms": 1797578031541,
+      "run_ms": 17,
+      "cpu_ms": 17
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 221,
+      "launch_ms": 1797578031504,
+      "finish_ms": 1797578031545,
+      "run_ms": 18,
+      "cpu_ms": 18
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 220,
+      "launch_ms": 1797578031502,
+      "finish_ms": 1797578031547,
+      "run_ms": 20,
+      "cpu_ms": 20
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 222,
+      "launch_ms": 1797578031536,
+      "finish_ms": 1797578031573,
+      "run_ms": 23,
+      "cpu_ms": 23
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 223,
+      "launch_ms": 1797578031539,
+      "finish_ms": 1797578031580,
+      "run_ms": 19,
+      "cpu_ms": 19
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 224,
+      "launch_ms": 1797578031544,
+      "finish_ms": 1797578031590,
+      "run_ms": 21,
+      "cpu_ms": 21
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 225,
+      "launch_ms": 1797578031546,
+      "finish_ms": 1797578031592,
+      "run_ms": 20,
+      "cpu_ms": 20
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 227,
+      "launch_ms": 1797578031574,
+      "finish_ms": 1797578031611,
+      "run_ms": 18,
+      "cpu_ms": 19
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 53,
+      "task_id": 226,
+      "launch_ms": 1797578031572,
+      "finish_ms": 1797578031626,
+      "run_ms": 20,
+      "cpu_ms": 20
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 228,
+      "launch_ms": 1797578031589,
+      "finish_ms": 1797578031630,
+      "run_ms": 20,
+      "cpu_ms": 21
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 53,
+      "task_id": 229,
+      "launch_ms": 1797578031591,
+      "finish_ms": 1797578031635,
+      "run_ms": 19,
+      "cpu_ms": 19
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 55,
+      "task_id": 230,
+      "launch_ms": 1797578031621,
+      "finish_ms": 1797578031854,
+      "run_ms": 202,
+      "cpu_ms": 188
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 55,
+      "task_id": 231,
+      "launch_ms": 1797578031622,
+      "finish_ms": 1797578031911,
+      "run_ms": 259,
+      "cpu_ms": 250
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 55,
+      "task_id": 232,
+      "launch_ms": 1797578031628,
+      "finish_ms": 1797578031958,
+      "run_ms": 299,
+      "cpu_ms": 285
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 55,
+      "task_id": 233,
+      "launch_ms": 1797578031634,
+      "finish_ms": 1797578031970,
+      "run_ms": 316,
+      "cpu_ms": 300
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 57,
+      "task_id": 234,
+      "launch_ms": 1797578031853,
+      "finish_ms": 1797578032080,
+      "run_ms": 204,
+      "cpu_ms": 193
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 57,
+      "task_id": 235,
+      "launch_ms": 1797578031910,
+      "finish_ms": 1797578032146,
+      "run_ms": 225,
+      "cpu_ms": 217
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 57,
+      "task_id": 236,
+      "launch_ms": 1797578031956,
+      "finish_ms": 1797578032224,
+      "run_ms": 208,
+      "cpu_ms": 205
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 57,
+      "task_id": 237,
+      "launch_ms": 1797578031968,
+      "finish_ms": 1797578032242,
+      "run_ms": 227,
+      "cpu_ms": 217
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 64,
+      "task_id": 238,
+      "launch_ms": 1797578032444,
+      "finish_ms": 1797578034250,
+      "run_ms": 1771,
+      "cpu_ms": 744
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 64,
+      "task_id": 240,
+      "launch_ms": 1797578032445,
+      "finish_ms": 1797578034511,
+      "run_ms": 2034,
+      "cpu_ms": 1033
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 64,
+      "task_id": 239,
+      "launch_ms": 1797578032445,
+      "finish_ms": 1797578034808,
+      "run_ms": 2328,
+      "cpu_ms": 493
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 65,
+      "task_id": 241,
+      "launch_ms": 1797578035120,
+      "finish_ms": 1797578035183,
+      "run_ms": 32,
+      "cpu_ms": 8
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 66,
+      "task_id": 243,
+      "launch_ms": 1797578035362,
+      "finish_ms": 1797578035971,
+      "run_ms": 582,
+      "cpu_ms": 328
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 66,
+      "task_id": 245,
+      "launch_ms": 1797578035363,
+      "finish_ms": 1797578035986,
+      "run_ms": 591,
+      "cpu_ms": 327
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 66,
+      "task_id": 242,
+      "launch_ms": 1797578035362,
+      "finish_ms": 1797578036008,
+      "run_ms": 611,
+      "cpu_ms": 312
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 66,
+      "task_id": 244,
+      "launch_ms": 1797578035362,
+      "finish_ms": 1797578036009,
+      "run_ms": 616,
+      "cpu_ms": 337
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 68,
+      "task_id": 246,
+      "launch_ms": 1797578036043,
+      "finish_ms": 1797578036068,
+      "run_ms": 12,
+      "cpu_ms": 10
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 69,
+      "task_id": 247,
+      "launch_ms": 1797578036233,
+      "finish_ms": 1797578036264,
+      "run_ms": 13,
+      "cpu_ms": 6
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 70,
+      "task_id": 248,
+      "launch_ms": 1797578036318,
+      "finish_ms": 1797578036453,
+      "run_ms": 121,
+      "cpu_ms": 47
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 70,
+      "task_id": 250,
+      "launch_ms": 1797578036318,
+      "finish_ms": 1797578036456,
+      "run_ms": 123,
+      "cpu_ms": 60
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 70,
+      "task_id": 249,
+      "launch_ms": 1797578036318,
+      "finish_ms": 1797578036457,
+      "run_ms": 122,
+      "cpu_ms": 61
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 70,
+      "task_id": 251,
+      "launch_ms": 1797578036319,
+      "finish_ms": 1797578036458,
+      "run_ms": 122,
+      "cpu_ms": 52
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 72,
+      "task_id": 252,
+      "launch_ms": 1797578036483,
+      "finish_ms": 1797578036506,
+      "run_ms": 7,
+      "cpu_ms": 4
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 73,
+      "task_id": 253,
+      "launch_ms": 1797578036588,
+      "finish_ms": 1797578036616,
+      "run_ms": 8,
+      "cpu_ms": 2
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 74,
+      "task_id": 257,
+      "launch_ms": 1797578036713,
+      "finish_ms": 1797578036812,
+      "run_ms": 81,
+      "cpu_ms": 51
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 74,
+      "task_id": 256,
+      "launch_ms": 1797578036713,
+      "finish_ms": 1797578036866,
+      "run_ms": 136,
+      "cpu_ms": 63
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 74,
+      "task_id": 254,
+      "launch_ms": 1797578036712,
+      "finish_ms": 1797578036866,
+      "run_ms": 136,
+      "cpu_ms": 59
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 74,
+      "task_id": 255,
+      "launch_ms": 1797578036713,
+      "finish_ms": 1797578036872,
+      "run_ms": 143,
+      "cpu_ms": 53
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 76,
+      "task_id": 258,
+      "launch_ms": 1797578036892,
+      "finish_ms": 1797578036916,
+      "run_ms": 11,
+      "cpu_ms": 9
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 77,
+      "task_id": 259,
+      "launch_ms": 1797578037000,
+      "finish_ms": 1797578037029,
+      "run_ms": 8,
+      "cpu_ms": 2
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 78,
+      "task_id": 263,
+      "launch_ms": 1797578037109,
+      "finish_ms": 1797578037239,
+      "run_ms": 108,
+      "cpu_ms": 66
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 78,
+      "task_id": 260,
+      "launch_ms": 1797578037108,
+      "finish_ms": 1797578037286,
+      "run_ms": 157,
+      "cpu_ms": 59
+    },
+    {
+      "executor_id": "1",
+      "stage_id": 78,
+      "task_id": 262,
+      "launch_ms": 1797578037109,
+      "finish_ms": 1797578037288,
+      "run_ms": 160,
+      "cpu_ms": 82
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 78,
+      "task_id": 261,
+      "launch_ms": 1797578037109,
+      "finish_ms": 1797578037298,
+      "run_ms": 168,
+      "cpu_ms": 70
+    },
+    {
+      "executor_id": "0",
+      "stage_id": 80,
+      "task_id": 264,
+      "launch_ms": 1797578037329,
+      "finish_ms": 1797578037355,
+      "run_ms": 13,
+      "cpu_ms": 12
+    }
+  ]
+}

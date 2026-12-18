@@ -1,0 +1,30 @@
+{
+    "run_id":  "31d_nosql_parquet_spark_warmup",
+    "engine":  "parquet_spark",
+    "subset":  "31d",
+    "variant":  "nosql",
+    "warmup":  true,
+    "repeat":  null,
+    "seq_in_batch":  4,
+    "git_commit":  "fa9e619e7e68919763f542c8b5beb17ff6f6b845",
+    "git_dirty":  false,
+    "config_sha256":  "4af6ee0a0cfbf03feeeff63ef73d2444042764a185c7ab1b921072585e2eba57",
+    "images":  [
+                   "apache/hadoop:3.4.2",
+                   "apache/spark:3.5.8-scala2.12-java17-python3-ubuntu",
+                   "mongo:7.0.37",
+                   "cassandra:4.1.12",
+                   "docker-app ",
+                   "sha256:4a72c711e05e20f1881e8f28309f17758b3a558d3a433c6ac3e32d24e6eb6faf"
+               ],
+    "vm":  {
+               "mem_bytes":  8183877632,
+               "cpus":  12,
+               "swap_kb":  2097152,
+               "kernel":  "6.18.58.1-microsoft-standard-WSL2"
+           },
+    "command":  "(docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master spark://spark-master:7077 src/modeling/parquet_baseline.py --run-dir data/simulation/runs/31d_nosql_parquet_spark_warmup)",
+    "started_at":  "2026-12-18T10:14:03.9629159Z",
+    "ended_at":  "2026-12-18T10:14:45.7698123Z",
+    "exit_code":  0
+}

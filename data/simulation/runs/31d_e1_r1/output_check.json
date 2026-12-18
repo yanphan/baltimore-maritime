@@ -1,0 +1,39 @@
+{
+  "ais_clean": {
+    "rows": 1291343,
+    "checksum": "-1582625820235432322409",
+    "columns": [
+      "mmsi",
+      "base_date_time",
+      "latitude",
+      "longitude"
+    ]
+  },
+  "trajectories": {
+    "rows": 854,
+    "checksum": "29107746009058871188",
+    "columns": [
+      "segment_id",
+      "start_ts",
+      "end_ts",
+      "point_count"
+    ]
+  },
+  "events": {
+    "rows": 7903,
+    "checksum": "-866021787885404233898",
+    "columns": [
+      "mmsi",
+      "segment_id",
+      "event_type",
+      "zone_id",
+      "event_time"
+    ],
+    "by_type": {
+      "stop": 1343,
+      "enter_zone": 3707,
+      "leave_zone": 2853
+    }
+  },
+  "check_sec": 4.222
+}

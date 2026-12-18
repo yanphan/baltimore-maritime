@@ -111,7 +111,7 @@
     "cassandra_host": "cassandra",
     "cassandra_port": 9042,
     "cassandra_keyspace": "ais_baltimore",
-    "num_queries": 20,
+    "num_queries": 100,
     "warmup_queries": 5,
     "seed": 42
   },

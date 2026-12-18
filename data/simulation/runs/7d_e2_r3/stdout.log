@@ -1,0 +1,1594 @@
+ Container docker-spark-submit-run-99d71050e799 Creating 
+ Container docker-spark-submit-run-99d71050e799 Created 
+26/12/18 07:20:36 INFO SparkContext: Running Spark version 3.5.8
+26/12/18 07:20:36 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 07:20:36 INFO SparkContext: Java version 17.0.17
+26/12/18 07:20:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/18 07:20:36 INFO ResourceUtils: ==============================================================
+26/12/18 07:20:36 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 07:20:36 INFO ResourceUtils: ==============================================================
+26/12/18 07:20:36 INFO SparkContext: Submitted application: AIS_ETL_7d_e2_r3
+26/12/18 07:20:36 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1536, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 07:20:36 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/18 07:20:36 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 07:20:36 INFO SecurityManager: Changing view acls to: spark
+26/12/18 07:20:36 INFO SecurityManager: Changing modify acls to: spark
+26/12/18 07:20:36 INFO SecurityManager: Changing view acls groups to: 
+26/12/18 07:20:36 INFO SecurityManager: Changing modify acls groups to: 
+26/12/18 07:20:36 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/18 07:20:36 INFO Utils: Successfully started service 'sparkDriver' on port 37125.
+26/12/18 07:20:36 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 07:20:36 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 07:20:36 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 07:20:36 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 07:20:36 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 07:20:36 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-10656129-7f5d-4888-a43d-bb3bc0a1eaa5
+26/12/18 07:20:36 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/18 07:20:36 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 07:20:37 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 07:20:37 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 07:20:37 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/18 07:20:37 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.7:7077 after 17 ms (0 ms spent in bootstraps)
+26/12/18 07:20:37 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261218072037-0052
+26/12/18 07:20:37 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261218072037-0052/0 on worker-20261218060548-172.19.0.10-36181 (172.19.0.10:36181) with 2 core(s)
+26/12/18 07:20:37 INFO StandaloneSchedulerBackend: Granted executor ID app-20261218072037-0052/0 on hostPort 172.19.0.10:36181 with 2 core(s), 1536.0 MiB RAM
+26/12/18 07:20:37 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261218072037-0052/1 on worker-20261218060549-172.19.0.11-37941 (172.19.0.11:37941) with 2 core(s)
+26/12/18 07:20:37 INFO StandaloneSchedulerBackend: Granted executor ID app-20261218072037-0052/1 on hostPort 172.19.0.11:37941 with 2 core(s), 1536.0 MiB RAM
+26/12/18 07:20:37 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 35331.
+26/12/18 07:20:37 INFO NettyBlockTransferService: Server created on 1891d3023d50:35331
+26/12/18 07:20:37 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 07:20:37 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 1891d3023d50, 35331, None)
+26/12/18 07:20:37 INFO BlockManagerMasterEndpoint: Registering block manager 1891d3023d50:35331 with 434.4 MiB RAM, BlockManagerId(driver, 1891d3023d50, 35331, None)
+26/12/18 07:20:37 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 1891d3023d50, 35331, None)
+26/12/18 07:20:37 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 1891d3023d50, 35331, None)
+26/12/18 07:20:37 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261218072037-0052/0 is now RUNNING
+26/12/18 07:20:37 INFO SingleEventLogFileWriter: Logging events to hdfs://namenode:9000/spark-events/app-20261218072037-0052.inprogress
+26/12/18 07:20:37 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261218072037-0052/1 is now RUNNING
+26/12/18 07:20:38 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/18 07:20:38 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/12/18 07:20:38 INFO SharedState: Warehouse path is 'file:/workspace/spark-warehouse'.
+26/12/18 07:20:39 INFO InMemoryFileIndex: It took 98 ms to list leaf files for 7 paths.
+26/12/18 07:20:39 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.19.0.10:49906) with ID 0,  ResourceProfileId 0
+26/12/18 07:20:39 INFO BlockManagerMasterEndpoint: Registering block manager 172.19.0.10:37107 with 741.6 MiB RAM, BlockManagerId(0, 172.19.0.10, 37107, None)
+26/12/18 07:20:40 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.19.0.11:48168) with ID 1,  ResourceProfileId 0
+26/12/18 07:20:40 INFO BlockManagerMasterEndpoint: Registering block manager 172.19.0.11:33817 with 741.6 MiB RAM, BlockManagerId(1, 172.19.0.11, 33817, None)
+26/12/18 07:20:40 INFO FileSourceStrategy: Pushed Filters: 
+26/12/18 07:20:40 INFO FileSourceStrategy: Post-Scan Filters: 
+26/12/18 07:20:40 INFO CodeGenerator: Code generated in 126.387332 ms
+26/12/18 07:20:40 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 200.7 KiB, free 434.2 MiB)
+26/12/18 07:20:40 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 34.7 KiB, free 434.2 MiB)
+26/12/18 07:20:40 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 1891d3023d50:35331 (size: 34.7 KiB, free: 434.4 MiB)
+26/12/18 07:20:40 INFO SparkContext: Created broadcast 0 from count at NativeMethodAccessorImpl.java:0
+26/12/18 07:20:40 INFO FileSourceScanExec: Planning scan with bin packing, max size: 134217728 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/18 07:20:40 INFO DAGScheduler: Registering RDD 3 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 0
+26/12/18 07:20:40 INFO DAGScheduler: Got map stage job 0 (count at NativeMethodAccessorImpl.java:0) with 41 output partitions
+26/12/18 07:20:40 INFO DAGScheduler: Final stage: ShuffleMapStage 0 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:20:40 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:20:40 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:20:40 INFO DAGScheduler: Submitting ShuffleMapStage 0 (MapPartitionsRDD[3] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:20:40 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 18.6 KiB, free 434.2 MiB)
+26/12/18 07:20:40 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 9.1 KiB, free 434.1 MiB)
+26/12/18 07:20:40 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 1891d3023d50:35331 (size: 9.1 KiB, free: 434.4 MiB)
+26/12/18 07:20:40 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:20:40 INFO DAGScheduler: Submitting 41 missing tasks from ShuffleMapStage 0 (MapPartitionsRDD[3] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/18 07:20:40 INFO TaskSchedulerImpl: Adding task set 0.0 with 41 tasks resource profile 0
+26/12/18 07:20:40 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (172.19.0.11, executor 1, partition 0, ANY, 9618 bytes) 
+26/12/18 07:20:40 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (172.19.0.10, executor 0, partition 1, ANY, 9618 bytes) 
+26/12/18 07:20:40 INFO TaskSetManager: Starting task 2.0 in stage 0.0 (TID 2) (172.19.0.11, executor 1, partition 2, ANY, 9618 bytes) 
+26/12/18 07:20:40 INFO TaskSetManager: Starting task 3.0 in stage 0.0 (TID 3) (172.19.0.10, executor 0, partition 3, ANY, 9618 bytes) 
+26/12/18 07:20:41 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 172.19.0.11:33817 (size: 9.1 KiB, free: 741.6 MiB)
+26/12/18 07:20:41 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 172.19.0.10:37107 (size: 9.1 KiB, free: 741.6 MiB)
+26/12/18 07:20:41 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 172.19.0.10:37107 (size: 34.7 KiB, free: 741.6 MiB)
+26/12/18 07:20:41 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 172.19.0.11:33817 (size: 34.7 KiB, free: 741.6 MiB)
+26/12/18 07:20:43 INFO TaskSetManager: Starting task 4.0 in stage 0.0 (TID 4) (172.19.0.11, executor 1, partition 4, ANY, 9618 bytes) 
+26/12/18 07:20:43 INFO TaskSetManager: Starting task 5.0 in stage 0.0 (TID 5) (172.19.0.11, executor 1, partition 5, ANY, 9618 bytes) 
+26/12/18 07:20:43 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 2089 ms on 172.19.0.11 (executor 1) (1/41)
+26/12/18 07:20:43 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 2102 ms on 172.19.0.11 (executor 1) (2/41)
+26/12/18 07:20:43 INFO TaskSetManager: Starting task 6.0 in stage 0.0 (TID 6) (172.19.0.10, executor 0, partition 6, ANY, 9618 bytes) 
+26/12/18 07:20:43 INFO TaskSetManager: Starting task 7.0 in stage 0.0 (TID 7) (172.19.0.10, executor 0, partition 7, ANY, 9618 bytes) 
+26/12/18 07:20:43 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 2154 ms on 172.19.0.10 (executor 0) (3/41)
+26/12/18 07:20:43 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 2154 ms on 172.19.0.10 (executor 0) (4/41)
+26/12/18 07:20:43 INFO TaskSetManager: Starting task 8.0 in stage 0.0 (TID 8) (172.19.0.11, executor 1, partition 8, ANY, 9618 bytes) 
+26/12/18 07:20:43 INFO TaskSetManager: Finished task 4.0 in stage 0.0 (TID 4) in 675 ms on 172.19.0.11 (executor 1) (5/41)
+26/12/18 07:20:43 INFO TaskSetManager: Starting task 9.0 in stage 0.0 (TID 9) (172.19.0.11, executor 1, partition 9, ANY, 9618 bytes) 
+26/12/18 07:20:43 INFO TaskSetManager: Finished task 5.0 in stage 0.0 (TID 5) in 679 ms on 172.19.0.11 (executor 1) (6/41)
+26/12/18 07:20:43 INFO TaskSetManager: Starting task 10.0 in stage 0.0 (TID 10) (172.19.0.10, executor 0, partition 10, ANY, 9618 bytes) 
+26/12/18 07:20:43 INFO TaskSetManager: Finished task 7.0 in stage 0.0 (TID 7) in 636 ms on 172.19.0.10 (executor 0) (7/41)
+26/12/18 07:20:43 INFO TaskSetManager: Starting task 11.0 in stage 0.0 (TID 11) (172.19.0.10, executor 0, partition 11, ANY, 9618 bytes) 
+26/12/18 07:20:43 INFO TaskSetManager: Finished task 6.0 in stage 0.0 (TID 6) in 670 ms on 172.19.0.10 (executor 0) (8/41)
+26/12/18 07:20:44 INFO TaskSetManager: Starting task 12.0 in stage 0.0 (TID 12) (172.19.0.11, executor 1, partition 12, ANY, 9618 bytes) 
+26/12/18 07:20:45 INFO TaskSetManager: Finished task 8.0 in stage 0.0 (TID 8) in 1409 ms on 172.19.0.11 (executor 1) (9/41)
+26/12/18 07:20:45 INFO TaskSetManager: Starting task 13.0 in stage 0.0 (TID 13) (172.19.0.11, executor 1, partition 13, ANY, 9618 bytes) 
+26/12/18 07:20:45 INFO TaskSetManager: Finished task 9.0 in stage 0.0 (TID 9) in 1411 ms on 172.19.0.11 (executor 1) (10/41)
+26/12/18 07:20:45 INFO TaskSetManager: Starting task 14.0 in stage 0.0 (TID 14) (172.19.0.10, executor 0, partition 14, ANY, 9618 bytes) 
+26/12/18 07:20:45 INFO TaskSetManager: Starting task 15.0 in stage 0.0 (TID 15) (172.19.0.10, executor 0, partition 15, ANY, 9618 bytes) 
+26/12/18 07:20:45 INFO TaskSetManager: Finished task 11.0 in stage 0.0 (TID 11) in 1379 ms on 172.19.0.10 (executor 0) (11/41)
+26/12/18 07:20:45 INFO TaskSetManager: Finished task 10.0 in stage 0.0 (TID 10) in 1409 ms on 172.19.0.10 (executor 0) (12/41)
+26/12/18 07:20:45 INFO TaskSetManager: Starting task 16.0 in stage 0.0 (TID 16) (172.19.0.11, executor 1, partition 16, ANY, 9618 bytes) 
+26/12/18 07:20:45 INFO TaskSetManager: Finished task 12.0 in stage 0.0 (TID 12) in 926 ms on 172.19.0.11 (executor 1) (13/41)
+26/12/18 07:20:45 INFO TaskSetManager: Starting task 17.0 in stage 0.0 (TID 17) (172.19.0.11, executor 1, partition 17, ANY, 9618 bytes) 
+26/12/18 07:20:45 INFO TaskSetManager: Finished task 13.0 in stage 0.0 (TID 13) in 659 ms on 172.19.0.11 (executor 1) (14/41)
+26/12/18 07:20:45 INFO TaskSetManager: Starting task 18.0 in stage 0.0 (TID 18) (172.19.0.10, executor 0, partition 18, ANY, 9618 bytes) 
+26/12/18 07:20:45 INFO TaskSetManager: Finished task 14.0 in stage 0.0 (TID 14) in 680 ms on 172.19.0.10 (executor 0) (15/41)
+26/12/18 07:20:45 INFO TaskSetManager: Starting task 19.0 in stage 0.0 (TID 19) (172.19.0.10, executor 0, partition 19, ANY, 9618 bytes) 
+26/12/18 07:20:45 INFO TaskSetManager: Finished task 15.0 in stage 0.0 (TID 15) in 739 ms on 172.19.0.10 (executor 0) (16/41)
+26/12/18 07:20:46 INFO TaskSetManager: Starting task 20.0 in stage 0.0 (TID 20) (172.19.0.11, executor 1, partition 20, ANY, 9618 bytes) 
+26/12/18 07:20:46 INFO TaskSetManager: Finished task 16.0 in stage 0.0 (TID 16) in 686 ms on 172.19.0.11 (executor 1) (17/41)
+26/12/18 07:20:46 INFO TaskSetManager: Starting task 21.0 in stage 0.0 (TID 21) (172.19.0.11, executor 1, partition 21, ANY, 9618 bytes) 
+26/12/18 07:20:46 INFO TaskSetManager: Finished task 17.0 in stage 0.0 (TID 17) in 648 ms on 172.19.0.11 (executor 1) (18/41)
+26/12/18 07:20:46 INFO TaskSetManager: Starting task 22.0 in stage 0.0 (TID 22) (172.19.0.10, executor 0, partition 22, ANY, 9618 bytes) 
+26/12/18 07:20:46 INFO TaskSetManager: Finished task 18.0 in stage 0.0 (TID 18) in 699 ms on 172.19.0.10 (executor 0) (19/41)
+26/12/18 07:20:46 INFO TaskSetManager: Starting task 23.0 in stage 0.0 (TID 23) (172.19.0.10, executor 0, partition 23, ANY, 9618 bytes) 
+26/12/18 07:20:46 INFO TaskSetManager: Finished task 19.0 in stage 0.0 (TID 19) in 654 ms on 172.19.0.10 (executor 0) (20/41)
+26/12/18 07:20:46 INFO TaskSetManager: Starting task 24.0 in stage 0.0 (TID 24) (172.19.0.11, executor 1, partition 24, ANY, 9618 bytes) 
+26/12/18 07:20:46 INFO TaskSetManager: Finished task 20.0 in stage 0.0 (TID 20) in 536 ms on 172.19.0.11 (executor 1) (21/41)
+26/12/18 07:20:46 INFO TaskSetManager: Starting task 25.0 in stage 0.0 (TID 25) (172.19.0.11, executor 1, partition 25, ANY, 9618 bytes) 
+26/12/18 07:20:46 INFO TaskSetManager: Finished task 21.0 in stage 0.0 (TID 21) in 541 ms on 172.19.0.11 (executor 1) (22/41)
+26/12/18 07:20:46 INFO TaskSetManager: Starting task 26.0 in stage 0.0 (TID 26) (172.19.0.10, executor 0, partition 26, ANY, 9618 bytes) 
+26/12/18 07:20:46 INFO TaskSetManager: Finished task 22.0 in stage 0.0 (TID 22) in 491 ms on 172.19.0.10 (executor 0) (23/41)
+26/12/18 07:20:47 INFO TaskSetManager: Starting task 27.0 in stage 0.0 (TID 27) (172.19.0.10, executor 0, partition 27, ANY, 9618 bytes) 
+26/12/18 07:20:47 INFO TaskSetManager: Finished task 23.0 in stage 0.0 (TID 23) in 509 ms on 172.19.0.10 (executor 0) (24/41)
+26/12/18 07:20:47 INFO TaskSetManager: Starting task 28.0 in stage 0.0 (TID 28) (172.19.0.11, executor 1, partition 28, ANY, 9618 bytes) 
+26/12/18 07:20:47 INFO TaskSetManager: Finished task 24.0 in stage 0.0 (TID 24) in 537 ms on 172.19.0.11 (executor 1) (25/41)
+26/12/18 07:20:47 INFO TaskSetManager: Starting task 29.0 in stage 0.0 (TID 29) (172.19.0.11, executor 1, partition 29, ANY, 9618 bytes) 
+26/12/18 07:20:47 INFO TaskSetManager: Finished task 25.0 in stage 0.0 (TID 25) in 549 ms on 172.19.0.11 (executor 1) (26/41)
+26/12/18 07:20:47 INFO TaskSetManager: Starting task 30.0 in stage 0.0 (TID 30) (172.19.0.10, executor 0, partition 30, ANY, 9618 bytes) 
+26/12/18 07:20:47 INFO TaskSetManager: Finished task 26.0 in stage 0.0 (TID 26) in 588 ms on 172.19.0.10 (executor 0) (27/41)
+26/12/18 07:20:47 INFO TaskSetManager: Starting task 31.0 in stage 0.0 (TID 31) (172.19.0.10, executor 0, partition 31, ANY, 9618 bytes) 
+26/12/18 07:20:47 INFO TaskSetManager: Finished task 27.0 in stage 0.0 (TID 27) in 628 ms on 172.19.0.10 (executor 0) (28/41)
+26/12/18 07:20:48 INFO TaskSetManager: Starting task 32.0 in stage 0.0 (TID 32) (172.19.0.11, executor 1, partition 32, ANY, 9618 bytes) 
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 28.0 in stage 0.0 (TID 28) in 572 ms on 172.19.0.11 (executor 1) (29/41)
+26/12/18 07:20:48 INFO TaskSetManager: Starting task 33.0 in stage 0.0 (TID 33) (172.19.0.11, executor 1, partition 33, ANY, 9618 bytes) 
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 29.0 in stage 0.0 (TID 29) in 602 ms on 172.19.0.11 (executor 1) (30/41)
+26/12/18 07:20:48 INFO TaskSetManager: Starting task 34.0 in stage 0.0 (TID 34) (172.19.0.10, executor 0, partition 34, ANY, 9618 bytes) 
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 30.0 in stage 0.0 (TID 30) in 546 ms on 172.19.0.10 (executor 0) (31/41)
+26/12/18 07:20:48 INFO TaskSetManager: Starting task 35.0 in stage 0.0 (TID 35) (172.19.0.10, executor 0, partition 35, ANY, 9618 bytes) 
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 31.0 in stage 0.0 (TID 31) in 530 ms on 172.19.0.10 (executor 0) (32/41)
+26/12/18 07:20:48 INFO TaskSetManager: Starting task 36.0 in stage 0.0 (TID 36) (172.19.0.10, executor 0, partition 36, ANY, 9618 bytes) 
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 35.0 in stage 0.0 (TID 35) in 330 ms on 172.19.0.10 (executor 0) (33/41)
+26/12/18 07:20:48 INFO TaskSetManager: Starting task 37.0 in stage 0.0 (TID 37) (172.19.0.11, executor 1, partition 37, ANY, 9618 bytes) 
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 32.0 in stage 0.0 (TID 32) in 522 ms on 172.19.0.11 (executor 1) (34/41)
+26/12/18 07:20:48 INFO TaskSetManager: Starting task 38.0 in stage 0.0 (TID 38) (172.19.0.10, executor 0, partition 38, ANY, 9618 bytes) 
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 34.0 in stage 0.0 (TID 34) in 466 ms on 172.19.0.10 (executor 0) (35/41)
+26/12/18 07:20:48 INFO TaskSetManager: Starting task 39.0 in stage 0.0 (TID 39) (172.19.0.11, executor 1, partition 39, ANY, 9618 bytes) 
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 33.0 in stage 0.0 (TID 33) in 509 ms on 172.19.0.11 (executor 1) (36/41)
+26/12/18 07:20:48 INFO TaskSetManager: Starting task 40.0 in stage 0.0 (TID 40) (172.19.0.10, executor 0, partition 40, ANY, 9738 bytes) 
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 36.0 in stage 0.0 (TID 36) in 256 ms on 172.19.0.10 (executor 0) (37/41)
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 37.0 in stage 0.0 (TID 37) in 239 ms on 172.19.0.11 (executor 1) (38/41)
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 38.0 in stage 0.0 (TID 38) in 247 ms on 172.19.0.10 (executor 0) (39/41)
+26/12/18 07:20:48 INFO TaskSetManager: Finished task 39.0 in stage 0.0 (TID 39) in 228 ms on 172.19.0.11 (executor 1) (40/41)
+26/12/18 07:20:49 INFO TaskSetManager: Finished task 40.0 in stage 0.0 (TID 40) in 319 ms on 172.19.0.10 (executor 0) (41/41)
+26/12/18 07:20:49 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/18 07:20:49 INFO DAGScheduler: ShuffleMapStage 0 (count at NativeMethodAccessorImpl.java:0) finished in 8.223 s
+26/12/18 07:20:49 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:20:49 INFO DAGScheduler: running: Set()
+26/12/18 07:20:49 INFO DAGScheduler: waiting: Set()
+26/12/18 07:20:49 INFO DAGScheduler: failed: Set()
+26/12/18 07:20:49 INFO CodeGenerator: Code generated in 66.378925 ms
+26/12/18 07:20:49 INFO SparkContext: Starting job: count at NativeMethodAccessorImpl.java:0
+26/12/18 07:20:49 INFO DAGScheduler: Got job 1 (count at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/18 07:20:49 INFO DAGScheduler: Final stage: ResultStage 2 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:20:49 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 1)
+26/12/18 07:20:49 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:20:49 INFO DAGScheduler: Submitting ResultStage 2 (MapPartitionsRDD[6] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:20:49 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 12.5 KiB, free 434.1 MiB)
+26/12/18 07:20:49 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 6.0 KiB, free 434.1 MiB)
+26/12/18 07:20:49 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 1891d3023d50:35331 (size: 6.0 KiB, free: 434.4 MiB)
+26/12/18 07:20:49 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:20:49 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 2 (MapPartitionsRDD[6] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:20:49 INFO TaskSchedulerImpl: Adding task set 2.0 with 1 tasks resource profile 0
+26/12/18 07:20:49 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 41) (172.19.0.10, executor 0, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:20:49 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 1891d3023d50:35331 in memory (size: 9.1 KiB, free: 434.4 MiB)
+26/12/18 07:20:49 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 172.19.0.10:37107 (size: 6.0 KiB, free: 741.6 MiB)
+26/12/18 07:20:49 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 172.19.0.10:37107 in memory (size: 9.1 KiB, free: 741.6 MiB)
+26/12/18 07:20:49 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 172.19.0.11:33817 in memory (size: 9.1 KiB, free: 741.6 MiB)
+26/12/18 07:20:49 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.19.0.10:49906
+26/12/18 07:20:50 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 41) in 455 ms on 172.19.0.10 (executor 0) (1/1)
+26/12/18 07:20:50 INFO TaskSchedulerImpl: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/12/18 07:20:50 INFO DAGScheduler: ResultStage 2 (count at NativeMethodAccessorImpl.java:0) finished in 0.511 s
+26/12/18 07:20:50 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:20:50 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished
+26/12/18 07:20:50 INFO DAGScheduler: Job 1 finished: count at NativeMethodAccessorImpl.java:0, took 0.551975 s
+26/12/18 07:20:50 INFO FileSourceStrategy: Pushed Filters: IsNotNull(latitude),IsNotNull(longitude),IsNotNull(vessel_type),IsNotNull(mmsi),GreaterThanOrEqual(latitude,-90.0),LessThanOrEqual(latitude,90.0),GreaterThanOrEqual(longitude,-180.0),LessThanOrEqual(longitude,180.0),Or(IsNull(sog),And(GreaterThanOrEqual(sog,0.0),LessThanOrEqual(sog,50.0))),GreaterThanOrEqual(latitude,36.75),LessThanOrEqual(latitude,39.45),GreaterThanOrEqual(longitude,-76.75),LessThanOrEqual(longitude,-75.6),GreaterThanOrEqual(vessel_type,70),LessThanOrEqual(vessel_type,79)
+26/12/18 07:20:50 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(latitude#3),isnotnull(longitude#2),isnotnull(vessel_type#10),isnotnull(mmsi#0),(length(trim(mmsi#0, None)) > 0),isnotnull(gettimestamp(base_date_time#1, yyyy-MM-dd HH:mm:ss, TimestampType, Some(Etc/UTC), false)),(latitude#3 >= -90.0),(latitude#3 <= 90.0),(longitude#2 >= -180.0),(longitude#2 <= 180.0),(isnull(sog#4) OR ((sog#4 >= 0.0) AND (sog#4 <= 50.0))),(latitude#3 >= 36.75),(latitude#3 <= 39.45),(longitude#2 >= -76.75),(longitude#2 <= -75.6),(vessel_type#10 >= 70),(vessel_type#10 <= 79)
+26/12/18 07:20:51 INFO BlockManagerInfo: Removed broadcast_2_piece0 on 1891d3023d50:35331 in memory (size: 6.0 KiB, free: 434.4 MiB)
+26/12/18 07:20:51 INFO BlockManagerInfo: Removed broadcast_2_piece0 on 172.19.0.10:37107 in memory (size: 6.0 KiB, free: 741.6 MiB)
+26/12/18 07:20:51 INFO CodeGenerator: Code generated in 46.9023 ms
+26/12/18 07:20:51 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 200.7 KiB, free 434.0 MiB)
+26/12/18 07:20:51 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 34.7 KiB, free 433.9 MiB)
+26/12/18 07:20:51 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 1891d3023d50:35331 (size: 34.7 KiB, free: 434.3 MiB)
+26/12/18 07:20:51 INFO SparkContext: Created broadcast 3 from count at NativeMethodAccessorImpl.java:0
+26/12/18 07:20:51 INFO FileSourceScanExec: Planning scan with bin packing, max size: 134217728 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/18 07:20:51 INFO DAGScheduler: Registering RDD 11 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 1
+26/12/18 07:20:51 INFO DAGScheduler: Got map stage job 2 (count at NativeMethodAccessorImpl.java:0) with 41 output partitions
+26/12/18 07:20:51 INFO DAGScheduler: Final stage: ShuffleMapStage 3 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:20:51 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:20:51 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:20:51 INFO DAGScheduler: Submitting ShuffleMapStage 3 (MapPartitionsRDD[11] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:20:51 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 52.7 KiB, free 433.9 MiB)
+26/12/18 07:20:51 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 22.4 KiB, free 433.9 MiB)
+26/12/18 07:20:51 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on 1891d3023d50:35331 (size: 22.4 KiB, free: 434.3 MiB)
+26/12/18 07:20:51 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:20:51 INFO DAGScheduler: Submitting 41 missing tasks from ShuffleMapStage 3 (MapPartitionsRDD[11] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/18 07:20:51 INFO TaskSchedulerImpl: Adding task set 3.0 with 41 tasks resource profile 0
+26/12/18 07:20:51 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 42) (172.19.0.10, executor 0, partition 0, ANY, 9618 bytes) 
+26/12/18 07:20:51 INFO TaskSetManager: Starting task 1.0 in stage 3.0 (TID 43) (172.19.0.11, executor 1, partition 1, ANY, 9618 bytes) 
+26/12/18 07:20:51 INFO TaskSetManager: Starting task 2.0 in stage 3.0 (TID 44) (172.19.0.10, executor 0, partition 2, ANY, 9618 bytes) 
+26/12/18 07:20:51 INFO TaskSetManager: Starting task 3.0 in stage 3.0 (TID 45) (172.19.0.11, executor 1, partition 3, ANY, 9618 bytes) 
+26/12/18 07:20:51 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on 172.19.0.10:37107 (size: 22.4 KiB, free: 741.5 MiB)
+26/12/18 07:20:51 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on 172.19.0.11:33817 (size: 22.4 KiB, free: 741.5 MiB)
+26/12/18 07:20:51 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.19.0.10:37107 (size: 34.7 KiB, free: 741.5 MiB)
+26/12/18 07:20:51 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.19.0.11:33817 (size: 34.7 KiB, free: 741.5 MiB)
+26/12/18 07:20:53 INFO TaskSetManager: Starting task 4.0 in stage 3.0 (TID 46) (172.19.0.11, executor 1, partition 4, ANY, 9618 bytes) 
+26/12/18 07:20:53 INFO TaskSetManager: Finished task 3.0 in stage 3.0 (TID 45) in 2790 ms on 172.19.0.11 (executor 1) (1/41)
+26/12/18 07:20:53 INFO TaskSetManager: Starting task 5.0 in stage 3.0 (TID 47) (172.19.0.11, executor 1, partition 5, ANY, 9618 bytes) 
+26/12/18 07:20:53 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 43) in 2794 ms on 172.19.0.11 (executor 1) (2/41)
+26/12/18 07:20:54 INFO TaskSetManager: Starting task 6.0 in stage 3.0 (TID 48) (172.19.0.10, executor 0, partition 6, ANY, 9618 bytes) 
+26/12/18 07:20:54 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 44) in 2935 ms on 172.19.0.10 (executor 0) (3/41)
+26/12/18 07:20:54 INFO TaskSetManager: Starting task 7.0 in stage 3.0 (TID 49) (172.19.0.10, executor 0, partition 7, ANY, 9618 bytes) 
+26/12/18 07:20:54 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 42) in 2942 ms on 172.19.0.10 (executor 0) (4/41)
+26/12/18 07:20:55 INFO TaskSetManager: Starting task 8.0 in stage 3.0 (TID 50) (172.19.0.11, executor 1, partition 8, ANY, 9618 bytes) 
+26/12/18 07:20:55 INFO TaskSetManager: Finished task 5.0 in stage 3.0 (TID 47) in 1720 ms on 172.19.0.11 (executor 1) (5/41)
+26/12/18 07:20:55 INFO TaskSetManager: Starting task 9.0 in stage 3.0 (TID 51) (172.19.0.11, executor 1, partition 9, ANY, 9618 bytes) 
+26/12/18 07:20:55 INFO TaskSetManager: Finished task 4.0 in stage 3.0 (TID 46) in 1761 ms on 172.19.0.11 (executor 1) (6/41)
+26/12/18 07:20:56 INFO TaskSetManager: Starting task 10.0 in stage 3.0 (TID 52) (172.19.0.10, executor 0, partition 10, ANY, 9618 bytes) 
+26/12/18 07:20:56 INFO TaskSetManager: Finished task 6.0 in stage 3.0 (TID 48) in 1894 ms on 172.19.0.10 (executor 0) (7/41)
+26/12/18 07:20:56 INFO TaskSetManager: Starting task 11.0 in stage 3.0 (TID 53) (172.19.0.10, executor 0, partition 11, ANY, 9618 bytes) 
+26/12/18 07:20:56 INFO TaskSetManager: Finished task 7.0 in stage 3.0 (TID 49) in 1899 ms on 172.19.0.10 (executor 0) (8/41)
+26/12/18 07:20:57 INFO TaskSetManager: Starting task 12.0 in stage 3.0 (TID 54) (172.19.0.11, executor 1, partition 12, ANY, 9618 bytes) 
+26/12/18 07:20:57 INFO TaskSetManager: Finished task 8.0 in stage 3.0 (TID 50) in 1580 ms on 172.19.0.11 (executor 1) (9/41)
+26/12/18 07:20:57 INFO TaskSetManager: Starting task 13.0 in stage 3.0 (TID 55) (172.19.0.11, executor 1, partition 13, ANY, 9618 bytes) 
+26/12/18 07:20:57 INFO TaskSetManager: Finished task 9.0 in stage 3.0 (TID 51) in 1673 ms on 172.19.0.11 (executor 1) (10/41)
+26/12/18 07:20:57 INFO TaskSetManager: Starting task 14.0 in stage 3.0 (TID 56) (172.19.0.10, executor 0, partition 14, ANY, 9618 bytes) 
+26/12/18 07:20:57 INFO TaskSetManager: Finished task 11.0 in stage 3.0 (TID 53) in 1758 ms on 172.19.0.10 (executor 0) (11/41)
+26/12/18 07:20:57 INFO TaskSetManager: Starting task 15.0 in stage 3.0 (TID 57) (172.19.0.10, executor 0, partition 15, ANY, 9618 bytes) 
+26/12/18 07:20:57 INFO TaskSetManager: Finished task 10.0 in stage 3.0 (TID 52) in 1916 ms on 172.19.0.10 (executor 0) (12/41)
+26/12/18 07:20:58 INFO TaskSetManager: Starting task 16.0 in stage 3.0 (TID 58) (172.19.0.11, executor 1, partition 16, ANY, 9618 bytes) 
+26/12/18 07:20:58 INFO TaskSetManager: Finished task 12.0 in stage 3.0 (TID 54) in 1721 ms on 172.19.0.11 (executor 1) (13/41)
+26/12/18 07:20:59 INFO TaskSetManager: Starting task 17.0 in stage 3.0 (TID 59) (172.19.0.11, executor 1, partition 17, ANY, 9618 bytes) 
+26/12/18 07:20:59 INFO TaskSetManager: Finished task 13.0 in stage 3.0 (TID 55) in 1719 ms on 172.19.0.11 (executor 1) (14/41)
+26/12/18 07:20:59 INFO TaskSetManager: Starting task 18.0 in stage 3.0 (TID 60) (172.19.0.10, executor 0, partition 18, ANY, 9618 bytes) 
+26/12/18 07:20:59 INFO TaskSetManager: Finished task 14.0 in stage 3.0 (TID 56) in 1793 ms on 172.19.0.10 (executor 0) (15/41)
+26/12/18 07:20:59 INFO TaskSetManager: Starting task 19.0 in stage 3.0 (TID 61) (172.19.0.10, executor 0, partition 19, ANY, 9618 bytes) 
+26/12/18 07:20:59 INFO TaskSetManager: Finished task 15.0 in stage 3.0 (TID 57) in 1808 ms on 172.19.0.10 (executor 0) (16/41)
+26/12/18 07:21:00 INFO TaskSetManager: Starting task 20.0 in stage 3.0 (TID 62) (172.19.0.11, executor 1, partition 20, ANY, 9618 bytes) 
+26/12/18 07:21:00 INFO TaskSetManager: Finished task 16.0 in stage 3.0 (TID 58) in 1669 ms on 172.19.0.11 (executor 1) (17/41)
+26/12/18 07:21:00 INFO TaskSetManager: Starting task 21.0 in stage 3.0 (TID 63) (172.19.0.11, executor 1, partition 21, ANY, 9618 bytes) 
+26/12/18 07:21:00 INFO TaskSetManager: Finished task 17.0 in stage 3.0 (TID 59) in 1656 ms on 172.19.0.11 (executor 1) (18/41)
+26/12/18 07:21:01 INFO TaskSetManager: Starting task 22.0 in stage 3.0 (TID 64) (172.19.0.10, executor 0, partition 22, ANY, 9618 bytes) 
+26/12/18 07:21:01 INFO TaskSetManager: Finished task 18.0 in stage 3.0 (TID 60) in 1869 ms on 172.19.0.10 (executor 0) (19/41)
+26/12/18 07:21:01 INFO TaskSetManager: Starting task 23.0 in stage 3.0 (TID 65) (172.19.0.10, executor 0, partition 23, ANY, 9618 bytes) 
+26/12/18 07:21:01 INFO TaskSetManager: Finished task 19.0 in stage 3.0 (TID 61) in 1848 ms on 172.19.0.10 (executor 0) (20/41)
+26/12/18 07:21:02 INFO TaskSetManager: Starting task 24.0 in stage 3.0 (TID 66) (172.19.0.11, executor 1, partition 24, ANY, 9618 bytes) 
+26/12/18 07:21:02 INFO TaskSetManager: Finished task 20.0 in stage 3.0 (TID 62) in 1677 ms on 172.19.0.11 (executor 1) (21/41)
+26/12/18 07:21:02 INFO TaskSetManager: Starting task 25.0 in stage 3.0 (TID 67) (172.19.0.11, executor 1, partition 25, ANY, 9618 bytes) 
+26/12/18 07:21:02 INFO TaskSetManager: Finished task 21.0 in stage 3.0 (TID 63) in 1617 ms on 172.19.0.11 (executor 1) (22/41)
+26/12/18 07:21:03 INFO TaskSetManager: Starting task 26.0 in stage 3.0 (TID 68) (172.19.0.10, executor 0, partition 26, ANY, 9618 bytes) 
+26/12/18 07:21:03 INFO TaskSetManager: Finished task 22.0 in stage 3.0 (TID 64) in 1778 ms on 172.19.0.10 (executor 0) (23/41)
+26/12/18 07:21:03 INFO TaskSetManager: Starting task 27.0 in stage 3.0 (TID 69) (172.19.0.10, executor 0, partition 27, ANY, 9618 bytes) 
+26/12/18 07:21:03 INFO TaskSetManager: Finished task 23.0 in stage 3.0 (TID 65) in 1802 ms on 172.19.0.10 (executor 0) (24/41)
+26/12/18 07:21:04 INFO TaskSetManager: Starting task 28.0 in stage 3.0 (TID 70) (172.19.0.11, executor 1, partition 28, ANY, 9618 bytes) 
+26/12/18 07:21:04 INFO TaskSetManager: Finished task 24.0 in stage 3.0 (TID 66) in 1680 ms on 172.19.0.11 (executor 1) (25/41)
+26/12/18 07:21:04 INFO TaskSetManager: Starting task 29.0 in stage 3.0 (TID 71) (172.19.0.11, executor 1, partition 29, ANY, 9618 bytes) 
+26/12/18 07:21:04 INFO TaskSetManager: Finished task 25.0 in stage 3.0 (TID 67) in 1649 ms on 172.19.0.11 (executor 1) (26/41)
+26/12/18 07:21:05 INFO TaskSetManager: Starting task 30.0 in stage 3.0 (TID 72) (172.19.0.10, executor 0, partition 30, ANY, 9618 bytes) 
+26/12/18 07:21:05 INFO TaskSetManager: Finished task 26.0 in stage 3.0 (TID 68) in 1858 ms on 172.19.0.10 (executor 0) (27/41)
+26/12/18 07:21:05 INFO TaskSetManager: Starting task 31.0 in stage 3.0 (TID 73) (172.19.0.10, executor 0, partition 31, ANY, 9618 bytes) 
+26/12/18 07:21:05 INFO TaskSetManager: Finished task 27.0 in stage 3.0 (TID 69) in 1816 ms on 172.19.0.10 (executor 0) (28/41)
+26/12/18 07:21:05 INFO TaskSetManager: Starting task 32.0 in stage 3.0 (TID 74) (172.19.0.11, executor 1, partition 32, ANY, 9618 bytes) 
+26/12/18 07:21:05 INFO TaskSetManager: Finished task 28.0 in stage 3.0 (TID 70) in 1844 ms on 172.19.0.11 (executor 1) (29/41)
+26/12/18 07:21:05 INFO TaskSetManager: Starting task 33.0 in stage 3.0 (TID 75) (172.19.0.11, executor 1, partition 33, ANY, 9618 bytes) 
+26/12/18 07:21:05 INFO TaskSetManager: Finished task 29.0 in stage 3.0 (TID 71) in 1900 ms on 172.19.0.11 (executor 1) (30/41)
+26/12/18 07:21:07 INFO TaskSetManager: Starting task 34.0 in stage 3.0 (TID 76) (172.19.0.10, executor 0, partition 34, ANY, 9618 bytes) 
+26/12/18 07:21:07 INFO TaskSetManager: Finished task 30.0 in stage 3.0 (TID 72) in 2182 ms on 172.19.0.10 (executor 0) (31/41)
+26/12/18 07:21:07 INFO TaskSetManager: Starting task 35.0 in stage 3.0 (TID 77) (172.19.0.10, executor 0, partition 35, ANY, 9618 bytes) 
+26/12/18 07:21:07 INFO TaskSetManager: Finished task 31.0 in stage 3.0 (TID 73) in 2088 ms on 172.19.0.10 (executor 0) (32/41)
+26/12/18 07:21:07 INFO TaskSetManager: Starting task 36.0 in stage 3.0 (TID 78) (172.19.0.11, executor 1, partition 36, ANY, 9618 bytes) 
+26/12/18 07:21:07 INFO TaskSetManager: Finished task 32.0 in stage 3.0 (TID 74) in 1794 ms on 172.19.0.11 (executor 1) (33/41)
+26/12/18 07:21:07 INFO TaskSetManager: Starting task 37.0 in stage 3.0 (TID 79) (172.19.0.11, executor 1, partition 37, ANY, 9618 bytes) 
+26/12/18 07:21:07 INFO TaskSetManager: Finished task 33.0 in stage 3.0 (TID 75) in 1816 ms on 172.19.0.11 (executor 1) (34/41)
+26/12/18 07:21:08 INFO TaskSetManager: Starting task 38.0 in stage 3.0 (TID 80) (172.19.0.10, executor 0, partition 38, ANY, 9618 bytes) 
+26/12/18 07:21:08 INFO TaskSetManager: Finished task 35.0 in stage 3.0 (TID 77) in 1182 ms on 172.19.0.10 (executor 0) (35/41)
+26/12/18 07:21:08 INFO TaskSetManager: Starting task 39.0 in stage 3.0 (TID 81) (172.19.0.11, executor 1, partition 39, ANY, 9618 bytes) 
+26/12/18 07:21:08 INFO TaskSetManager: Finished task 36.0 in stage 3.0 (TID 78) in 928 ms on 172.19.0.11 (executor 1) (36/41)
+26/12/18 07:21:08 INFO TaskSetManager: Starting task 40.0 in stage 3.0 (TID 82) (172.19.0.11, executor 1, partition 40, ANY, 9738 bytes) 
+26/12/18 07:21:08 INFO TaskSetManager: Finished task 37.0 in stage 3.0 (TID 79) in 959 ms on 172.19.0.11 (executor 1) (37/41)
+26/12/18 07:21:09 INFO TaskSetManager: Finished task 34.0 in stage 3.0 (TID 76) in 1939 ms on 172.19.0.10 (executor 0) (38/41)
+26/12/18 07:21:09 INFO TaskSetManager: Finished task 39.0 in stage 3.0 (TID 81) in 897 ms on 172.19.0.11 (executor 1) (39/41)
+26/12/18 07:21:09 INFO TaskSetManager: Finished task 38.0 in stage 3.0 (TID 80) in 1033 ms on 172.19.0.10 (executor 0) (40/41)
+26/12/18 07:21:10 INFO TaskSetManager: Finished task 40.0 in stage 3.0 (TID 82) in 1356 ms on 172.19.0.11 (executor 1) (41/41)
+26/12/18 07:21:10 INFO TaskSchedulerImpl: Removed TaskSet 3.0, whose tasks have all completed, from pool 
+26/12/18 07:21:10 INFO DAGScheduler: ShuffleMapStage 3 (count at NativeMethodAccessorImpl.java:0) finished in 18.920 s
+26/12/18 07:21:10 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:10 INFO DAGScheduler: running: Set()
+26/12/18 07:21:10 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:10 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:10 INFO CodeGenerator: Code generated in 28.325269 ms
+26/12/18 07:21:10 INFO CodeGenerator: Code generated in 6.227087 ms
+26/12/18 07:21:10 INFO DAGScheduler: Got job 3 (count at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:10 INFO DAGScheduler: Final stage: ResultStage 5 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:10 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 4)
+26/12/18 07:21:10 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:10 INFO DAGScheduler: Submitting ResultStage 5 (AdaptiveSparkPlan isFinalPlan=false
++- Project [mmsi#0, base_date_time#1, longitude#2, latitude#3, sog#4, cog#5, heading#6, vessel_name#7, imo#8, call_sign#9, vessel_type#10, status#11, length#12, width#13, draft#14, cargo#15, transceiver#16, event_ts#56, cast(cast(event_ts#56 as date) as string) AS event_date#115, CASE WHEN ((((latitude#3 >= 39.2) AND (latitude#3 <= 39.29)) AND (longitude#2 >= -76.62)) AND (longitude#2 <= -76.5)) THEN baltimore_port ELSE CASE WHEN ((((latitude#3 >= 39.0) AND (latitude#3 <= 39.2)) AND (longitude#2 >= -76.55)) AND (longitude#2 <= -76.35)) THEN baltimore_channel ELSE CASE WHEN ((((latitude#3 >= 38.8) AND (latitude#3 <= 39.0)) AND (longitude#2 >= -76.48)) AND (longitude#2 <= -76.28)) THEN baltimore_anchorage ELSE CASE WHEN ((((latitude#3 >= 36.82) AND (latitude#3 <= 36.96)) AND (longitude#2 >= -76.38)) AND (longitude#2 <= -76.25)) THEN virginia_port ELSE CASE WHEN ((((latitude#3 >= 36.96) AND (latitude#3 <= 37.15)) AND (longitude#2 >= -76.35)) AND (longitude#2 <= -75.95)) THE... MapPartitionsRDD[18] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:10 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 72.9 KiB, free 433.8 MiB)
+26/12/18 07:21:10 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 30.2 KiB, free 433.8 MiB)
+26/12/18 07:21:10 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on 1891d3023d50:35331 (size: 30.2 KiB, free: 434.3 MiB)
+26/12/18 07:21:10 INFO BlockManagerInfo: Removed broadcast_4_piece0 on 1891d3023d50:35331 in memory (size: 22.4 KiB, free: 434.3 MiB)
+26/12/18 07:21:10 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:10 INFO BlockManagerInfo: Removed broadcast_4_piece0 on 172.19.0.11:33817 in memory (size: 22.4 KiB, free: 741.5 MiB)
+26/12/18 07:21:10 INFO DAGScheduler: Submitting 12 missing tasks from ResultStage 5 (AdaptiveSparkPlan isFinalPlan=false
++- Project [mmsi#0, base_date_time#1, longitude#2, latitude#3, sog#4, cog#5, heading#6, vessel_name#7, imo#8, call_sign#9, vessel_type#10, status#11, length#12, width#13, draft#14, cargo#15, transceiver#16, event_ts#56, cast(cast(event_ts#56 as date) as string) AS event_date#115, CASE WHEN ((((latitude#3 >= 39.2) AND (latitude#3 <= 39.29)) AND (longitude#2 >= -76.62)) AND (longitude#2 <= -76.5)) THEN baltimore_port ELSE CASE WHEN ((((latitude#3 >= 39.0) AND (latitude#3 <= 39.2)) AND (longitude#2 >= -76.55)) AND (longitude#2 <= -76.35)) THEN baltimore_channel ELSE CASE WHEN ((((latitude#3 >= 38.8) AND (latitude#3 <= 39.0)) AND (longitude#2 >= -76.48)) AND (longitude#2 <= -76.28)) THEN baltimore_anchorage ELSE CASE WHEN ((((latitude#3 >= 36.82) AND (latitude#3 <= 36.96)) AND (longitude#2 >= -76.38)) AND (longitude#2 <= -76.25)) THEN virginia_port ELSE CASE WHEN ((((latitude#3 >= 36.96) AND (latitude#3 <= 37.15)) AND (longitude#2 >= -76.35)) AND (longitude#2 <= -75.95)) THE... MapPartitionsRDD[18] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:10 INFO BlockManagerInfo: Removed broadcast_4_piece0 on 172.19.0.10:37107 in memory (size: 22.4 KiB, free: 741.5 MiB)
+26/12/18 07:21:10 INFO TaskSchedulerImpl: Adding task set 5.0 with 12 tasks resource profile 0
+26/12/18 07:21:10 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 83) (172.19.0.11, executor 1, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:10 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 84) (172.19.0.10, executor 0, partition 1, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:10 INFO TaskSetManager: Starting task 2.0 in stage 5.0 (TID 85) (172.19.0.11, executor 1, partition 2, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:10 INFO TaskSetManager: Starting task 3.0 in stage 5.0 (TID 86) (172.19.0.10, executor 0, partition 3, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:10 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on 172.19.0.10:37107 (size: 30.2 KiB, free: 741.5 MiB)
+26/12/18 07:21:10 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on 172.19.0.11:33817 (size: 30.2 KiB, free: 741.5 MiB)
+26/12/18 07:21:10 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 172.19.0.10:49906
+26/12/18 07:21:10 INFO BlockManagerInfo: Removed broadcast_0_piece0 on 1891d3023d50:35331 in memory (size: 34.7 KiB, free: 434.3 MiB)
+26/12/18 07:21:10 INFO BlockManagerInfo: Removed broadcast_0_piece0 on 172.19.0.10:37107 in memory (size: 34.7 KiB, free: 741.5 MiB)
+26/12/18 07:21:10 INFO BlockManagerInfo: Removed broadcast_0_piece0 on 172.19.0.11:33817 in memory (size: 34.7 KiB, free: 741.5 MiB)
+26/12/18 07:21:10 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 172.19.0.11:48168
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_1 in memory on 172.19.0.10:37107 (size: 2.1 MiB, free: 739.5 MiB)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_3 in memory on 172.19.0.10:37107 (size: 2.1 MiB, free: 737.4 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 4.0 in stage 5.0 (TID 87) (172.19.0.10, executor 0, partition 4, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 5.0 in stage 5.0 (TID 88) (172.19.0.10, executor 0, partition 5, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 84) in 964 ms on 172.19.0.10 (executor 0) (1/12)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 3.0 in stage 5.0 (TID 86) in 964 ms on 172.19.0.10 (executor 0) (2/12)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_0 in memory on 172.19.0.11:33817 (size: 2.0 MiB, free: 739.5 MiB)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_2 in memory on 172.19.0.11:33817 (size: 2.1 MiB, free: 737.5 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 6.0 in stage 5.0 (TID 89) (172.19.0.11, executor 1, partition 6, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 2.0 in stage 5.0 (TID 85) in 1120 ms on 172.19.0.11 (executor 1) (3/12)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 7.0 in stage 5.0 (TID 90) (172.19.0.11, executor 1, partition 7, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 83) in 1123 ms on 172.19.0.11 (executor 1) (4/12)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_4 in memory on 172.19.0.10:37107 (size: 2.1 MiB, free: 735.3 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 8.0 in stage 5.0 (TID 91) (172.19.0.10, executor 0, partition 8, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 4.0 in stage 5.0 (TID 87) in 262 ms on 172.19.0.10 (executor 0) (5/12)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_5 in memory on 172.19.0.10:37107 (size: 2.0 MiB, free: 733.3 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 9.0 in stage 5.0 (TID 92) (172.19.0.10, executor 0, partition 9, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 5.0 in stage 5.0 (TID 88) in 275 ms on 172.19.0.10 (executor 0) (6/12)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_6 in memory on 172.19.0.11:33817 (size: 2.1 MiB, free: 735.4 MiB)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_7 in memory on 172.19.0.11:33817 (size: 2.1 MiB, free: 733.3 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 10.0 in stage 5.0 (TID 93) (172.19.0.11, executor 1, partition 10, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 6.0 in stage 5.0 (TID 89) in 273 ms on 172.19.0.11 (executor 1) (7/12)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 11.0 in stage 5.0 (TID 94) (172.19.0.11, executor 1, partition 11, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 7.0 in stage 5.0 (TID 90) in 278 ms on 172.19.0.11 (executor 1) (8/12)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_8 in memory on 172.19.0.10:37107 (size: 2.1 MiB, free: 731.2 MiB)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_9 in memory on 172.19.0.10:37107 (size: 2.0 MiB, free: 729.2 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 8.0 in stage 5.0 (TID 91) in 220 ms on 172.19.0.10 (executor 0) (9/12)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 9.0 in stage 5.0 (TID 92) in 211 ms on 172.19.0.10 (executor 0) (10/12)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_10 in memory on 172.19.0.11:33817 (size: 2.0 MiB, free: 731.3 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 10.0 in stage 5.0 (TID 93) in 210 ms on 172.19.0.11 (executor 1) (11/12)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added rdd_18_11 in memory on 172.19.0.11:33817 (size: 2.0 MiB, free: 729.3 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 11.0 in stage 5.0 (TID 94) in 208 ms on 172.19.0.11 (executor 1) (12/12)
+26/12/18 07:21:11 INFO TaskSchedulerImpl: Removed TaskSet 5.0, whose tasks have all completed, from pool 
+26/12/18 07:21:11 INFO DAGScheduler: ResultStage 5 (count at NativeMethodAccessorImpl.java:0) finished in 1.645 s
+26/12/18 07:21:11 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:11 INFO TaskSchedulerImpl: Killing all running tasks in stage 5: Stage finished
+26/12/18 07:21:11 INFO DAGScheduler: Registering RDD 23 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 2
+26/12/18 07:21:11 INFO DAGScheduler: Got map stage job 4 (count at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:11 INFO DAGScheduler: Final stage: ShuffleMapStage 7 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:11 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 6)
+26/12/18 07:21:11 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:11 INFO DAGScheduler: Submitting ShuffleMapStage 7 (MapPartitionsRDD[23] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:11 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 78.3 KiB, free 434.0 MiB)
+26/12/18 07:21:11 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 32.2 KiB, free 434.0 MiB)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 1891d3023d50:35331 (size: 32.2 KiB, free: 434.3 MiB)
+26/12/18 07:21:11 INFO BlockManagerInfo: Removed broadcast_5_piece0 on 1891d3023d50:35331 in memory (size: 30.2 KiB, free: 434.3 MiB)
+26/12/18 07:21:11 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:11 INFO DAGScheduler: Submitting 12 missing tasks from ShuffleMapStage 7 (MapPartitionsRDD[23] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:11 INFO TaskSchedulerImpl: Adding task set 7.0 with 12 tasks resource profile 0
+26/12/18 07:21:11 INFO BlockManagerInfo: Removed broadcast_5_piece0 on 172.19.0.11:33817 in memory (size: 30.2 KiB, free: 729.3 MiB)
+26/12/18 07:21:11 INFO BlockManagerInfo: Removed broadcast_5_piece0 on 172.19.0.10:37107 in memory (size: 30.2 KiB, free: 729.2 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 95) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 1.0 in stage 7.0 (TID 96) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 2.0 in stage 7.0 (TID 97) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 3.0 in stage 7.0 (TID 98) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 172.19.0.11:33817 (size: 32.2 KiB, free: 729.3 MiB)
+26/12/18 07:21:11 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 172.19.0.10:37107 (size: 32.2 KiB, free: 729.2 MiB)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 4.0 in stage 7.0 (TID 99) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 1.0 in stage 7.0 (TID 96) in 71 ms on 172.19.0.10 (executor 0) (1/12)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 6.0 in stage 7.0 (TID 100) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 7.0 in stage 7.0 (TID 101) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 95) in 76 ms on 172.19.0.11 (executor 1) (2/12)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 2.0 in stage 7.0 (TID 97) in 75 ms on 172.19.0.11 (executor 1) (3/12)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 5.0 in stage 7.0 (TID 102) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 3.0 in stage 7.0 (TID 98) in 77 ms on 172.19.0.10 (executor 0) (4/12)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 8.0 in stage 7.0 (TID 103) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 4.0 in stage 7.0 (TID 99) in 18 ms on 172.19.0.10 (executor 0) (5/12)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 10.0 in stage 7.0 (TID 104) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 11.0 in stage 7.0 (TID 105) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 7.0 in stage 7.0 (TID 101) in 20 ms on 172.19.0.11 (executor 1) (6/12)
+26/12/18 07:21:11 INFO TaskSetManager: Starting task 9.0 in stage 7.0 (TID 106) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 6.0 in stage 7.0 (TID 100) in 23 ms on 172.19.0.11 (executor 1) (7/12)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 5.0 in stage 7.0 (TID 102) in 19 ms on 172.19.0.10 (executor 0) (8/12)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 8.0 in stage 7.0 (TID 103) in 17 ms on 172.19.0.10 (executor 0) (9/12)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 9.0 in stage 7.0 (TID 106) in 16 ms on 172.19.0.10 (executor 0) (10/12)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 11.0 in stage 7.0 (TID 105) in 18 ms on 172.19.0.11 (executor 1) (11/12)
+26/12/18 07:21:11 INFO TaskSetManager: Finished task 10.0 in stage 7.0 (TID 104) in 20 ms on 172.19.0.11 (executor 1) (12/12)
+26/12/18 07:21:11 INFO TaskSchedulerImpl: Removed TaskSet 7.0, whose tasks have all completed, from pool 
+26/12/18 07:21:11 INFO DAGScheduler: ShuffleMapStage 7 (count at NativeMethodAccessorImpl.java:0) finished in 0.130 s
+26/12/18 07:21:11 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:11 INFO DAGScheduler: running: Set()
+26/12/18 07:21:11 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:11 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:12 INFO SparkContext: Starting job: count at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:12 INFO DAGScheduler: Got job 5 (count at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/18 07:21:12 INFO DAGScheduler: Final stage: ResultStage 10 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:12 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 9)
+26/12/18 07:21:12 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:12 INFO DAGScheduler: Submitting ResultStage 10 (MapPartitionsRDD[26] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:12 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 12.5 KiB, free 434.0 MiB)
+26/12/18 07:21:12 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 6.0 KiB, free 434.0 MiB)
+26/12/18 07:21:12 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on 1891d3023d50:35331 (size: 6.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:12 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:12 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 10 (MapPartitionsRDD[26] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:12 INFO TaskSchedulerImpl: Adding task set 10.0 with 1 tasks resource profile 0
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 0.0 in stage 10.0 (TID 107) (172.19.0.11, executor 1, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:12 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on 172.19.0.11:33817 (size: 6.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:12 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 172.19.0.11:48168
+26/12/18 07:21:12 INFO TaskSetManager: Finished task 0.0 in stage 10.0 (TID 107) in 42 ms on 172.19.0.11 (executor 1) (1/1)
+26/12/18 07:21:12 INFO TaskSchedulerImpl: Removed TaskSet 10.0, whose tasks have all completed, from pool 
+26/12/18 07:21:12 INFO DAGScheduler: ResultStage 10 (count at NativeMethodAccessorImpl.java:0) finished in 0.092 s
+26/12/18 07:21:12 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:12 INFO TaskSchedulerImpl: Killing all running tasks in stage 10: Stage finished
+26/12/18 07:21:12 INFO DAGScheduler: Job 5 finished: count at NativeMethodAccessorImpl.java:0, took 0.097340 s
+26/12/18 07:21:12 INFO BlockManagerInfo: Removed broadcast_7_piece0 on 1891d3023d50:35331 in memory (size: 6.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:12 INFO BlockManagerInfo: Removed broadcast_7_piece0 on 172.19.0.11:33817 in memory (size: 6.0 KiB, free: 729.3 MiB)
+26/12/18 07:21:12 INFO BlockManagerInfo: Removed broadcast_6_piece0 on 1891d3023d50:35331 in memory (size: 32.2 KiB, free: 434.4 MiB)
+26/12/18 07:21:12 INFO BlockManagerInfo: Removed broadcast_6_piece0 on 172.19.0.10:37107 in memory (size: 32.2 KiB, free: 729.2 MiB)
+26/12/18 07:21:12 INFO BlockManagerInfo: Removed broadcast_6_piece0 on 172.19.0.11:33817 in memory (size: 32.2 KiB, free: 729.3 MiB)
+26/12/18 07:21:12 INFO DAGScheduler: Registering RDD 30 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 3
+26/12/18 07:21:12 INFO DAGScheduler: Got map stage job 6 (count at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:12 INFO DAGScheduler: Final stage: ShuffleMapStage 12 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:12 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 11)
+26/12/18 07:21:12 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:12 INFO DAGScheduler: Submitting ShuffleMapStage 12 (MapPartitionsRDD[30] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:12 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 75.4 KiB, free 434.1 MiB)
+26/12/18 07:21:12 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 31.0 KiB, free 434.1 MiB)
+26/12/18 07:21:12 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on 1891d3023d50:35331 (size: 31.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:12 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:12 INFO DAGScheduler: Submitting 12 missing tasks from ShuffleMapStage 12 (MapPartitionsRDD[30] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:12 INFO TaskSchedulerImpl: Adding task set 12.0 with 12 tasks resource profile 0
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 1.0 in stage 12.0 (TID 108) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 0.0 in stage 12.0 (TID 109) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 3.0 in stage 12.0 (TID 110) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 2.0 in stage 12.0 (TID 111) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on 172.19.0.11:33817 (size: 31.0 KiB, free: 729.3 MiB)
+26/12/18 07:21:12 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on 172.19.0.10:37107 (size: 31.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 6.0 in stage 12.0 (TID 112) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Finished task 2.0 in stage 12.0 (TID 111) in 103 ms on 172.19.0.11 (executor 1) (1/12)
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 4.0 in stage 12.0 (TID 113) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 5.0 in stage 12.0 (TID 114) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Finished task 3.0 in stage 12.0 (TID 110) in 111 ms on 172.19.0.10 (executor 0) (2/12)
+26/12/18 07:21:12 INFO TaskSetManager: Finished task 1.0 in stage 12.0 (TID 108) in 112 ms on 172.19.0.10 (executor 0) (3/12)
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 7.0 in stage 12.0 (TID 115) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Finished task 0.0 in stage 12.0 (TID 109) in 128 ms on 172.19.0.11 (executor 1) (4/12)
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 8.0 in stage 12.0 (TID 116) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 9.0 in stage 12.0 (TID 117) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Finished task 4.0 in stage 12.0 (TID 113) in 54 ms on 172.19.0.10 (executor 0) (5/12)
+26/12/18 07:21:12 INFO TaskSetManager: Finished task 5.0 in stage 12.0 (TID 114) in 52 ms on 172.19.0.10 (executor 0) (6/12)
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 10.0 in stage 12.0 (TID 118) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Finished task 6.0 in stage 12.0 (TID 112) in 70 ms on 172.19.0.11 (executor 1) (7/12)
+26/12/18 07:21:12 INFO TaskSetManager: Starting task 11.0 in stage 12.0 (TID 119) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:12 INFO TaskSetManager: Finished task 7.0 in stage 12.0 (TID 115) in 51 ms on 172.19.0.11 (executor 1) (8/12)
+26/12/18 07:21:13 INFO TaskSetManager: Finished task 11.0 in stage 12.0 (TID 119) in 37 ms on 172.19.0.11 (executor 1) (9/12)
+26/12/18 07:21:13 INFO TaskSetManager: Finished task 9.0 in stage 12.0 (TID 117) in 53 ms on 172.19.0.10 (executor 0) (10/12)
+26/12/18 07:21:13 INFO TaskSetManager: Finished task 10.0 in stage 12.0 (TID 118) in 41 ms on 172.19.0.11 (executor 1) (11/12)
+26/12/18 07:21:13 INFO TaskSetManager: Finished task 8.0 in stage 12.0 (TID 116) in 59 ms on 172.19.0.10 (executor 0) (12/12)
+26/12/18 07:21:13 INFO TaskSchedulerImpl: Removed TaskSet 12.0, whose tasks have all completed, from pool 
+26/12/18 07:21:13 INFO DAGScheduler: ShuffleMapStage 12 (count at NativeMethodAccessorImpl.java:0) finished in 0.224 s
+26/12/18 07:21:13 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:13 INFO DAGScheduler: running: Set()
+26/12/18 07:21:13 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:13 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:13 INFO ShufflePartitionsUtil: For shuffle(3), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/18 07:21:13 INFO CodeGenerator: Code generated in 63.285004 ms
+26/12/18 07:21:13 INFO CodeGenerator: Code generated in 6.210565 ms
+26/12/18 07:21:13 INFO CodeGenerator: Code generated in 5.403046 ms
+26/12/18 07:21:13 INFO DAGScheduler: Registering RDD 37 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 4
+26/12/18 07:21:13 INFO DAGScheduler: Got map stage job 7 (count at NativeMethodAccessorImpl.java:0) with 2 output partitions
+26/12/18 07:21:13 INFO DAGScheduler: Final stage: ShuffleMapStage 15 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:13 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 14)
+26/12/18 07:21:13 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:13 INFO DAGScheduler: Submitting ShuffleMapStage 15 (MapPartitionsRDD[37] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:13 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 118.4 KiB, free 434.0 MiB)
+26/12/18 07:21:13 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 46.0 KiB, free 433.9 MiB)
+26/12/18 07:21:13 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on 1891d3023d50:35331 (size: 46.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:13 INFO SparkContext: Created broadcast 9 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:13 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 15 (MapPartitionsRDD[37] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1))
+26/12/18 07:21:13 INFO TaskSchedulerImpl: Adding task set 15.0 with 2 tasks resource profile 0
+26/12/18 07:21:13 INFO TaskSetManager: Starting task 0.0 in stage 15.0 (TID 120) (172.19.0.11, executor 1, partition 0, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:13 INFO TaskSetManager: Starting task 1.0 in stage 15.0 (TID 121) (172.19.0.10, executor 0, partition 1, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:13 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on 172.19.0.10:37107 (size: 46.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:13 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on 172.19.0.11:33817 (size: 46.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:13 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 172.19.0.10:49906
+26/12/18 07:21:13 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 172.19.0.11:48168
+26/12/18 07:21:14 INFO TaskSetManager: Finished task 1.0 in stage 15.0 (TID 121) in 1291 ms on 172.19.0.10 (executor 0) (1/2)
+26/12/18 07:21:14 INFO TaskSetManager: Finished task 0.0 in stage 15.0 (TID 120) in 1364 ms on 172.19.0.11 (executor 1) (2/2)
+26/12/18 07:21:14 INFO TaskSchedulerImpl: Removed TaskSet 15.0, whose tasks have all completed, from pool 
+26/12/18 07:21:14 INFO DAGScheduler: ShuffleMapStage 15 (count at NativeMethodAccessorImpl.java:0) finished in 1.374 s
+26/12/18 07:21:14 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:14 INFO DAGScheduler: running: Set()
+26/12/18 07:21:14 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:14 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:14 INFO CodeGenerator: Code generated in 5.912491 ms
+26/12/18 07:21:14 INFO SparkContext: Starting job: count at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:14 INFO DAGScheduler: Got job 8 (count at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/18 07:21:14 INFO DAGScheduler: Final stage: ResultStage 19 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:14 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 18)
+26/12/18 07:21:14 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:14 INFO DAGScheduler: Submitting ResultStage 19 (MapPartitionsRDD[40] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:14 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 12.5 KiB, free 433.9 MiB)
+26/12/18 07:21:14 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 6.0 KiB, free 433.9 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on 1891d3023d50:35331 (size: 6.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:14 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:14 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 19 (MapPartitionsRDD[40] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:14 INFO TaskSchedulerImpl: Adding task set 19.0 with 1 tasks resource profile 0
+26/12/18 07:21:14 INFO TaskSetManager: Starting task 0.0 in stage 19.0 (TID 122) (172.19.0.10, executor 0, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:14 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on 172.19.0.10:37107 (size: 6.0 KiB, free: 729.1 MiB)
+26/12/18 07:21:14 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 172.19.0.10:49906
+26/12/18 07:21:14 INFO TaskSetManager: Finished task 0.0 in stage 19.0 (TID 122) in 33 ms on 172.19.0.10 (executor 0) (1/1)
+26/12/18 07:21:14 INFO TaskSchedulerImpl: Removed TaskSet 19.0, whose tasks have all completed, from pool 
+26/12/18 07:21:14 INFO DAGScheduler: ResultStage 19 (count at NativeMethodAccessorImpl.java:0) finished in 0.044 s
+26/12/18 07:21:14 INFO DAGScheduler: Job 8 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:14 INFO TaskSchedulerImpl: Killing all running tasks in stage 19: Stage finished
+26/12/18 07:21:14 INFO DAGScheduler: Job 8 finished: count at NativeMethodAccessorImpl.java:0, took 0.048351 s
+26/12/18 07:21:14 INFO BlockManagerInfo: Removed broadcast_10_piece0 on 1891d3023d50:35331 in memory (size: 6.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Removed broadcast_10_piece0 on 172.19.0.10:37107 in memory (size: 6.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Removed broadcast_8_piece0 on 1891d3023d50:35331 in memory (size: 31.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Removed broadcast_8_piece0 on 172.19.0.10:37107 in memory (size: 31.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Removed broadcast_8_piece0 on 172.19.0.11:33817 in memory (size: 31.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Removed broadcast_9_piece0 on 1891d3023d50:35331 in memory (size: 46.0 KiB, free: 434.4 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Removed broadcast_9_piece0 on 172.19.0.11:33817 in memory (size: 46.0 KiB, free: 729.3 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Removed broadcast_9_piece0 on 172.19.0.10:37107 in memory (size: 46.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:14 INFO DAGScheduler: Registering RDD 44 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 5
+26/12/18 07:21:14 INFO DAGScheduler: Got map stage job 9 (count at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:14 INFO DAGScheduler: Final stage: ShuffleMapStage 21 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:14 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 20)
+26/12/18 07:21:14 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:14 INFO DAGScheduler: Submitting ShuffleMapStage 21 (MapPartitionsRDD[44] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:14 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 75.4 KiB, free 434.1 MiB)
+26/12/18 07:21:14 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 31.0 KiB, free 434.1 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on 1891d3023d50:35331 (size: 31.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:14 INFO SparkContext: Created broadcast 11 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:14 INFO DAGScheduler: Submitting 12 missing tasks from ShuffleMapStage 21 (MapPartitionsRDD[44] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:14 INFO TaskSchedulerImpl: Adding task set 21.0 with 12 tasks resource profile 0
+26/12/18 07:21:14 INFO DAGScheduler: Registering RDD 48 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 6
+26/12/18 07:21:14 INFO TaskSetManager: Starting task 1.0 in stage 21.0 (TID 123) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:14 INFO DAGScheduler: Got map stage job 10 (count at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:14 INFO DAGScheduler: Final stage: ShuffleMapStage 22 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:14 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 20)
+26/12/18 07:21:14 INFO TaskSetManager: Starting task 0.0 in stage 21.0 (TID 124) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:14 INFO TaskSetManager: Starting task 3.0 in stage 21.0 (TID 125) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:14 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:14 INFO TaskSetManager: Starting task 2.0 in stage 21.0 (TID 126) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:14 INFO DAGScheduler: Submitting ShuffleMapStage 22 (MapPartitionsRDD[48] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:14 INFO MemoryStore: Block broadcast_12 stored as values in memory (estimated size 76.8 KiB, free 434.0 MiB)
+26/12/18 07:21:14 INFO MemoryStore: Block broadcast_12_piece0 stored as bytes in memory (estimated size 31.5 KiB, free 434.0 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on 1891d3023d50:35331 (size: 31.5 KiB, free: 434.3 MiB)
+26/12/18 07:21:14 INFO SparkContext: Created broadcast 12 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:14 INFO DAGScheduler: Submitting 12 missing tasks from ShuffleMapStage 22 (MapPartitionsRDD[48] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:14 INFO TaskSchedulerImpl: Adding task set 22.0 with 12 tasks resource profile 0
+26/12/18 07:21:14 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on 172.19.0.11:33817 (size: 31.0 KiB, free: 729.3 MiB)
+26/12/18 07:21:14 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on 172.19.0.10:37107 (size: 31.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:14 INFO DAGScheduler: Registering RDD 52 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 7
+26/12/18 07:21:14 INFO DAGScheduler: Got map stage job 11 (count at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:14 INFO DAGScheduler: Final stage: ShuffleMapStage 23 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:14 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 20)
+26/12/18 07:21:14 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:14 INFO DAGScheduler: Submitting ShuffleMapStage 23 (MapPartitionsRDD[52] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:14 INFO MemoryStore: Block broadcast_13 stored as values in memory (estimated size 76.8 KiB, free 433.9 MiB)
+26/12/18 07:21:14 INFO TaskSetManager: Starting task 4.0 in stage 21.0 (TID 127) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:14 INFO TaskSetManager: Finished task 3.0 in stage 21.0 (TID 125) in 68 ms on 172.19.0.10 (executor 0) (1/12)
+26/12/18 07:21:14 INFO TaskSetManager: Starting task 5.0 in stage 21.0 (TID 128) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:14 INFO TaskSetManager: Finished task 1.0 in stage 21.0 (TID 123) in 72 ms on 172.19.0.10 (executor 0) (2/12)
+26/12/18 07:21:14 INFO TaskSetManager: Starting task 6.0 in stage 21.0 (TID 129) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:14 INFO MemoryStore: Block broadcast_13_piece0 stored as bytes in memory (estimated size 31.5 KiB, free 433.9 MiB)
+26/12/18 07:21:14 INFO TaskSetManager: Finished task 2.0 in stage 21.0 (TID 126) in 73 ms on 172.19.0.11 (executor 1) (3/12)
+26/12/18 07:21:14 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on 1891d3023d50:35331 (size: 31.5 KiB, free: 434.3 MiB)
+26/12/18 07:21:14 INFO SparkContext: Created broadcast 13 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:14 INFO DAGScheduler: Submitting 12 missing tasks from ShuffleMapStage 23 (MapPartitionsRDD[52] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:14 INFO TaskSchedulerImpl: Adding task set 23.0 with 12 tasks resource profile 0
+26/12/18 07:21:14 INFO TaskSetManager: Starting task 7.0 in stage 21.0 (TID 130) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:14 INFO TaskSetManager: Finished task 0.0 in stage 21.0 (TID 124) in 81 ms on 172.19.0.11 (executor 1) (4/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 8.0 in stage 21.0 (TID 131) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 4.0 in stage 21.0 (TID 127) in 37 ms on 172.19.0.10 (executor 0) (5/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 9.0 in stage 21.0 (TID 132) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 5.0 in stage 21.0 (TID 128) in 38 ms on 172.19.0.10 (executor 0) (6/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 10.0 in stage 21.0 (TID 133) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 7.0 in stage 21.0 (TID 130) in 32 ms on 172.19.0.11 (executor 1) (7/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 1.0 in stage 22.0 (TID 134) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 8.0 in stage 21.0 (TID 131) in 34 ms on 172.19.0.10 (executor 0) (8/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 3.0 in stage 22.0 (TID 135) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 9.0 in stage 21.0 (TID 132) in 33 ms on 172.19.0.10 (executor 0) (9/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 11.0 in stage 21.0 (TID 136) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 10.0 in stage 21.0 (TID 133) in 34 ms on 172.19.0.11 (executor 1) (10/12)
+26/12/18 07:21:15 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on 172.19.0.10:37107 (size: 31.5 KiB, free: 729.2 MiB)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 0.0 in stage 22.0 (TID 137) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 6.0 in stage 21.0 (TID 129) in 87 ms on 172.19.0.11 (executor 1) (11/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 2.0 in stage 22.0 (TID 138) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on 172.19.0.11:33817 (size: 31.5 KiB, free: 729.2 MiB)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 11.0 in stage 21.0 (TID 136) in 29 ms on 172.19.0.11 (executor 1) (12/12)
+26/12/18 07:21:15 INFO TaskSchedulerImpl: Removed TaskSet 21.0, whose tasks have all completed, from pool 
+26/12/18 07:21:15 INFO DAGScheduler: ShuffleMapStage 21 (count at NativeMethodAccessorImpl.java:0) finished in 0.184 s
+26/12/18 07:21:15 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:15 INFO DAGScheduler: running: Set(ShuffleMapStage 22, ShuffleMapStage 23)
+26/12/18 07:21:15 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:15 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 4.0 in stage 22.0 (TID 139) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 1.0 in stage 22.0 (TID 134) in 50 ms on 172.19.0.10 (executor 0) (1/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 5.0 in stage 22.0 (TID 140) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 3.0 in stage 22.0 (TID 135) in 49 ms on 172.19.0.10 (executor 0) (2/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 8.0 in stage 22.0 (TID 141) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 6.0 in stage 22.0 (TID 142) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 4.0 in stage 22.0 (TID 139) in 31 ms on 172.19.0.10 (executor 0) (3/12)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 0.0 in stage 22.0 (TID 137) in 56 ms on 172.19.0.11 (executor 1) (4/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 7.0 in stage 22.0 (TID 143) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 9.0 in stage 22.0 (TID 144) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 5.0 in stage 22.0 (TID 140) in 36 ms on 172.19.0.10 (executor 0) (5/12)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 2.0 in stage 22.0 (TID 138) in 52 ms on 172.19.0.11 (executor 1) (6/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 1.0 in stage 23.0 (TID 145) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 8.0 in stage 22.0 (TID 141) in 35 ms on 172.19.0.10 (executor 0) (7/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 3.0 in stage 23.0 (TID 146) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 9.0 in stage 22.0 (TID 144) in 38 ms on 172.19.0.10 (executor 0) (8/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 10.0 in stage 22.0 (TID 147) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 7.0 in stage 22.0 (TID 143) in 43 ms on 172.19.0.11 (executor 1) (9/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 11.0 in stage 22.0 (TID 148) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on 172.19.0.10:37107 (size: 31.5 KiB, free: 729.1 MiB)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 6.0 in stage 22.0 (TID 142) in 52 ms on 172.19.0.11 (executor 1) (10/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 0.0 in stage 23.0 (TID 149) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 2.0 in stage 23.0 (TID 150) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 10.0 in stage 22.0 (TID 147) in 37 ms on 172.19.0.11 (executor 1) (11/12)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 11.0 in stage 22.0 (TID 148) in 35 ms on 172.19.0.11 (executor 1) (12/12)
+26/12/18 07:21:15 INFO TaskSchedulerImpl: Removed TaskSet 22.0, whose tasks have all completed, from pool 
+26/12/18 07:21:15 INFO DAGScheduler: ShuffleMapStage 22 (count at NativeMethodAccessorImpl.java:0) finished in 0.296 s
+26/12/18 07:21:15 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:15 INFO DAGScheduler: running: Set(ShuffleMapStage 23)
+26/12/18 07:21:15 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:15 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:15 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on 172.19.0.11:33817 (size: 31.5 KiB, free: 729.2 MiB)
+26/12/18 07:21:15 INFO ShufflePartitionsUtil: For shuffle(6), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 4.0 in stage 23.0 (TID 151) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 3.0 in stage 23.0 (TID 146) in 78 ms on 172.19.0.10 (executor 0) (1/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 5.0 in stage 23.0 (TID 152) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 1.0 in stage 23.0 (TID 145) in 93 ms on 172.19.0.10 (executor 0) (2/12)
+26/12/18 07:21:15 INFO CodeGenerator: Code generated in 10.219333 ms
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 8.0 in stage 23.0 (TID 153) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 5.0 in stage 23.0 (TID 152) in 28 ms on 172.19.0.10 (executor 0) (3/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 9.0 in stage 23.0 (TID 154) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 4.0 in stage 23.0 (TID 151) in 34 ms on 172.19.0.10 (executor 0) (4/12)
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 6.0 in stage 23.0 (TID 155) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 7.0 in stage 23.0 (TID 156) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO CodeGenerator: Code generated in 10.922346 ms
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 0.0 in stage 23.0 (TID 149) in 88 ms on 172.19.0.11 (executor 1) (5/12)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 2.0 in stage 23.0 (TID 150) in 88 ms on 172.19.0.11 (executor 1) (6/12)
+26/12/18 07:21:15 INFO DAGScheduler: Registering RDD 59 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 8
+26/12/18 07:21:15 INFO DAGScheduler: Got map stage job 12 (count at NativeMethodAccessorImpl.java:0) with 2 output partitions
+26/12/18 07:21:15 INFO DAGScheduler: Final stage: ShuffleMapStage 25 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:15 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 24)
+26/12/18 07:21:15 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:15 INFO DAGScheduler: Submitting ShuffleMapStage 25 (MapPartitionsRDD[59] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:15 INFO MemoryStore: Block broadcast_14 stored as values in memory (estimated size 94.6 KiB, free 433.8 MiB)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 9.0 in stage 23.0 (TID 154) in 45 ms on 172.19.0.10 (executor 0) (7/12)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 8.0 in stage 23.0 (TID 153) in 49 ms on 172.19.0.10 (executor 0) (8/12)
+26/12/18 07:21:15 INFO MemoryStore: Block broadcast_14_piece0 stored as bytes in memory (estimated size 37.2 KiB, free 433.7 MiB)
+26/12/18 07:21:15 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on 1891d3023d50:35331 (size: 37.2 KiB, free: 434.2 MiB)
+26/12/18 07:21:15 INFO SparkContext: Created broadcast 14 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:15 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 25 (MapPartitionsRDD[59] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1))
+26/12/18 07:21:15 INFO TaskSchedulerImpl: Adding task set 25.0 with 2 tasks resource profile 0
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 0.0 in stage 25.0 (TID 157) (172.19.0.10, executor 0, partition 0, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 1.0 in stage 25.0 (TID 158) (172.19.0.10, executor 0, partition 1, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on 172.19.0.10:37107 (size: 37.2 KiB, free: 729.1 MiB)
+26/12/18 07:21:15 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 6 to 172.19.0.10:49906
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 10.0 in stage 23.0 (TID 159) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 11.0 in stage 23.0 (TID 160) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 7.0 in stage 23.0 (TID 156) in 77 ms on 172.19.0.11 (executor 1) (9/12)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 6.0 in stage 23.0 (TID 155) in 80 ms on 172.19.0.11 (executor 1) (10/12)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 11.0 in stage 23.0 (TID 160) in 34 ms on 172.19.0.11 (executor 1) (11/12)
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 10.0 in stage 23.0 (TID 159) in 38 ms on 172.19.0.11 (executor 1) (12/12)
+26/12/18 07:21:15 INFO TaskSchedulerImpl: Removed TaskSet 23.0, whose tasks have all completed, from pool 
+26/12/18 07:21:15 INFO DAGScheduler: ShuffleMapStage 23 (count at NativeMethodAccessorImpl.java:0) finished in 0.437 s
+26/12/18 07:21:15 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:15 INFO DAGScheduler: running: Set(ShuffleMapStage 25)
+26/12/18 07:21:15 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:15 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:15 INFO ShufflePartitionsUtil: For shuffle(7), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/18 07:21:15 INFO CodeGenerator: Code generated in 14.074623 ms
+26/12/18 07:21:15 INFO CodeGenerator: Code generated in 8.768893 ms
+26/12/18 07:21:15 INFO CodeGenerator: Code generated in 7.06977 ms
+26/12/18 07:21:15 INFO DAGScheduler: Registering RDD 66 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 9
+26/12/18 07:21:15 INFO DAGScheduler: Got map stage job 13 (count at NativeMethodAccessorImpl.java:0) with 2 output partitions
+26/12/18 07:21:15 INFO DAGScheduler: Final stage: ShuffleMapStage 27 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:15 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 26)
+26/12/18 07:21:15 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:15 INFO DAGScheduler: Submitting ShuffleMapStage 27 (MapPartitionsRDD[66] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:15 INFO MemoryStore: Block broadcast_15 stored as values in memory (estimated size 95.9 KiB, free 433.6 MiB)
+26/12/18 07:21:15 INFO MemoryStore: Block broadcast_15_piece0 stored as bytes in memory (estimated size 37.4 KiB, free 433.6 MiB)
+26/12/18 07:21:15 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on 1891d3023d50:35331 (size: 37.4 KiB, free: 434.2 MiB)
+26/12/18 07:21:15 INFO SparkContext: Created broadcast 15 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:15 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 27 (MapPartitionsRDD[66] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1))
+26/12/18 07:21:15 INFO TaskSchedulerImpl: Adding task set 27.0 with 2 tasks resource profile 0
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 0.0 in stage 27.0 (TID 161) (172.19.0.11, executor 1, partition 0, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO TaskSetManager: Starting task 1.0 in stage 27.0 (TID 162) (172.19.0.11, executor 1, partition 1, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:15 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on 172.19.0.11:33817 (size: 37.4 KiB, free: 729.2 MiB)
+26/12/18 07:21:15 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 7 to 172.19.0.11:48168
+26/12/18 07:21:15 INFO TaskSetManager: Finished task 0.0 in stage 25.0 (TID 157) in 670 ms on 172.19.0.10 (executor 0) (1/2)
+26/12/18 07:21:16 INFO TaskSetManager: Finished task 1.0 in stage 25.0 (TID 158) in 712 ms on 172.19.0.10 (executor 0) (2/2)
+26/12/18 07:21:16 INFO TaskSchedulerImpl: Removed TaskSet 25.0, whose tasks have all completed, from pool 
+26/12/18 07:21:16 INFO DAGScheduler: ShuffleMapStage 25 (count at NativeMethodAccessorImpl.java:0) finished in 0.730 s
+26/12/18 07:21:16 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:16 INFO DAGScheduler: running: Set(ShuffleMapStage 27)
+26/12/18 07:21:16 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:16 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:16 INFO TaskSetManager: Finished task 0.0 in stage 27.0 (TID 161) in 585 ms on 172.19.0.11 (executor 1) (1/2)
+26/12/18 07:21:16 INFO TaskSetManager: Finished task 1.0 in stage 27.0 (TID 162) in 591 ms on 172.19.0.11 (executor 1) (2/2)
+26/12/18 07:21:16 INFO TaskSchedulerImpl: Removed TaskSet 27.0, whose tasks have all completed, from pool 
+26/12/18 07:21:16 INFO DAGScheduler: ShuffleMapStage 27 (count at NativeMethodAccessorImpl.java:0) finished in 0.600 s
+26/12/18 07:21:16 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:16 INFO DAGScheduler: running: Set()
+26/12/18 07:21:16 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:16 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:16 INFO ShufflePartitionsUtil: For shuffle(5), advisory target size: 67108864, actual target size 2624338, minimum partition size: 1048576
+26/12/18 07:21:16 INFO ShufflePartitionsUtil: For shuffle(8), advisory target size: 67108864, actual target size 2385547, minimum partition size: 1048576
+26/12/18 07:21:16 INFO ShufflePartitionsUtil: For shuffle(9), advisory target size: 67108864, actual target size 2382862, minimum partition size: 1048576
+26/12/18 07:21:16 INFO CodeGenerator: Code generated in 6.924356 ms
+26/12/18 07:21:16 INFO CodeGenerator: Code generated in 5.1167 ms
+26/12/18 07:21:16 INFO CodeGenerator: Code generated in 5.760292 ms
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_13_piece0 on 1891d3023d50:35331 in memory (size: 31.5 KiB, free: 434.2 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_13_piece0 on 172.19.0.11:33817 in memory (size: 31.5 KiB, free: 729.2 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_13_piece0 on 172.19.0.10:37107 in memory (size: 31.5 KiB, free: 729.1 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_12_piece0 on 1891d3023d50:35331 in memory (size: 31.5 KiB, free: 434.3 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_12_piece0 on 172.19.0.10:37107 in memory (size: 31.5 KiB, free: 729.2 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_12_piece0 on 172.19.0.11:33817 in memory (size: 31.5 KiB, free: 729.2 MiB)
+26/12/18 07:21:16 INFO CodeGenerator: Code generated in 6.715895 ms
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_11_piece0 on 1891d3023d50:35331 in memory (size: 31.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_11_piece0 on 172.19.0.10:37107 in memory (size: 31.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:16 INFO CodeGenerator: Code generated in 5.925256 ms
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_11_piece0 on 172.19.0.11:33817 in memory (size: 31.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_15_piece0 on 1891d3023d50:35331 in memory (size: 37.4 KiB, free: 434.3 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_15_piece0 on 172.19.0.11:33817 in memory (size: 37.4 KiB, free: 729.3 MiB)
+26/12/18 07:21:16 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_14_piece0 on 1891d3023d50:35331 in memory (size: 37.2 KiB, free: 434.4 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Removed broadcast_14_piece0 on 172.19.0.10:37107 in memory (size: 37.2 KiB, free: 729.2 MiB)
+26/12/18 07:21:16 INFO CodeGenerator: Code generated in 20.581846 ms
+26/12/18 07:21:16 INFO CodeGenerator: Code generated in 4.156866 ms
+26/12/18 07:21:16 INFO CodeGenerator: Code generated in 5.234138 ms
+26/12/18 07:21:16 INFO DAGScheduler: Registering RDD 83 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 10
+26/12/18 07:21:16 INFO DAGScheduler: Got map stage job 14 (count at NativeMethodAccessorImpl.java:0) with 3 output partitions
+26/12/18 07:21:16 INFO DAGScheduler: Final stage: ShuffleMapStage 34 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:16 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 33, ShuffleMapStage 31, ShuffleMapStage 32)
+26/12/18 07:21:16 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:16 INFO DAGScheduler: Submitting ShuffleMapStage 34 (MapPartitionsRDD[83] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:16 INFO MemoryStore: Block broadcast_16 stored as values in memory (estimated size 163.4 KiB, free 434.0 MiB)
+26/12/18 07:21:16 INFO MemoryStore: Block broadcast_16_piece0 stored as bytes in memory (estimated size 62.5 KiB, free 433.9 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on 1891d3023d50:35331 (size: 62.5 KiB, free: 434.3 MiB)
+26/12/18 07:21:16 INFO SparkContext: Created broadcast 16 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:16 INFO DAGScheduler: Submitting 3 missing tasks from ShuffleMapStage 34 (MapPartitionsRDD[83] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2))
+26/12/18 07:21:16 INFO TaskSchedulerImpl: Adding task set 34.0 with 3 tasks resource profile 0
+26/12/18 07:21:16 INFO TaskSetManager: Starting task 0.0 in stage 34.0 (TID 163) (172.19.0.11, executor 1, partition 0, NODE_LOCAL, 9101 bytes) 
+26/12/18 07:21:16 INFO TaskSetManager: Starting task 1.0 in stage 34.0 (TID 164) (172.19.0.10, executor 0, partition 1, NODE_LOCAL, 9101 bytes) 
+26/12/18 07:21:16 INFO TaskSetManager: Starting task 2.0 in stage 34.0 (TID 165) (172.19.0.11, executor 1, partition 2, NODE_LOCAL, 9101 bytes) 
+26/12/18 07:21:16 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on 172.19.0.11:33817 (size: 62.5 KiB, free: 729.2 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on 172.19.0.10:37107 (size: 62.5 KiB, free: 729.2 MiB)
+26/12/18 07:21:16 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 5 to 172.19.0.11:48168
+26/12/18 07:21:16 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 9 to 172.19.0.11:48168
+26/12/18 07:21:16 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 8 to 172.19.0.10:49906
+26/12/18 07:21:16 INFO TaskSetManager: Finished task 1.0 in stage 34.0 (TID 164) in 329 ms on 172.19.0.10 (executor 0) (1/3)
+26/12/18 07:21:16 INFO TaskSetManager: Finished task 0.0 in stage 34.0 (TID 163) in 351 ms on 172.19.0.11 (executor 1) (2/3)
+26/12/18 07:21:16 INFO TaskSetManager: Finished task 2.0 in stage 34.0 (TID 165) in 503 ms on 172.19.0.11 (executor 1) (3/3)
+26/12/18 07:21:16 INFO TaskSchedulerImpl: Removed TaskSet 34.0, whose tasks have all completed, from pool 
+26/12/18 07:21:16 INFO DAGScheduler: ShuffleMapStage 34 (count at NativeMethodAccessorImpl.java:0) finished in 0.515 s
+26/12/18 07:21:16 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:16 INFO DAGScheduler: running: Set()
+26/12/18 07:21:16 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:16 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:16 INFO CodeGenerator: Code generated in 4.608453 ms
+26/12/18 07:21:16 INFO SparkContext: Starting job: count at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:16 INFO DAGScheduler: Got job 15 (count at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/18 07:21:16 INFO DAGScheduler: Final stage: ResultStage 42 (count at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:16 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 41)
+26/12/18 07:21:16 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:16 INFO DAGScheduler: Submitting ResultStage 42 (MapPartitionsRDD[86] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:16 INFO MemoryStore: Block broadcast_17 stored as values in memory (estimated size 12.5 KiB, free 433.9 MiB)
+26/12/18 07:21:16 INFO MemoryStore: Block broadcast_17_piece0 stored as bytes in memory (estimated size 6.0 KiB, free 433.9 MiB)
+26/12/18 07:21:16 INFO BlockManagerInfo: Added broadcast_17_piece0 in memory on 1891d3023d50:35331 (size: 6.0 KiB, free: 434.3 MiB)
+26/12/18 07:21:16 INFO SparkContext: Created broadcast 17 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:16 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 42 (MapPartitionsRDD[86] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:16 INFO TaskSchedulerImpl: Adding task set 42.0 with 1 tasks resource profile 0
+26/12/18 07:21:16 INFO TaskSetManager: Starting task 0.0 in stage 42.0 (TID 166) (172.19.0.11, executor 1, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:16 INFO BlockManagerInfo: Added broadcast_17_piece0 in memory on 172.19.0.11:33817 (size: 6.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:16 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 10 to 172.19.0.11:48168
+26/12/18 07:21:16 INFO TaskSetManager: Finished task 0.0 in stage 42.0 (TID 166) in 23 ms on 172.19.0.11 (executor 1) (1/1)
+26/12/18 07:21:16 INFO TaskSchedulerImpl: Removed TaskSet 42.0, whose tasks have all completed, from pool 
+26/12/18 07:21:16 INFO DAGScheduler: ResultStage 42 (count at NativeMethodAccessorImpl.java:0) finished in 0.029 s
+26/12/18 07:21:16 INFO DAGScheduler: Job 15 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:16 INFO TaskSchedulerImpl: Killing all running tasks in stage 42: Stage finished
+26/12/18 07:21:16 INFO DAGScheduler: Job 15 finished: count at NativeMethodAccessorImpl.java:0, took 0.031612 s
+26/12/18 07:21:17 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/18 07:21:17 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/18 07:21:17 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/18 07:21:17 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/18 07:21:17 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/18 07:21:17 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/18 07:21:17 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/18 07:21:17 INFO CodeGenerator: Code generated in 10.202479 ms
+26/12/18 07:21:17 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:17 INFO DAGScheduler: Got job 16 (parquet at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:17 INFO DAGScheduler: Final stage: ResultStage 44 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:17 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 43)
+26/12/18 07:21:17 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:17 INFO DAGScheduler: Submitting ResultStage 44 (MapPartitionsRDD[91] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:17 INFO MemoryStore: Block broadcast_18 stored as values in memory (estimated size 289.5 KiB, free 433.6 MiB)
+26/12/18 07:21:17 INFO MemoryStore: Block broadcast_18_piece0 stored as bytes in memory (estimated size 105.6 KiB, free 433.5 MiB)
+26/12/18 07:21:17 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on 1891d3023d50:35331 (size: 105.6 KiB, free: 434.2 MiB)
+26/12/18 07:21:17 INFO SparkContext: Created broadcast 18 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:17 INFO DAGScheduler: Submitting 12 missing tasks from ResultStage 44 (MapPartitionsRDD[91] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:17 INFO TaskSchedulerImpl: Adding task set 44.0 with 12 tasks resource profile 0
+26/12/18 07:21:17 INFO TaskSetManager: Starting task 0.0 in stage 44.0 (TID 167) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:17 INFO TaskSetManager: Starting task 1.0 in stage 44.0 (TID 168) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:17 INFO TaskSetManager: Starting task 2.0 in stage 44.0 (TID 169) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:17 INFO TaskSetManager: Starting task 3.0 in stage 44.0 (TID 170) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:17 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on 172.19.0.10:37107 (size: 105.6 KiB, free: 729.1 MiB)
+26/12/18 07:21:17 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on 172.19.0.11:33817 (size: 105.6 KiB, free: 729.1 MiB)
+26/12/18 07:21:19 INFO TaskSetManager: Starting task 6.0 in stage 44.0 (TID 171) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:19 INFO TaskSetManager: Finished task 0.0 in stage 44.0 (TID 167) in 2104 ms on 172.19.0.11 (executor 1) (1/12)
+26/12/18 07:21:19 INFO TaskSetManager: Starting task 7.0 in stage 44.0 (TID 172) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:19 INFO TaskSetManager: Finished task 2.0 in stage 44.0 (TID 169) in 2115 ms on 172.19.0.11 (executor 1) (2/12)
+26/12/18 07:21:19 INFO TaskSetManager: Starting task 4.0 in stage 44.0 (TID 173) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:19 INFO TaskSetManager: Finished task 3.0 in stage 44.0 (TID 170) in 2480 ms on 172.19.0.10 (executor 0) (3/12)
+26/12/18 07:21:20 INFO TaskSetManager: Starting task 10.0 in stage 44.0 (TID 174) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:20 INFO TaskSetManager: Finished task 7.0 in stage 44.0 (TID 172) in 839 ms on 172.19.0.11 (executor 1) (4/12)
+26/12/18 07:21:20 INFO TaskSetManager: Starting task 5.0 in stage 44.0 (TID 175) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:20 INFO TaskSetManager: Finished task 1.0 in stage 44.0 (TID 168) in 3572 ms on 172.19.0.10 (executor 0) (5/12)
+26/12/18 07:21:20 INFO TaskSetManager: Starting task 8.0 in stage 44.0 (TID 176) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:20 INFO TaskSetManager: Finished task 4.0 in stage 44.0 (TID 173) in 1216 ms on 172.19.0.10 (executor 0) (6/12)
+26/12/18 07:21:20 INFO TaskSetManager: Starting task 11.0 in stage 44.0 (TID 177) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:20 INFO TaskSetManager: Finished task 6.0 in stage 44.0 (TID 171) in 1630 ms on 172.19.0.11 (executor 1) (7/12)
+26/12/18 07:21:22 INFO TaskSetManager: Finished task 10.0 in stage 44.0 (TID 174) in 1929 ms on 172.19.0.11 (executor 1) (8/12)
+26/12/18 07:21:22 INFO TaskSetManager: Finished task 11.0 in stage 44.0 (TID 177) in 1165 ms on 172.19.0.11 (executor 1) (9/12)
+26/12/18 07:21:22 INFO TaskSetManager: Starting task 9.0 in stage 44.0 (TID 178) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 9003 bytes) 
+26/12/18 07:21:22 INFO TaskSetManager: Finished task 5.0 in stage 44.0 (TID 175) in 1992 ms on 172.19.0.10 (executor 0) (10/12)
+26/12/18 07:21:23 INFO TaskSetManager: Finished task 8.0 in stage 44.0 (TID 176) in 2772 ms on 172.19.0.10 (executor 0) (11/12)
+26/12/18 07:21:23 INFO TaskSetManager: Finished task 9.0 in stage 44.0 (TID 178) in 1101 ms on 172.19.0.10 (executor 0) (12/12)
+26/12/18 07:21:23 INFO TaskSchedulerImpl: Removed TaskSet 44.0, whose tasks have all completed, from pool 
+26/12/18 07:21:23 INFO DAGScheduler: ResultStage 44 (parquet at NativeMethodAccessorImpl.java:0) finished in 6.686 s
+26/12/18 07:21:23 INFO DAGScheduler: Job 16 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:23 INFO TaskSchedulerImpl: Killing all running tasks in stage 44: Stage finished
+26/12/18 07:21:23 INFO DAGScheduler: Job 16 finished: parquet at NativeMethodAccessorImpl.java:0, took 6.689761 s
+26/12/18 07:21:23 INFO FileFormatWriter: Start to commit write Job 94b935d6-84b4-409f-aae7-23f95ce5caf0.
+26/12/18 07:21:24 INFO FileFormatWriter: Write Job 94b935d6-84b4-409f-aae7-23f95ce5caf0 committed. Elapsed time: 631 ms.
+26/12/18 07:21:24 INFO FileFormatWriter: Finished processing stats for write job 94b935d6-84b4-409f-aae7-23f95ce5caf0.
+26/12/18 07:21:24 INFO BlockManagerInfo: Removed broadcast_16_piece0 on 172.19.0.11:33817 in memory (size: 62.5 KiB, free: 729.2 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Removed broadcast_16_piece0 on 1891d3023d50:35331 in memory (size: 62.5 KiB, free: 434.3 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Removed broadcast_16_piece0 on 172.19.0.10:37107 in memory (size: 62.5 KiB, free: 729.1 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Removed broadcast_18_piece0 on 1891d3023d50:35331 in memory (size: 105.6 KiB, free: 434.4 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Removed broadcast_18_piece0 on 172.19.0.11:33817 in memory (size: 105.6 KiB, free: 729.3 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Removed broadcast_18_piece0 on 172.19.0.10:37107 in memory (size: 105.6 KiB, free: 729.2 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Removed broadcast_17_piece0 on 1891d3023d50:35331 in memory (size: 6.0 KiB, free: 434.4 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Removed broadcast_17_piece0 on 172.19.0.11:33817 in memory (size: 6.0 KiB, free: 729.3 MiB)
+26/12/18 07:21:24 INFO DAGScheduler: Registering RDD 95 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 11
+26/12/18 07:21:24 INFO DAGScheduler: Got map stage job 17 (parquet at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:24 INFO DAGScheduler: Final stage: ShuffleMapStage 46 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:24 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 45)
+26/12/18 07:21:24 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:24 INFO DAGScheduler: Submitting ShuffleMapStage 46 (MapPartitionsRDD[95] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:24 INFO MemoryStore: Block broadcast_19 stored as values in memory (estimated size 75.5 KiB, free 434.1 MiB)
+26/12/18 07:21:24 INFO MemoryStore: Block broadcast_19_piece0 stored as bytes in memory (estimated size 31.1 KiB, free 434.1 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on 1891d3023d50:35331 (size: 31.1 KiB, free: 434.3 MiB)
+26/12/18 07:21:24 INFO SparkContext: Created broadcast 19 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:24 INFO DAGScheduler: Submitting 12 missing tasks from ShuffleMapStage 46 (MapPartitionsRDD[95] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:24 INFO TaskSchedulerImpl: Adding task set 46.0 with 12 tasks resource profile 0
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 1.0 in stage 46.0 (TID 179) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 0.0 in stage 46.0 (TID 180) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 3.0 in stage 46.0 (TID 181) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 2.0 in stage 46.0 (TID 182) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on 172.19.0.10:37107 (size: 31.1 KiB, free: 729.2 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on 172.19.0.11:33817 (size: 31.1 KiB, free: 729.3 MiB)
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 4.0 in stage 46.0 (TID 183) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 6.0 in stage 46.0 (TID 184) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 7.0 in stage 46.0 (TID 185) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 5.0 in stage 46.0 (TID 186) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 0.0 in stage 46.0 (TID 180) in 54 ms on 172.19.0.11 (executor 1) (1/12)
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 2.0 in stage 46.0 (TID 182) in 54 ms on 172.19.0.11 (executor 1) (2/12)
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 1.0 in stage 46.0 (TID 179) in 56 ms on 172.19.0.10 (executor 0) (3/12)
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 3.0 in stage 46.0 (TID 181) in 56 ms on 172.19.0.10 (executor 0) (4/12)
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 8.0 in stage 46.0 (TID 187) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 4.0 in stage 46.0 (TID 183) in 35 ms on 172.19.0.10 (executor 0) (5/12)
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 10.0 in stage 46.0 (TID 188) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 6.0 in stage 46.0 (TID 184) in 37 ms on 172.19.0.11 (executor 1) (6/12)
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 7.0 in stage 46.0 (TID 185) in 37 ms on 172.19.0.11 (executor 1) (7/12)
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 11.0 in stage 46.0 (TID 189) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 9.0 in stage 46.0 (TID 190) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 5.0 in stage 46.0 (TID 186) in 42 ms on 172.19.0.10 (executor 0) (8/12)
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 8.0 in stage 46.0 (TID 187) in 35 ms on 172.19.0.10 (executor 0) (9/12)
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 9.0 in stage 46.0 (TID 190) in 33 ms on 172.19.0.10 (executor 0) (10/12)
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 11.0 in stage 46.0 (TID 189) in 37 ms on 172.19.0.11 (executor 1) (11/12)
+26/12/18 07:21:24 INFO TaskSetManager: Finished task 10.0 in stage 46.0 (TID 188) in 40 ms on 172.19.0.11 (executor 1) (12/12)
+26/12/18 07:21:24 INFO TaskSchedulerImpl: Removed TaskSet 46.0, whose tasks have all completed, from pool 
+26/12/18 07:21:24 INFO DAGScheduler: ShuffleMapStage 46 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.133 s
+26/12/18 07:21:24 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:24 INFO DAGScheduler: running: Set()
+26/12/18 07:21:24 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:24 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:24 INFO ShufflePartitionsUtil: For shuffle(11), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/18 07:21:24 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/18 07:21:24 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/18 07:21:24 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/18 07:21:24 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/18 07:21:24 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/18 07:21:24 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/18 07:21:24 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/18 07:21:24 INFO CodeGenerator: Code generated in 8.599657 ms
+26/12/18 07:21:24 INFO CodeGenerator: Code generated in 7.820094 ms
+26/12/18 07:21:24 INFO CodeGenerator: Code generated in 5.134214 ms
+26/12/18 07:21:24 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:24 INFO DAGScheduler: Got job 18 (parquet at NativeMethodAccessorImpl.java:0) with 3 output partitions
+26/12/18 07:21:24 INFO DAGScheduler: Final stage: ResultStage 49 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:24 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 48)
+26/12/18 07:21:24 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:24 INFO DAGScheduler: Submitting ResultStage 49 (MapPartitionsRDD[105] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:24 INFO MemoryStore: Block broadcast_20 stored as values in memory (estimated size 323.2 KiB, free 433.8 MiB)
+26/12/18 07:21:24 INFO MemoryStore: Block broadcast_20_piece0 stored as bytes in memory (estimated size 117.3 KiB, free 433.6 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on 1891d3023d50:35331 (size: 117.3 KiB, free: 434.2 MiB)
+26/12/18 07:21:24 INFO SparkContext: Created broadcast 20 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:24 INFO DAGScheduler: Submitting 3 missing tasks from ResultStage 49 (MapPartitionsRDD[105] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2))
+26/12/18 07:21:24 INFO TaskSchedulerImpl: Adding task set 49.0 with 3 tasks resource profile 0
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 0.0 in stage 49.0 (TID 191) (172.19.0.10, executor 0, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 1.0 in stage 49.0 (TID 192) (172.19.0.11, executor 1, partition 1, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:24 INFO TaskSetManager: Starting task 2.0 in stage 49.0 (TID 193) (172.19.0.10, executor 0, partition 2, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:24 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on 172.19.0.10:37107 (size: 117.3 KiB, free: 729.1 MiB)
+26/12/18 07:21:24 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on 172.19.0.11:33817 (size: 117.3 KiB, free: 729.1 MiB)
+26/12/18 07:21:24 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 11 to 172.19.0.11:48168
+26/12/18 07:21:24 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 11 to 172.19.0.10:49906
+26/12/18 07:21:25 INFO TaskSetManager: Finished task 1.0 in stage 49.0 (TID 192) in 836 ms on 172.19.0.11 (executor 1) (1/3)
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 0.0 in stage 49.0 (TID 191) in 1477 ms on 172.19.0.10 (executor 0) (2/3)
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 2.0 in stage 49.0 (TID 193) in 1487 ms on 172.19.0.10 (executor 0) (3/3)
+26/12/18 07:21:26 INFO TaskSchedulerImpl: Removed TaskSet 49.0, whose tasks have all completed, from pool 
+26/12/18 07:21:26 INFO DAGScheduler: ResultStage 49 (parquet at NativeMethodAccessorImpl.java:0) finished in 1.505 s
+26/12/18 07:21:26 INFO DAGScheduler: Job 18 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 49: Stage finished
+26/12/18 07:21:26 INFO DAGScheduler: Job 18 finished: parquet at NativeMethodAccessorImpl.java:0, took 1.508168 s
+26/12/18 07:21:26 INFO FileFormatWriter: Start to commit write Job e2abfd27-4983-4d29-8a12-f2e1f565c4d1.
+26/12/18 07:21:26 INFO FileFormatWriter: Write Job e2abfd27-4983-4d29-8a12-f2e1f565c4d1 committed. Elapsed time: 154 ms.
+26/12/18 07:21:26 INFO FileFormatWriter: Finished processing stats for write job e2abfd27-4983-4d29-8a12-f2e1f565c4d1.
+26/12/18 07:21:26 INFO BlockManagerInfo: Removed broadcast_20_piece0 on 1891d3023d50:35331 in memory (size: 117.3 KiB, free: 434.3 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Removed broadcast_20_piece0 on 172.19.0.10:37107 in memory (size: 117.3 KiB, free: 729.2 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Removed broadcast_20_piece0 on 172.19.0.11:33817 in memory (size: 117.3 KiB, free: 729.3 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Removed broadcast_19_piece0 on 1891d3023d50:35331 in memory (size: 31.1 KiB, free: 434.4 MiB)
+26/12/18 07:21:26 INFO DAGScheduler: Registering RDD 109 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 12
+26/12/18 07:21:26 INFO DAGScheduler: Got map stage job 19 (parquet at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:26 INFO DAGScheduler: Final stage: ShuffleMapStage 51 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 50)
+26/12/18 07:21:26 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:26 INFO BlockManagerInfo: Removed broadcast_19_piece0 on 172.19.0.10:37107 in memory (size: 31.1 KiB, free: 729.2 MiB)
+26/12/18 07:21:26 INFO DAGScheduler: Submitting ShuffleMapStage 51 (MapPartitionsRDD[109] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:26 INFO BlockManagerInfo: Removed broadcast_19_piece0 on 172.19.0.11:33817 in memory (size: 31.1 KiB, free: 729.3 MiB)
+26/12/18 07:21:26 INFO MemoryStore: Block broadcast_21 stored as values in memory (estimated size 75.5 KiB, free 434.1 MiB)
+26/12/18 07:21:26 INFO MemoryStore: Block broadcast_21_piece0 stored as bytes in memory (estimated size 31.1 KiB, free 434.1 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on 1891d3023d50:35331 (size: 31.1 KiB, free: 434.3 MiB)
+26/12/18 07:21:26 INFO SparkContext: Created broadcast 21 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:26 INFO DAGScheduler: Submitting 12 missing tasks from ShuffleMapStage 51 (MapPartitionsRDD[109] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:26 INFO TaskSchedulerImpl: Adding task set 51.0 with 12 tasks resource profile 0
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 0.0 in stage 51.0 (TID 194) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO DAGScheduler: Registering RDD 113 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 13
+26/12/18 07:21:26 INFO DAGScheduler: Got map stage job 20 (parquet at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:26 INFO DAGScheduler: Final stage: ShuffleMapStage 52 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 1.0 in stage 51.0 (TID 195) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 50)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 2.0 in stage 51.0 (TID 196) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 3.0 in stage 51.0 (TID 197) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:26 INFO DAGScheduler: Submitting ShuffleMapStage 52 (MapPartitionsRDD[113] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:26 INFO MemoryStore: Block broadcast_22 stored as values in memory (estimated size 76.9 KiB, free 434.0 MiB)
+26/12/18 07:21:26 INFO MemoryStore: Block broadcast_22_piece0 stored as bytes in memory (estimated size 31.6 KiB, free 434.0 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on 1891d3023d50:35331 (size: 31.6 KiB, free: 434.3 MiB)
+26/12/18 07:21:26 INFO SparkContext: Created broadcast 22 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:26 INFO DAGScheduler: Submitting 12 missing tasks from ShuffleMapStage 52 (MapPartitionsRDD[113] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:26 INFO TaskSchedulerImpl: Adding task set 52.0 with 12 tasks resource profile 0
+26/12/18 07:21:26 INFO DAGScheduler: Registering RDD 117 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 14
+26/12/18 07:21:26 INFO DAGScheduler: Got map stage job 21 (parquet at NativeMethodAccessorImpl.java:0) with 12 output partitions
+26/12/18 07:21:26 INFO DAGScheduler: Final stage: ShuffleMapStage 53 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 50)
+26/12/18 07:21:26 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:26 INFO DAGScheduler: Submitting ShuffleMapStage 53 (MapPartitionsRDD[117] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on 172.19.0.10:37107 (size: 31.1 KiB, free: 729.2 MiB)
+26/12/18 07:21:26 INFO MemoryStore: Block broadcast_23 stored as values in memory (estimated size 76.9 KiB, free 433.9 MiB)
+26/12/18 07:21:26 INFO MemoryStore: Block broadcast_23_piece0 stored as bytes in memory (estimated size 31.6 KiB, free 433.9 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on 172.19.0.11:33817 (size: 31.1 KiB, free: 729.3 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on 1891d3023d50:35331 (size: 31.6 KiB, free: 434.3 MiB)
+26/12/18 07:21:26 INFO SparkContext: Created broadcast 23 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:26 INFO DAGScheduler: Submitting 12 missing tasks from ShuffleMapStage 53 (MapPartitionsRDD[117] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+26/12/18 07:21:26 INFO TaskSchedulerImpl: Adding task set 53.0 with 12 tasks resource profile 0
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 6.0 in stage 51.0 (TID 198) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 2.0 in stage 51.0 (TID 196) in 39 ms on 172.19.0.11 (executor 1) (1/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 4.0 in stage 51.0 (TID 199) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 3.0 in stage 51.0 (TID 197) in 41 ms on 172.19.0.10 (executor 0) (2/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 5.0 in stage 51.0 (TID 200) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 1.0 in stage 51.0 (TID 195) in 45 ms on 172.19.0.10 (executor 0) (3/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 7.0 in stage 51.0 (TID 201) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 0.0 in stage 51.0 (TID 194) in 46 ms on 172.19.0.11 (executor 1) (4/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 10.0 in stage 51.0 (TID 202) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 6.0 in stage 51.0 (TID 198) in 25 ms on 172.19.0.11 (executor 1) (5/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 8.0 in stage 51.0 (TID 203) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 4.0 in stage 51.0 (TID 199) in 28 ms on 172.19.0.10 (executor 0) (6/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 11.0 in stage 51.0 (TID 204) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 7.0 in stage 51.0 (TID 201) in 27 ms on 172.19.0.11 (executor 1) (7/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 9.0 in stage 51.0 (TID 205) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 5.0 in stage 51.0 (TID 200) in 34 ms on 172.19.0.10 (executor 0) (8/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 0.0 in stage 52.0 (TID 206) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 10.0 in stage 51.0 (TID 202) in 28 ms on 172.19.0.11 (executor 1) (9/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 1.0 in stage 52.0 (TID 207) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 8.0 in stage 51.0 (TID 203) in 27 ms on 172.19.0.10 (executor 0) (10/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 2.0 in stage 52.0 (TID 208) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 11.0 in stage 51.0 (TID 204) in 29 ms on 172.19.0.11 (executor 1) (11/12)
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on 172.19.0.11:33817 (size: 31.6 KiB, free: 729.2 MiB)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 3.0 in stage 52.0 (TID 209) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 9.0 in stage 51.0 (TID 205) in 28 ms on 172.19.0.10 (executor 0) (12/12)
+26/12/18 07:21:26 INFO TaskSchedulerImpl: Removed TaskSet 51.0, whose tasks have all completed, from pool 
+26/12/18 07:21:26 INFO DAGScheduler: ShuffleMapStage 51 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.114 s
+26/12/18 07:21:26 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:26 INFO DAGScheduler: running: Set(ShuffleMapStage 52, ShuffleMapStage 53)
+26/12/18 07:21:26 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:26 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on 172.19.0.10:37107 (size: 31.6 KiB, free: 729.2 MiB)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 6.0 in stage 52.0 (TID 210) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 0.0 in stage 52.0 (TID 206) in 40 ms on 172.19.0.11 (executor 1) (1/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 7.0 in stage 52.0 (TID 211) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 2.0 in stage 52.0 (TID 208) in 38 ms on 172.19.0.11 (executor 1) (2/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 4.0 in stage 52.0 (TID 212) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 1.0 in stage 52.0 (TID 207) in 42 ms on 172.19.0.10 (executor 0) (3/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 5.0 in stage 52.0 (TID 213) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 3.0 in stage 52.0 (TID 209) in 38 ms on 172.19.0.10 (executor 0) (4/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 10.0 in stage 52.0 (TID 214) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 7.0 in stage 52.0 (TID 211) in 23 ms on 172.19.0.11 (executor 1) (5/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 11.0 in stage 52.0 (TID 215) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 6.0 in stage 52.0 (TID 210) in 31 ms on 172.19.0.11 (executor 1) (6/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 8.0 in stage 52.0 (TID 216) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 4.0 in stage 52.0 (TID 212) in 28 ms on 172.19.0.10 (executor 0) (7/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 9.0 in stage 52.0 (TID 217) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 5.0 in stage 52.0 (TID 213) in 28 ms on 172.19.0.10 (executor 0) (8/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 0.0 in stage 53.0 (TID 218) (172.19.0.11, executor 1, partition 0, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 10.0 in stage 52.0 (TID 214) in 31 ms on 172.19.0.11 (executor 1) (9/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 1.0 in stage 53.0 (TID 219) (172.19.0.10, executor 0, partition 1, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 8.0 in stage 52.0 (TID 216) in 28 ms on 172.19.0.10 (executor 0) (10/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 2.0 in stage 53.0 (TID 220) (172.19.0.11, executor 1, partition 2, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 11.0 in stage 52.0 (TID 215) in 34 ms on 172.19.0.11 (executor 1) (11/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 3.0 in stage 53.0 (TID 221) (172.19.0.10, executor 0, partition 3, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 9.0 in stage 52.0 (TID 217) in 28 ms on 172.19.0.10 (executor 0) (12/12)
+26/12/18 07:21:26 INFO TaskSchedulerImpl: Removed TaskSet 52.0, whose tasks have all completed, from pool 
+26/12/18 07:21:26 INFO DAGScheduler: ShuffleMapStage 52 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.191 s
+26/12/18 07:21:26 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:26 INFO DAGScheduler: running: Set(ShuffleMapStage 53)
+26/12/18 07:21:26 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:26 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on 172.19.0.11:33817 (size: 31.6 KiB, free: 729.2 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on 172.19.0.10:37107 (size: 31.6 KiB, free: 729.1 MiB)
+26/12/18 07:21:26 INFO ShufflePartitionsUtil: For shuffle(13), advisory target size: 67108864, actual target size 1582685, minimum partition size: 1048576
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 6.0 in stage 53.0 (TID 222) (172.19.0.11, executor 1, partition 6, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 2.0 in stage 53.0 (TID 220) in 35 ms on 172.19.0.11 (executor 1) (1/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 4.0 in stage 53.0 (TID 223) (172.19.0.10, executor 0, partition 4, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 7.0 in stage 53.0 (TID 224) (172.19.0.11, executor 1, partition 7, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 1.0 in stage 53.0 (TID 219) in 40 ms on 172.19.0.10 (executor 0) (2/12)
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 0.0 in stage 53.0 (TID 218) in 42 ms on 172.19.0.11 (executor 1) (3/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 5.0 in stage 53.0 (TID 225) (172.19.0.10, executor 0, partition 5, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 3.0 in stage 53.0 (TID 221) in 38 ms on 172.19.0.10 (executor 0) (4/12)
+26/12/18 07:21:26 INFO CodeGenerator: Code generated in 8.344876 ms
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 10.0 in stage 53.0 (TID 226) (172.19.0.11, executor 1, partition 10, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 11.0 in stage 53.0 (TID 227) (172.19.0.11, executor 1, partition 11, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 7.0 in stage 53.0 (TID 224) in 24 ms on 172.19.0.11 (executor 1) (5/12)
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 6.0 in stage 53.0 (TID 222) in 28 ms on 172.19.0.11 (executor 1) (6/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 8.0 in stage 53.0 (TID 228) (172.19.0.10, executor 0, partition 8, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 4.0 in stage 53.0 (TID 223) in 32 ms on 172.19.0.10 (executor 0) (7/12)
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 9.0 in stage 53.0 (TID 229) (172.19.0.10, executor 0, partition 9, PROCESS_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 5.0 in stage 53.0 (TID 225) in 31 ms on 172.19.0.10 (executor 0) (8/12)
+26/12/18 07:21:26 INFO DAGScheduler: Registering RDD 124 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 15
+26/12/18 07:21:26 INFO DAGScheduler: Got map stage job 22 (parquet at NativeMethodAccessorImpl.java:0) with 4 output partitions
+26/12/18 07:21:26 INFO DAGScheduler: Final stage: ShuffleMapStage 55 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 54)
+26/12/18 07:21:26 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:26 INFO DAGScheduler: Submitting ShuffleMapStage 55 (MapPartitionsRDD[124] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 10.0 in stage 53.0 (TID 226) in 29 ms on 172.19.0.11 (executor 1) (9/12)
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 11.0 in stage 53.0 (TID 227) in 29 ms on 172.19.0.11 (executor 1) (10/12)
+26/12/18 07:21:26 INFO MemoryStore: Block broadcast_24 stored as values in memory (estimated size 97.8 KiB, free 433.8 MiB)
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 8.0 in stage 53.0 (TID 228) in 24 ms on 172.19.0.10 (executor 0) (11/12)
+26/12/18 07:21:26 INFO MemoryStore: Block broadcast_24_piece0 stored as bytes in memory (estimated size 38.3 KiB, free 433.7 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on 1891d3023d50:35331 (size: 38.3 KiB, free: 434.2 MiB)
+26/12/18 07:21:26 INFO SparkContext: Created broadcast 24 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:26 INFO DAGScheduler: Submitting 4 missing tasks from ShuffleMapStage 55 (MapPartitionsRDD[124] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/12/18 07:21:26 INFO TaskSchedulerImpl: Adding task set 55.0 with 4 tasks resource profile 0
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 0.0 in stage 55.0 (TID 230) (172.19.0.10, executor 0, partition 0, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 1.0 in stage 55.0 (TID 231) (172.19.0.11, executor 1, partition 1, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 2.0 in stage 55.0 (TID 232) (172.19.0.11, executor 1, partition 2, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Starting task 3.0 in stage 55.0 (TID 233) (172.19.0.10, executor 0, partition 3, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:26 INFO TaskSetManager: Finished task 9.0 in stage 53.0 (TID 229) in 31 ms on 172.19.0.10 (executor 0) (12/12)
+26/12/18 07:21:26 INFO TaskSchedulerImpl: Removed TaskSet 53.0, whose tasks have all completed, from pool 
+26/12/18 07:21:26 INFO DAGScheduler: ShuffleMapStage 53 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.278 s
+26/12/18 07:21:26 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:26 INFO DAGScheduler: running: Set(ShuffleMapStage 55)
+26/12/18 07:21:26 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:26 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on 172.19.0.11:33817 (size: 38.3 KiB, free: 729.2 MiB)
+26/12/18 07:21:26 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on 172.19.0.10:37107 (size: 38.3 KiB, free: 729.1 MiB)
+26/12/18 07:21:26 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 13 to 172.19.0.11:48168
+26/12/18 07:21:26 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 13 to 172.19.0.10:49906
+26/12/18 07:21:26 INFO ShufflePartitionsUtil: For shuffle(14), advisory target size: 67108864, actual target size 1582685, minimum partition size: 1048576
+26/12/18 07:21:26 INFO CodeGenerator: Code generated in 13.856828 ms
+26/12/18 07:21:26 INFO CodeGenerator: Code generated in 9.008373 ms
+26/12/18 07:21:27 INFO DAGScheduler: Registering RDD 131 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 16
+26/12/18 07:21:27 INFO DAGScheduler: Got map stage job 23 (parquet at NativeMethodAccessorImpl.java:0) with 4 output partitions
+26/12/18 07:21:27 INFO DAGScheduler: Final stage: ShuffleMapStage 57 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:27 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 56)
+26/12/18 07:21:27 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:27 INFO DAGScheduler: Submitting ShuffleMapStage 57 (MapPartitionsRDD[131] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:27 INFO MemoryStore: Block broadcast_25 stored as values in memory (estimated size 98.7 KiB, free 433.6 MiB)
+26/12/18 07:21:27 INFO MemoryStore: Block broadcast_25_piece0 stored as bytes in memory (estimated size 38.8 KiB, free 433.6 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on 1891d3023d50:35331 (size: 38.8 KiB, free: 434.2 MiB)
+26/12/18 07:21:27 INFO SparkContext: Created broadcast 25 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:27 INFO DAGScheduler: Submitting 4 missing tasks from ShuffleMapStage 57 (MapPartitionsRDD[131] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/12/18 07:21:27 INFO TaskSchedulerImpl: Adding task set 57.0 with 4 tasks resource profile 0
+26/12/18 07:21:27 INFO TaskSetManager: Starting task 0.0 in stage 57.0 (TID 234) (172.19.0.10, executor 0, partition 0, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:27 INFO TaskSetManager: Finished task 0.0 in stage 55.0 (TID 230) in 231 ms on 172.19.0.10 (executor 0) (1/4)
+26/12/18 07:21:27 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on 172.19.0.10:37107 (size: 38.8 KiB, free: 729.1 MiB)
+26/12/18 07:21:27 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 14 to 172.19.0.10:49906
+26/12/18 07:21:27 INFO TaskSetManager: Starting task 1.0 in stage 57.0 (TID 235) (172.19.0.11, executor 1, partition 1, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:27 INFO TaskSetManager: Finished task 2.0 in stage 55.0 (TID 232) in 266 ms on 172.19.0.11 (executor 1) (2/4)
+26/12/18 07:21:27 INFO TaskSetManager: Starting task 2.0 in stage 57.0 (TID 236) (172.19.0.10, executor 0, partition 2, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:27 INFO TaskSetManager: Finished task 3.0 in stage 55.0 (TID 233) in 278 ms on 172.19.0.10 (executor 0) (3/4)
+26/12/18 07:21:27 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on 172.19.0.11:33817 (size: 38.8 KiB, free: 729.1 MiB)
+26/12/18 07:21:27 INFO TaskSetManager: Starting task 3.0 in stage 57.0 (TID 237) (172.19.0.11, executor 1, partition 3, NODE_LOCAL, 8992 bytes) 
+26/12/18 07:21:27 INFO TaskSetManager: Finished task 1.0 in stage 55.0 (TID 231) in 286 ms on 172.19.0.11 (executor 1) (4/4)
+26/12/18 07:21:27 INFO TaskSchedulerImpl: Removed TaskSet 55.0, whose tasks have all completed, from pool 
+26/12/18 07:21:27 INFO DAGScheduler: ShuffleMapStage 55 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.299 s
+26/12/18 07:21:27 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:27 INFO DAGScheduler: running: Set(ShuffleMapStage 57)
+26/12/18 07:21:27 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:27 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:27 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 14 to 172.19.0.11:48168
+26/12/18 07:21:27 INFO TaskSetManager: Finished task 0.0 in stage 57.0 (TID 234) in 256 ms on 172.19.0.10 (executor 0) (1/4)
+26/12/18 07:21:27 INFO TaskSetManager: Finished task 2.0 in stage 57.0 (TID 236) in 242 ms on 172.19.0.10 (executor 0) (2/4)
+26/12/18 07:21:27 INFO TaskSetManager: Finished task 1.0 in stage 57.0 (TID 235) in 300 ms on 172.19.0.11 (executor 1) (3/4)
+26/12/18 07:21:27 INFO TaskSetManager: Finished task 3.0 in stage 57.0 (TID 237) in 279 ms on 172.19.0.11 (executor 1) (4/4)
+26/12/18 07:21:27 INFO TaskSchedulerImpl: Removed TaskSet 57.0, whose tasks have all completed, from pool 
+26/12/18 07:21:27 INFO DAGScheduler: ShuffleMapStage 57 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.458 s
+26/12/18 07:21:27 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:27 INFO DAGScheduler: running: Set()
+26/12/18 07:21:27 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:27 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:27 INFO ShufflePartitionsUtil: For shuffle(12), advisory target size: 67108864, actual target size 6330738, minimum partition size: 1048576
+26/12/18 07:21:27 INFO ShufflePartitionsUtil: For shuffle(15), advisory target size: 67108864, actual target size 5470608, minimum partition size: 1048576
+26/12/18 07:21:27 INFO ShufflePartitionsUtil: For shuffle(16), advisory target size: 67108864, actual target size 5503391, minimum partition size: 1048576
+26/12/18 07:21:27 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/18 07:21:27 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/18 07:21:27 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/18 07:21:27 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/18 07:21:27 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/18 07:21:27 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/18 07:21:27 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/12/18 07:21:27 INFO CodeGenerator: Code generated in 6.814359 ms
+26/12/18 07:21:27 INFO CodeGenerator: Code generated in 5.704641 ms
+26/12/18 07:21:27 INFO CodeGenerator: Code generated in 4.501636 ms
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_22_piece0 on 1891d3023d50:35331 in memory (size: 31.6 KiB, free: 434.2 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_22_piece0 on 172.19.0.10:37107 in memory (size: 31.6 KiB, free: 729.1 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_22_piece0 on 172.19.0.11:33817 in memory (size: 31.6 KiB, free: 729.1 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_25_piece0 on 1891d3023d50:35331 in memory (size: 38.8 KiB, free: 434.3 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_25_piece0 on 172.19.0.10:37107 in memory (size: 38.8 KiB, free: 729.1 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_25_piece0 on 172.19.0.11:33817 in memory (size: 38.8 KiB, free: 729.2 MiB)
+26/12/18 07:21:27 INFO CodeGenerator: Code generated in 10.535496 ms
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_23_piece0 on 1891d3023d50:35331 in memory (size: 31.6 KiB, free: 434.3 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_23_piece0 on 172.19.0.11:33817 in memory (size: 31.6 KiB, free: 729.2 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_23_piece0 on 172.19.0.10:37107 in memory (size: 31.6 KiB, free: 729.2 MiB)
+26/12/18 07:21:27 INFO CodeGenerator: Code generated in 7.969643 ms
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_24_piece0 on 1891d3023d50:35331 in memory (size: 38.3 KiB, free: 434.3 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_24_piece0 on 172.19.0.10:37107 in memory (size: 38.3 KiB, free: 729.2 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_24_piece0 on 172.19.0.11:33817 in memory (size: 38.3 KiB, free: 729.3 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_21_piece0 on 1891d3023d50:35331 in memory (size: 31.1 KiB, free: 434.4 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_21_piece0 on 172.19.0.11:33817 in memory (size: 31.1 KiB, free: 729.3 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Removed broadcast_21_piece0 on 172.19.0.10:37107 in memory (size: 31.1 KiB, free: 729.2 MiB)
+26/12/18 07:21:27 INFO CodeGenerator: Code generated in 6.810457 ms
+26/12/18 07:21:27 INFO CodeGenerator: Code generated in 6.058874 ms
+26/12/18 07:21:27 INFO CodeGenerator: Code generated in 4.235629 ms
+26/12/18 07:21:27 INFO CodeGenerator: Code generated in 5.598853 ms
+26/12/18 07:21:27 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:27 INFO DAGScheduler: Got job 24 (parquet at NativeMethodAccessorImpl.java:0) with 3 output partitions
+26/12/18 07:21:27 INFO DAGScheduler: Final stage: ResultStage 64 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:27 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 63, ShuffleMapStage 60, ShuffleMapStage 61)
+26/12/18 07:21:27 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:27 INFO DAGScheduler: Submitting ResultStage 64 (MapPartitionsRDD[153] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:27 INFO MemoryStore: Block broadcast_26 stored as values in memory (estimated size 381.0 KiB, free 433.8 MiB)
+26/12/18 07:21:27 INFO MemoryStore: Block broadcast_26_piece0 stored as bytes in memory (estimated size 135.1 KiB, free 433.7 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on 1891d3023d50:35331 (size: 135.1 KiB, free: 434.2 MiB)
+26/12/18 07:21:27 INFO SparkContext: Created broadcast 26 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:27 INFO DAGScheduler: Submitting 3 missing tasks from ResultStage 64 (MapPartitionsRDD[153] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2))
+26/12/18 07:21:27 INFO TaskSchedulerImpl: Adding task set 64.0 with 3 tasks resource profile 0
+26/12/18 07:21:27 INFO TaskSetManager: Starting task 0.0 in stage 64.0 (TID 238) (172.19.0.11, executor 1, partition 0, NODE_LOCAL, 9112 bytes) 
+26/12/18 07:21:27 INFO TaskSetManager: Starting task 1.0 in stage 64.0 (TID 239) (172.19.0.10, executor 0, partition 1, NODE_LOCAL, 9112 bytes) 
+26/12/18 07:21:27 INFO TaskSetManager: Starting task 2.0 in stage 64.0 (TID 240) (172.19.0.11, executor 1, partition 2, NODE_LOCAL, 9112 bytes) 
+26/12/18 07:21:27 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on 172.19.0.10:37107 (size: 135.1 KiB, free: 729.1 MiB)
+26/12/18 07:21:27 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on 172.19.0.11:33817 (size: 135.1 KiB, free: 729.2 MiB)
+26/12/18 07:21:27 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 15 to 172.19.0.10:49906
+26/12/18 07:21:27 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 12 to 172.19.0.11:48168
+26/12/18 07:21:27 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 16 to 172.19.0.11:48168
+26/12/18 07:21:28 INFO TaskSetManager: Finished task 0.0 in stage 64.0 (TID 238) in 1227 ms on 172.19.0.11 (executor 1) (1/3)
+26/12/18 07:21:29 INFO TaskSetManager: Finished task 2.0 in stage 64.0 (TID 240) in 1528 ms on 172.19.0.11 (executor 1) (2/3)
+26/12/18 07:21:29 INFO TaskSetManager: Finished task 1.0 in stage 64.0 (TID 239) in 2189 ms on 172.19.0.10 (executor 0) (3/3)
+26/12/18 07:21:29 INFO TaskSchedulerImpl: Removed TaskSet 64.0, whose tasks have all completed, from pool 
+26/12/18 07:21:29 INFO DAGScheduler: ResultStage 64 (parquet at NativeMethodAccessorImpl.java:0) finished in 2.204 s
+26/12/18 07:21:29 INFO DAGScheduler: Job 24 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:29 INFO TaskSchedulerImpl: Killing all running tasks in stage 64: Stage finished
+26/12/18 07:21:29 INFO DAGScheduler: Job 24 finished: parquet at NativeMethodAccessorImpl.java:0, took 2.208888 s
+26/12/18 07:21:29 INFO FileFormatWriter: Start to commit write Job affaa6bd-ed02-4be9-ae3f-0f13535c6192.
+26/12/18 07:21:30 INFO FileFormatWriter: Write Job affaa6bd-ed02-4be9-ae3f-0f13535c6192 committed. Elapsed time: 170 ms.
+26/12/18 07:21:30 INFO FileFormatWriter: Finished processing stats for write job affaa6bd-ed02-4be9-ae3f-0f13535c6192.
+{"run_id": "7d_e2_r3", "warmup": false, "app_id": "app-20261218072037-0052", "dates": ["2024-01-01", "2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05", "2024-01-06", "2024-01-07"], "executors_requested": 2, "executors_active": 2, "executor_cores": 2, "executor_memory": "1536m", "total_cores": 4, "host_info": {"physical_machines": 1, "cpu": "12th Gen Intel(R) Core(TM) i5-12450H (8C/12T)", "ram_gb": 15.73}, "input_rows": 50873091, "clean_rows": 285540, "trajectory_rows": 148, "event_rows": 1557, "spark_init_sec": 1.911, "steps_sec": {"count_input": 11.849, "read_filter_dedup": 21.944, "segment_events": 4.735, "write_parquet": 13.165}, "duration_sec": 51.723, "rows_per_sec": 983558.57, "output_path": "hdfs://namenode:9000/ais/processed/7d_e2"}
+26/12/18 07:21:30 INFO InMemoryFileIndex: It took 41 ms to list leaf files for 1 paths.
+26/12/18 07:21:30 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:30 INFO DAGScheduler: Got job 25 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/18 07:21:30 INFO DAGScheduler: Final stage: ResultStage 65 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:30 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:21:30 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:30 INFO DAGScheduler: Submitting ResultStage 65 (MapPartitionsRDD[155] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:30 INFO MemoryStore: Block broadcast_27 stored as values in memory (estimated size 104.0 KiB, free 433.6 MiB)
+26/12/18 07:21:30 INFO MemoryStore: Block broadcast_27_piece0 stored as bytes in memory (estimated size 37.4 KiB, free 433.5 MiB)
+26/12/18 07:21:30 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on 1891d3023d50:35331 (size: 37.4 KiB, free: 434.2 MiB)
+26/12/18 07:21:30 INFO SparkContext: Created broadcast 27 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:30 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 65 (MapPartitionsRDD[155] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:30 INFO TaskSchedulerImpl: Adding task set 65.0 with 1 tasks resource profile 0
+26/12/18 07:21:30 INFO TaskSetManager: Starting task 0.0 in stage 65.0 (TID 241) (172.19.0.10, executor 0, partition 0, PROCESS_LOCAL, 9238 bytes) 
+26/12/18 07:21:30 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on 172.19.0.10:37107 (size: 37.4 KiB, free: 729.1 MiB)
+26/12/18 07:21:30 INFO TaskSetManager: Finished task 0.0 in stage 65.0 (TID 241) in 54 ms on 172.19.0.10 (executor 0) (1/1)
+26/12/18 07:21:30 INFO TaskSchedulerImpl: Removed TaskSet 65.0, whose tasks have all completed, from pool 
+26/12/18 07:21:30 INFO DAGScheduler: ResultStage 65 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.062 s
+26/12/18 07:21:30 INFO DAGScheduler: Job 25 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:30 INFO TaskSchedulerImpl: Killing all running tasks in stage 65: Stage finished
+26/12/18 07:21:30 INFO DAGScheduler: Job 25 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.064427 s
+26/12/18 07:21:30 INFO DataSourceStrategy: Pruning directories with: 
+26/12/18 07:21:30 INFO FileSourceStrategy: Pushed Filters: 
+26/12/18 07:21:30 INFO FileSourceStrategy: Post-Scan Filters: 
+26/12/18 07:21:30 INFO CodeGenerator: Code generated in 10.715836 ms
+26/12/18 07:21:30 INFO MemoryStore: Block broadcast_28 stored as values in memory (estimated size 202.5 KiB, free 433.3 MiB)
+26/12/18 07:21:30 INFO MemoryStore: Block broadcast_28_piece0 stored as bytes in memory (estimated size 35.2 KiB, free 433.3 MiB)
+26/12/18 07:21:30 INFO BlockManagerInfo: Added broadcast_28_piece0 in memory on 1891d3023d50:35331 (size: 35.2 KiB, free: 434.2 MiB)
+26/12/18 07:21:30 INFO SparkContext: Created broadcast 28 from first at /workspace/src/processing/ais_etl.py:219
+26/12/18 07:21:30 INFO FileSourceScanExec: Planning scan with bin packing, max size: 90650331 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/18 07:21:30 INFO DAGScheduler: Registering RDD 159 (first at /workspace/src/processing/ais_etl.py:219) as input to shuffle 17
+26/12/18 07:21:30 INFO DAGScheduler: Got map stage job 26 (first at /workspace/src/processing/ais_etl.py:219) with 4 output partitions
+26/12/18 07:21:30 INFO DAGScheduler: Final stage: ShuffleMapStage 66 (first at /workspace/src/processing/ais_etl.py:219)
+26/12/18 07:21:30 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:21:30 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:30 INFO DAGScheduler: Submitting ShuffleMapStage 66 (MapPartitionsRDD[159] at first at /workspace/src/processing/ais_etl.py:219), which has no missing parents
+26/12/18 07:21:30 INFO MemoryStore: Block broadcast_29 stored as values in memory (estimated size 24.0 KiB, free 433.3 MiB)
+26/12/18 07:21:30 INFO MemoryStore: Block broadcast_29_piece0 stored as bytes in memory (estimated size 9.8 KiB, free 433.3 MiB)
+26/12/18 07:21:30 INFO BlockManagerInfo: Added broadcast_29_piece0 in memory on 1891d3023d50:35331 (size: 9.8 KiB, free: 434.2 MiB)
+26/12/18 07:21:30 INFO SparkContext: Created broadcast 29 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:30 INFO DAGScheduler: Submitting 4 missing tasks from ShuffleMapStage 66 (MapPartitionsRDD[159] at first at /workspace/src/processing/ais_etl.py:219) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/12/18 07:21:30 INFO TaskSchedulerImpl: Adding task set 66.0 with 4 tasks resource profile 0
+26/12/18 07:21:30 INFO TaskSetManager: Starting task 0.0 in stage 66.0 (TID 242) (172.19.0.10, executor 0, partition 0, ANY, 13708 bytes) 
+26/12/18 07:21:30 INFO TaskSetManager: Starting task 1.0 in stage 66.0 (TID 243) (172.19.0.11, executor 1, partition 1, ANY, 13708 bytes) 
+26/12/18 07:21:30 INFO TaskSetManager: Starting task 2.0 in stage 66.0 (TID 244) (172.19.0.10, executor 0, partition 2, ANY, 13708 bytes) 
+26/12/18 07:21:30 INFO TaskSetManager: Starting task 3.0 in stage 66.0 (TID 245) (172.19.0.11, executor 1, partition 3, ANY, 13666 bytes) 
+26/12/18 07:21:30 INFO BlockManagerInfo: Added broadcast_29_piece0 in memory on 172.19.0.10:37107 (size: 9.8 KiB, free: 729.1 MiB)
+26/12/18 07:21:30 INFO BlockManagerInfo: Added broadcast_29_piece0 in memory on 172.19.0.11:33817 (size: 9.8 KiB, free: 729.1 MiB)
+26/12/18 07:21:30 INFO BlockManagerInfo: Added broadcast_28_piece0 in memory on 172.19.0.10:37107 (size: 35.2 KiB, free: 729.0 MiB)
+26/12/18 07:21:30 INFO BlockManagerInfo: Added broadcast_28_piece0 in memory on 172.19.0.11:33817 (size: 35.2 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 0.0 in stage 66.0 (TID 242) in 690 ms on 172.19.0.10 (executor 0) (1/4)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 2.0 in stage 66.0 (TID 244) in 709 ms on 172.19.0.10 (executor 0) (2/4)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 3.0 in stage 66.0 (TID 245) in 749 ms on 172.19.0.11 (executor 1) (3/4)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 1.0 in stage 66.0 (TID 243) in 758 ms on 172.19.0.11 (executor 1) (4/4)
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Removed TaskSet 66.0, whose tasks have all completed, from pool 
+26/12/18 07:21:31 INFO DAGScheduler: ShuffleMapStage 66 (first at /workspace/src/processing/ais_etl.py:219) finished in 0.767 s
+26/12/18 07:21:31 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:31 INFO DAGScheduler: running: Set()
+26/12/18 07:21:31 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:31 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:31 INFO CodeGenerator: Code generated in 12.080237 ms
+26/12/18 07:21:31 INFO SparkContext: Starting job: first at /workspace/src/processing/ais_etl.py:219
+26/12/18 07:21:31 INFO DAGScheduler: Got job 27 (first at /workspace/src/processing/ais_etl.py:219) with 1 output partitions
+26/12/18 07:21:31 INFO DAGScheduler: Final stage: ResultStage 68 (first at /workspace/src/processing/ais_etl.py:219)
+26/12/18 07:21:31 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 67)
+26/12/18 07:21:31 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:31 INFO DAGScheduler: Submitting ResultStage 68 (MapPartitionsRDD[162] at first at /workspace/src/processing/ais_etl.py:219), which has no missing parents
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_30 stored as values in memory (estimated size 15.6 KiB, free 433.2 MiB)
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_30_piece0 stored as bytes in memory (estimated size 7.0 KiB, free 433.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_30_piece0 in memory on 1891d3023d50:35331 (size: 7.0 KiB, free: 434.1 MiB)
+26/12/18 07:21:31 INFO SparkContext: Created broadcast 30 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 68 (MapPartitionsRDD[162] at first at /workspace/src/processing/ais_etl.py:219) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Adding task set 68.0 with 1 tasks resource profile 0
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_29_piece0 on 1891d3023d50:35331 in memory (size: 9.8 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 0.0 in stage 68.0 (TID 246) (172.19.0.10, executor 0, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_29_piece0 on 172.19.0.11:33817 in memory (size: 9.8 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_29_piece0 on 172.19.0.10:37107 in memory (size: 9.8 KiB, free: 729.0 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_27_piece0 on 1891d3023d50:35331 in memory (size: 37.4 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_27_piece0 on 172.19.0.10:37107 in memory (size: 37.4 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_30_piece0 in memory on 172.19.0.10:37107 (size: 7.0 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 17 to 172.19.0.10:49906
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_26_piece0 on 1891d3023d50:35331 in memory (size: 135.1 KiB, free: 434.3 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_26_piece0 on 172.19.0.10:37107 in memory (size: 135.1 KiB, free: 729.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_26_piece0 on 172.19.0.11:33817 in memory (size: 135.1 KiB, free: 729.2 MiB)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 0.0 in stage 68.0 (TID 246) in 49 ms on 172.19.0.10 (executor 0) (1/1)
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Removed TaskSet 68.0, whose tasks have all completed, from pool 
+26/12/18 07:21:31 INFO DAGScheduler: ResultStage 68 (first at /workspace/src/processing/ais_etl.py:219) finished in 0.066 s
+26/12/18 07:21:31 INFO DAGScheduler: Job 27 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 68: Stage finished
+26/12/18 07:21:31 INFO DAGScheduler: Job 27 finished: first at /workspace/src/processing/ais_etl.py:219, took 0.069089 s
+26/12/18 07:21:31 INFO InMemoryFileIndex: It took 21 ms to list leaf files for 1 paths.
+26/12/18 07:21:31 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:31 INFO DAGScheduler: Got job 28 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/18 07:21:31 INFO DAGScheduler: Final stage: ResultStage 69 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:31 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:21:31 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:31 INFO DAGScheduler: Submitting ResultStage 69 (MapPartitionsRDD[164] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_31 stored as values in memory (estimated size 104.0 KiB, free 433.8 MiB)
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_31_piece0 stored as bytes in memory (estimated size 37.4 KiB, free 433.8 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_31_piece0 in memory on 1891d3023d50:35331 (size: 37.4 KiB, free: 434.3 MiB)
+26/12/18 07:21:31 INFO SparkContext: Created broadcast 31 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 69 (MapPartitionsRDD[164] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Adding task set 69.0 with 1 tasks resource profile 0
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 0.0 in stage 69.0 (TID 247) (172.19.0.10, executor 0, partition 0, PROCESS_LOCAL, 9241 bytes) 
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_31_piece0 in memory on 172.19.0.10:37107 (size: 37.4 KiB, free: 729.2 MiB)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 0.0 in stage 69.0 (TID 247) in 20 ms on 172.19.0.10 (executor 0) (1/1)
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Removed TaskSet 69.0, whose tasks have all completed, from pool 
+26/12/18 07:21:31 INFO DAGScheduler: ResultStage 69 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.029 s
+26/12/18 07:21:31 INFO DAGScheduler: Job 28 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 69: Stage finished
+26/12/18 07:21:31 INFO DAGScheduler: Job 28 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.030166 s
+26/12/18 07:21:31 INFO DataSourceStrategy: Pruning directories with: 
+26/12/18 07:21:31 INFO FileSourceStrategy: Pushed Filters: 
+26/12/18 07:21:31 INFO FileSourceStrategy: Post-Scan Filters: 
+26/12/18 07:21:31 INFO CodeGenerator: Code generated in 7.073392 ms
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_32 stored as values in memory (estimated size 202.5 KiB, free 433.6 MiB)
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_32_piece0 stored as bytes in memory (estimated size 35.2 KiB, free 433.5 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on 1891d3023d50:35331 (size: 35.2 KiB, free: 434.3 MiB)
+26/12/18 07:21:31 INFO SparkContext: Created broadcast 32 from first at /workspace/src/processing/ais_etl.py:219
+26/12/18 07:21:31 INFO FileSourceScanExec: Planning scan with bin packing, max size: 20993218 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/18 07:21:31 INFO DAGScheduler: Registering RDD 168 (first at /workspace/src/processing/ais_etl.py:219) as input to shuffle 18
+26/12/18 07:21:31 INFO DAGScheduler: Got map stage job 29 (first at /workspace/src/processing/ais_etl.py:219) with 4 output partitions
+26/12/18 07:21:31 INFO DAGScheduler: Final stage: ShuffleMapStage 70 (first at /workspace/src/processing/ais_etl.py:219)
+26/12/18 07:21:31 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:21:31 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:31 INFO DAGScheduler: Submitting ShuffleMapStage 70 (MapPartitionsRDD[168] at first at /workspace/src/processing/ais_etl.py:219), which has no missing parents
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_33 stored as values in memory (estimated size 23.5 KiB, free 433.5 MiB)
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_33_piece0 stored as bytes in memory (estimated size 9.6 KiB, free 433.5 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_33_piece0 in memory on 1891d3023d50:35331 (size: 9.6 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO SparkContext: Created broadcast 33 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:31 INFO DAGScheduler: Submitting 4 missing tasks from ShuffleMapStage 70 (MapPartitionsRDD[168] at first at /workspace/src/processing/ais_etl.py:219) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Adding task set 70.0 with 4 tasks resource profile 0
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 0.0 in stage 70.0 (TID 248) (172.19.0.11, executor 1, partition 0, ANY, 10550 bytes) 
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 1.0 in stage 70.0 (TID 249) (172.19.0.10, executor 0, partition 1, ANY, 10592 bytes) 
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 2.0 in stage 70.0 (TID 250) (172.19.0.11, executor 1, partition 2, ANY, 10571 bytes) 
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 3.0 in stage 70.0 (TID 251) (172.19.0.10, executor 0, partition 3, ANY, 10592 bytes) 
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_33_piece0 in memory on 172.19.0.11:33817 (size: 9.6 KiB, free: 729.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_33_piece0 in memory on 172.19.0.10:37107 (size: 9.6 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on 172.19.0.11:33817 (size: 35.2 KiB, free: 729.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on 172.19.0.10:37107 (size: 35.2 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 3.0 in stage 70.0 (TID 251) in 150 ms on 172.19.0.10 (executor 0) (1/4)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 0.0 in stage 70.0 (TID 248) in 151 ms on 172.19.0.11 (executor 1) (2/4)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 2.0 in stage 70.0 (TID 250) in 153 ms on 172.19.0.11 (executor 1) (3/4)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 1.0 in stage 70.0 (TID 249) in 159 ms on 172.19.0.10 (executor 0) (4/4)
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Removed TaskSet 70.0, whose tasks have all completed, from pool 
+26/12/18 07:21:31 INFO DAGScheduler: ShuffleMapStage 70 (first at /workspace/src/processing/ais_etl.py:219) finished in 0.164 s
+26/12/18 07:21:31 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:31 INFO DAGScheduler: running: Set()
+26/12/18 07:21:31 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:31 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:31 INFO SparkContext: Starting job: first at /workspace/src/processing/ais_etl.py:219
+26/12/18 07:21:31 INFO DAGScheduler: Got job 30 (first at /workspace/src/processing/ais_etl.py:219) with 1 output partitions
+26/12/18 07:21:31 INFO DAGScheduler: Final stage: ResultStage 72 (first at /workspace/src/processing/ais_etl.py:219)
+26/12/18 07:21:31 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 71)
+26/12/18 07:21:31 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:31 INFO DAGScheduler: Submitting ResultStage 72 (MapPartitionsRDD[171] at first at /workspace/src/processing/ais_etl.py:219), which has no missing parents
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_34 stored as values in memory (estimated size 15.6 KiB, free 433.5 MiB)
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_34_piece0 stored as bytes in memory (estimated size 7.0 KiB, free 433.5 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_34_piece0 in memory on 1891d3023d50:35331 (size: 7.0 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO SparkContext: Created broadcast 34 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 72 (MapPartitionsRDD[171] at first at /workspace/src/processing/ais_etl.py:219) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Adding task set 72.0 with 1 tasks resource profile 0
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 0.0 in stage 72.0 (TID 252) (172.19.0.11, executor 1, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_34_piece0 in memory on 172.19.0.11:33817 (size: 7.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:31 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 18 to 172.19.0.11:48168
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 0.0 in stage 72.0 (TID 252) in 25 ms on 172.19.0.11 (executor 1) (1/1)
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Removed TaskSet 72.0, whose tasks have all completed, from pool 
+26/12/18 07:21:31 INFO DAGScheduler: ResultStage 72 (first at /workspace/src/processing/ais_etl.py:219) finished in 0.031 s
+26/12/18 07:21:31 INFO DAGScheduler: Job 30 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 72: Stage finished
+26/12/18 07:21:31 INFO DAGScheduler: Job 30 finished: first at /workspace/src/processing/ais_etl.py:219, took 0.033392 s
+26/12/18 07:21:31 INFO InMemoryFileIndex: It took 21 ms to list leaf files for 1 paths.
+26/12/18 07:21:31 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:31 INFO DAGScheduler: Got job 31 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/18 07:21:31 INFO DAGScheduler: Final stage: ResultStage 73 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:31 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:21:31 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:31 INFO DAGScheduler: Submitting ResultStage 73 (MapPartitionsRDD[173] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_35 stored as values in memory (estimated size 104.0 KiB, free 433.4 MiB)
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_35_piece0 stored as bytes in memory (estimated size 37.4 KiB, free 433.4 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_35_piece0 in memory on 1891d3023d50:35331 (size: 37.4 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_33_piece0 on 1891d3023d50:35331 in memory (size: 9.6 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO SparkContext: Created broadcast 35 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 73 (MapPartitionsRDD[173] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Adding task set 73.0 with 1 tasks resource profile 0
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_33_piece0 on 172.19.0.11:33817 in memory (size: 9.6 KiB, free: 729.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_33_piece0 on 172.19.0.10:37107 in memory (size: 9.6 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 0.0 in stage 73.0 (TID 253) (172.19.0.10, executor 0, partition 0, PROCESS_LOCAL, 9235 bytes) 
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_34_piece0 on 1891d3023d50:35331 in memory (size: 7.0 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_34_piece0 on 172.19.0.11:33817 in memory (size: 7.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_30_piece0 on 1891d3023d50:35331 in memory (size: 7.0 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_30_piece0 on 172.19.0.10:37107 in memory (size: 7.0 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_35_piece0 in memory on 172.19.0.10:37107 (size: 37.4 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_31_piece0 on 1891d3023d50:35331 in memory (size: 37.4 KiB, free: 434.3 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Removed broadcast_31_piece0 on 172.19.0.10:37107 in memory (size: 37.4 KiB, free: 729.1 MiB)
+26/12/18 07:21:31 INFO TaskSetManager: Finished task 0.0 in stage 73.0 (TID 253) in 25 ms on 172.19.0.10 (executor 0) (1/1)
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Removed TaskSet 73.0, whose tasks have all completed, from pool 
+26/12/18 07:21:31 INFO DAGScheduler: ResultStage 73 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.038 s
+26/12/18 07:21:31 INFO DAGScheduler: Job 31 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 73: Stage finished
+26/12/18 07:21:31 INFO DAGScheduler: Job 31 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.040525 s
+26/12/18 07:21:31 INFO DataSourceStrategy: Pruning directories with: 
+26/12/18 07:21:31 INFO FileSourceStrategy: Pushed Filters: 
+26/12/18 07:21:31 INFO FileSourceStrategy: Post-Scan Filters: 
+26/12/18 07:21:31 INFO CodeGenerator: Code generated in 8.188866 ms
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_36 stored as values in memory (estimated size 202.6 KiB, free 433.4 MiB)
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_36_piece0 stored as bytes in memory (estimated size 35.3 KiB, free 433.3 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_36_piece0 in memory on 1891d3023d50:35331 (size: 35.3 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO SparkContext: Created broadcast 36 from first at /workspace/src/processing/ais_etl.py:219
+26/12/18 07:21:31 INFO FileSourceScanExec: Planning scan with bin packing, max size: 22052923 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/18 07:21:31 INFO DAGScheduler: Registering RDD 177 (first at /workspace/src/processing/ais_etl.py:219) as input to shuffle 19
+26/12/18 07:21:31 INFO DAGScheduler: Got map stage job 32 (first at /workspace/src/processing/ais_etl.py:219) with 4 output partitions
+26/12/18 07:21:31 INFO DAGScheduler: Final stage: ShuffleMapStage 74 (first at /workspace/src/processing/ais_etl.py:219)
+26/12/18 07:21:31 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:21:31 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:31 INFO DAGScheduler: Submitting ShuffleMapStage 74 (MapPartitionsRDD[177] at first at /workspace/src/processing/ais_etl.py:219), which has no missing parents
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_37 stored as values in memory (estimated size 24.6 KiB, free 433.3 MiB)
+26/12/18 07:21:31 INFO MemoryStore: Block broadcast_37_piece0 stored as bytes in memory (estimated size 9.8 KiB, free 433.3 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_37_piece0 in memory on 1891d3023d50:35331 (size: 9.8 KiB, free: 434.2 MiB)
+26/12/18 07:21:31 INFO SparkContext: Created broadcast 37 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:31 INFO DAGScheduler: Submitting 4 missing tasks from ShuffleMapStage 74 (MapPartitionsRDD[177] at first at /workspace/src/processing/ais_etl.py:219) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/12/18 07:21:31 INFO TaskSchedulerImpl: Adding task set 74.0 with 4 tasks resource profile 0
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 0.0 in stage 74.0 (TID 254) (172.19.0.10, executor 0, partition 0, ANY, 10735 bytes) 
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 1.0 in stage 74.0 (TID 255) (172.19.0.11, executor 1, partition 1, ANY, 10756 bytes) 
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 2.0 in stage 74.0 (TID 256) (172.19.0.10, executor 0, partition 2, ANY, 10756 bytes) 
+26/12/18 07:21:31 INFO TaskSetManager: Starting task 3.0 in stage 74.0 (TID 257) (172.19.0.11, executor 1, partition 3, ANY, 10132 bytes) 
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_37_piece0 in memory on 172.19.0.11:33817 (size: 9.8 KiB, free: 729.2 MiB)
+26/12/18 07:21:31 INFO BlockManagerInfo: Added broadcast_37_piece0 in memory on 172.19.0.10:37107 (size: 9.8 KiB, free: 729.1 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_36_piece0 in memory on 172.19.0.11:33817 (size: 35.3 KiB, free: 729.2 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_36_piece0 in memory on 172.19.0.10:37107 (size: 35.3 KiB, free: 729.1 MiB)
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 3.0 in stage 74.0 (TID 257) in 102 ms on 172.19.0.11 (executor 1) (1/4)
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 2.0 in stage 74.0 (TID 256) in 162 ms on 172.19.0.10 (executor 0) (2/4)
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 1.0 in stage 74.0 (TID 255) in 163 ms on 172.19.0.11 (executor 1) (3/4)
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 0.0 in stage 74.0 (TID 254) in 165 ms on 172.19.0.10 (executor 0) (4/4)
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Removed TaskSet 74.0, whose tasks have all completed, from pool 
+26/12/18 07:21:32 INFO DAGScheduler: ShuffleMapStage 74 (first at /workspace/src/processing/ais_etl.py:219) finished in 0.170 s
+26/12/18 07:21:32 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:32 INFO DAGScheduler: running: Set()
+26/12/18 07:21:32 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:32 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:32 INFO SparkContext: Starting job: first at /workspace/src/processing/ais_etl.py:219
+26/12/18 07:21:32 INFO DAGScheduler: Got job 33 (first at /workspace/src/processing/ais_etl.py:219) with 1 output partitions
+26/12/18 07:21:32 INFO DAGScheduler: Final stage: ResultStage 76 (first at /workspace/src/processing/ais_etl.py:219)
+26/12/18 07:21:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 75)
+26/12/18 07:21:32 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:32 INFO DAGScheduler: Submitting ResultStage 76 (MapPartitionsRDD[180] at first at /workspace/src/processing/ais_etl.py:219), which has no missing parents
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_38 stored as values in memory (estimated size 15.6 KiB, free 433.3 MiB)
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_38_piece0 stored as bytes in memory (estimated size 7.0 KiB, free 433.3 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_38_piece0 in memory on 1891d3023d50:35331 (size: 7.0 KiB, free: 434.2 MiB)
+26/12/18 07:21:32 INFO SparkContext: Created broadcast 38 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 76 (MapPartitionsRDD[180] at first at /workspace/src/processing/ais_etl.py:219) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Adding task set 76.0 with 1 tasks resource profile 0
+26/12/18 07:21:32 INFO TaskSetManager: Starting task 0.0 in stage 76.0 (TID 258) (172.19.0.11, executor 1, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_38_piece0 in memory on 172.19.0.11:33817 (size: 7.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:32 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 19 to 172.19.0.11:48168
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 0.0 in stage 76.0 (TID 258) in 18 ms on 172.19.0.11 (executor 1) (1/1)
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Removed TaskSet 76.0, whose tasks have all completed, from pool 
+26/12/18 07:21:32 INFO DAGScheduler: ResultStage 76 (first at /workspace/src/processing/ais_etl.py:219) finished in 0.022 s
+26/12/18 07:21:32 INFO DAGScheduler: Job 33 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 76: Stage finished
+26/12/18 07:21:32 INFO DAGScheduler: Job 33 finished: first at /workspace/src/processing/ais_etl.py:219, took 0.024461 s
+26/12/18 07:21:32 INFO InMemoryFileIndex: It took 18 ms to list leaf files for 1 paths.
+26/12/18 07:21:32 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/12/18 07:21:32 INFO DAGScheduler: Got job 34 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/18 07:21:32 INFO DAGScheduler: Final stage: ResultStage 77 (parquet at NativeMethodAccessorImpl.java:0)
+26/12/18 07:21:32 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:21:32 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:32 INFO DAGScheduler: Submitting ResultStage 77 (MapPartitionsRDD[182] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_39 stored as values in memory (estimated size 104.0 KiB, free 433.2 MiB)
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_39_piece0 stored as bytes in memory (estimated size 37.4 KiB, free 433.1 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_39_piece0 in memory on 1891d3023d50:35331 (size: 37.4 KiB, free: 434.2 MiB)
+26/12/18 07:21:32 INFO SparkContext: Created broadcast 39 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 77 (MapPartitionsRDD[182] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Adding task set 77.0 with 1 tasks resource profile 0
+26/12/18 07:21:32 INFO TaskSetManager: Starting task 0.0 in stage 77.0 (TID 259) (172.19.0.10, executor 0, partition 0, PROCESS_LOCAL, 9235 bytes) 
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_39_piece0 in memory on 172.19.0.10:37107 (size: 37.4 KiB, free: 729.0 MiB)
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 0.0 in stage 77.0 (TID 259) in 19 ms on 172.19.0.10 (executor 0) (1/1)
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Removed TaskSet 77.0, whose tasks have all completed, from pool 
+26/12/18 07:21:32 INFO DAGScheduler: ResultStage 77 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.026 s
+26/12/18 07:21:32 INFO DAGScheduler: Job 34 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 77: Stage finished
+26/12/18 07:21:32 INFO DAGScheduler: Job 34 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.027697 s
+26/12/18 07:21:32 INFO DataSourceStrategy: Pruning directories with: 
+26/12/18 07:21:32 INFO FileSourceStrategy: Pushed Filters: 
+26/12/18 07:21:32 INFO FileSourceStrategy: Post-Scan Filters: 
+26/12/18 07:21:32 INFO CodeGenerator: Code generated in 10.776906 ms
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_40 stored as values in memory (estimated size 202.1 KiB, free 432.9 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Removed broadcast_39_piece0 on 1891d3023d50:35331 in memory (size: 37.4 KiB, free: 434.2 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Removed broadcast_39_piece0 on 172.19.0.10:37107 in memory (size: 37.4 KiB, free: 729.1 MiB)
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_40_piece0 stored as bytes in memory (estimated size 35.1 KiB, free 433.0 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_40_piece0 in memory on 1891d3023d50:35331 (size: 35.1 KiB, free: 434.2 MiB)
+26/12/18 07:21:32 INFO SparkContext: Created broadcast 40 from collect at /workspace/src/processing/ais_etl.py:221
+26/12/18 07:21:32 INFO FileSourceScanExec: Planning scan with bin packing, max size: 22052923 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/18 07:21:32 INFO BlockManagerInfo: Removed broadcast_35_piece0 on 1891d3023d50:35331 in memory (size: 37.4 KiB, free: 434.2 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Removed broadcast_35_piece0 on 172.19.0.10:37107 in memory (size: 37.4 KiB, free: 729.1 MiB)
+26/12/18 07:21:32 INFO DAGScheduler: Registering RDD 186 (collect at /workspace/src/processing/ais_etl.py:221) as input to shuffle 20
+26/12/18 07:21:32 INFO DAGScheduler: Got map stage job 35 (collect at /workspace/src/processing/ais_etl.py:221) with 4 output partitions
+26/12/18 07:21:32 INFO DAGScheduler: Final stage: ShuffleMapStage 78 (collect at /workspace/src/processing/ais_etl.py:221)
+26/12/18 07:21:32 INFO DAGScheduler: Parents of final stage: List()
+26/12/18 07:21:32 INFO BlockManagerInfo: Removed broadcast_38_piece0 on 1891d3023d50:35331 in memory (size: 7.0 KiB, free: 434.2 MiB)
+26/12/18 07:21:32 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:32 INFO DAGScheduler: Submitting ShuffleMapStage 78 (MapPartitionsRDD[186] at collect at /workspace/src/processing/ais_etl.py:221), which has no missing parents
+26/12/18 07:21:32 INFO BlockManagerInfo: Removed broadcast_38_piece0 on 172.19.0.11:33817 in memory (size: 7.0 KiB, free: 729.2 MiB)
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_41 stored as values in memory (estimated size 40.0 KiB, free 433.2 MiB)
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_41_piece0 stored as bytes in memory (estimated size 17.9 KiB, free 433.2 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_41_piece0 in memory on 1891d3023d50:35331 (size: 17.9 KiB, free: 434.2 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Removed broadcast_37_piece0 on 1891d3023d50:35331 in memory (size: 9.8 KiB, free: 434.2 MiB)
+26/12/18 07:21:32 INFO SparkContext: Created broadcast 41 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:32 INFO BlockManagerInfo: Removed broadcast_37_piece0 on 172.19.0.10:37107 in memory (size: 9.8 KiB, free: 729.1 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Removed broadcast_37_piece0 on 172.19.0.11:33817 in memory (size: 9.8 KiB, free: 729.2 MiB)
+26/12/18 07:21:32 INFO DAGScheduler: Submitting 4 missing tasks from ShuffleMapStage 78 (MapPartitionsRDD[186] at collect at /workspace/src/processing/ais_etl.py:221) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Adding task set 78.0 with 4 tasks resource profile 0
+26/12/18 07:21:32 INFO TaskSetManager: Starting task 0.0 in stage 78.0 (TID 260) (172.19.0.11, executor 1, partition 0, ANY, 10735 bytes) 
+26/12/18 07:21:32 INFO TaskSetManager: Starting task 1.0 in stage 78.0 (TID 261) (172.19.0.10, executor 0, partition 1, ANY, 10756 bytes) 
+26/12/18 07:21:32 INFO TaskSetManager: Starting task 2.0 in stage 78.0 (TID 262) (172.19.0.11, executor 1, partition 2, ANY, 10756 bytes) 
+26/12/18 07:21:32 INFO TaskSetManager: Starting task 3.0 in stage 78.0 (TID 263) (172.19.0.10, executor 0, partition 3, ANY, 10132 bytes) 
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_41_piece0 in memory on 172.19.0.11:33817 (size: 17.9 KiB, free: 729.2 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_41_piece0 in memory on 172.19.0.10:37107 (size: 17.9 KiB, free: 729.1 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_40_piece0 in memory on 172.19.0.10:37107 (size: 35.1 KiB, free: 729.1 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_40_piece0 in memory on 172.19.0.11:33817 (size: 35.1 KiB, free: 729.1 MiB)
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 3.0 in stage 78.0 (TID 263) in 119 ms on 172.19.0.10 (executor 0) (1/4)
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 1.0 in stage 78.0 (TID 261) in 174 ms on 172.19.0.10 (executor 0) (2/4)
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 0.0 in stage 78.0 (TID 260) in 176 ms on 172.19.0.11 (executor 1) (3/4)
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 2.0 in stage 78.0 (TID 262) in 176 ms on 172.19.0.11 (executor 1) (4/4)
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Removed TaskSet 78.0, whose tasks have all completed, from pool 
+26/12/18 07:21:32 INFO DAGScheduler: ShuffleMapStage 78 (collect at /workspace/src/processing/ais_etl.py:221) finished in 0.183 s
+26/12/18 07:21:32 INFO DAGScheduler: looking for newly runnable stages
+26/12/18 07:21:32 INFO DAGScheduler: running: Set()
+26/12/18 07:21:32 INFO DAGScheduler: waiting: Set()
+26/12/18 07:21:32 INFO DAGScheduler: failed: Set()
+26/12/18 07:21:32 INFO ShufflePartitionsUtil: For shuffle(20), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/18 07:21:32 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/12/18 07:21:32 INFO CodeGenerator: Code generated in 5.540359 ms
+26/12/18 07:21:32 INFO SparkContext: Starting job: collect at /workspace/src/processing/ais_etl.py:221
+26/12/18 07:21:32 INFO DAGScheduler: Got job 36 (collect at /workspace/src/processing/ais_etl.py:221) with 1 output partitions
+26/12/18 07:21:32 INFO DAGScheduler: Final stage: ResultStage 80 (collect at /workspace/src/processing/ais_etl.py:221)
+26/12/18 07:21:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 79)
+26/12/18 07:21:32 INFO DAGScheduler: Missing parents: List()
+26/12/18 07:21:32 INFO DAGScheduler: Submitting ResultStage 80 (MapPartitionsRDD[189] at collect at /workspace/src/processing/ais_etl.py:221), which has no missing parents
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_42 stored as values in memory (estimated size 38.9 KiB, free 433.1 MiB)
+26/12/18 07:21:32 INFO MemoryStore: Block broadcast_42_piece0 stored as bytes in memory (estimated size 18.2 KiB, free 433.1 MiB)
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_42_piece0 in memory on 1891d3023d50:35331 (size: 18.2 KiB, free: 434.2 MiB)
+26/12/18 07:21:32 INFO SparkContext: Created broadcast 42 from broadcast at DAGScheduler.scala:1611
+26/12/18 07:21:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 80 (MapPartitionsRDD[189] at collect at /workspace/src/processing/ais_etl.py:221) (first 15 tasks are for partitions Vector(0))
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Adding task set 80.0 with 1 tasks resource profile 0
+26/12/18 07:21:32 INFO TaskSetManager: Starting task 0.0 in stage 80.0 (TID 264) (172.19.0.10, executor 0, partition 0, NODE_LOCAL, 9003 bytes) 
+26/12/18 07:21:32 INFO BlockManagerInfo: Added broadcast_42_piece0 in memory on 172.19.0.10:37107 (size: 18.2 KiB, free: 729.1 MiB)
+26/12/18 07:21:32 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 20 to 172.19.0.10:49906
+26/12/18 07:21:32 INFO TaskSetManager: Finished task 0.0 in stage 80.0 (TID 264) in 27 ms on 172.19.0.10 (executor 0) (1/1)
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Removed TaskSet 80.0, whose tasks have all completed, from pool 
+26/12/18 07:21:32 INFO DAGScheduler: ResultStage 80 (collect at /workspace/src/processing/ais_etl.py:221) finished in 0.032 s
+26/12/18 07:21:32 INFO DAGScheduler: Job 36 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/18 07:21:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 80: Stage finished
+26/12/18 07:21:32 INFO DAGScheduler: Job 36 finished: collect at /workspace/src/processing/ais_etl.py:221, took 0.034325 s
+26/12/18 07:21:32 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/18 07:21:32 INFO SparkUI: Stopped Spark web UI at http://1891d3023d50:4040
+26/12/18 07:21:32 INFO StandaloneSchedulerBackend: Shutting down all executors
+26/12/18 07:21:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+26/12/18 07:21:32 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/18 07:21:32 INFO MemoryStore: MemoryStore cleared
+26/12/18 07:21:32 INFO BlockManager: BlockManager stopped
+26/12/18 07:21:32 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/18 07:21:32 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/18 07:21:32 INFO SparkContext: Successfully stopped SparkContext
+26/12/18 07:21:33 INFO ShutdownHookManager: Shutdown hook called
+26/12/18 07:21:33 INFO ShutdownHookManager: Deleting directory /tmp/spark-d0931588-3df7-41e0-ae90-33b90ddd318a
+26/12/18 07:21:33 INFO ShutdownHookManager: Deleting directory /tmp/spark-1b34986e-028a-45d3-8061-f3199bbd378d
+26/12/18 07:21:33 INFO ShutdownHookManager: Deleting directory /tmp/spark-1b34986e-028a-45d3-8061-f3199bbd378d/pyspark-e3ac5938-bc64-4275-a026-78de64b6c777

@@ -21,6 +21,7 @@ spark-warehouse/
 metastore_db/
 derby.log
 *.log
+!data/simulation/runs/*/stdout.log
 
 # OS & IDE
 .DS_Store

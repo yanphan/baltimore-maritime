@@ -107,6 +107,7 @@ services:
       - ../src:/workspace/src
       - ../configs:/workspace/configs
       - ../data:/workspace/data
+      - ../tests:/workspace/tests
     environment:
       - PYTHONPATH=/workspace
     networks:
@@ -153,6 +154,7 @@ services:
       - ../src:/workspace/src
       - ../configs:/workspace/configs
       - ../data:/workspace/data
+      - ../docs/figures:/workspace/docs/figures:ro
     networks:
       - ais_net
 

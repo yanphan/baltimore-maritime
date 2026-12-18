@@ -1,0 +1,30 @@
+{
+    "run_id":  "31d_nosql_cassandra_r3",
+    "engine":  "cassandra",
+    "subset":  "31d",
+    "variant":  "nosql",
+    "warmup":  false,
+    "repeat":  3,
+    "seq_in_batch":  15,
+    "git_commit":  "fa9e619e7e68919763f542c8b5beb17ff6f6b845",
+    "git_dirty":  false,
+    "config_sha256":  "4af6ee0a0cfbf03feeeff63ef73d2444042764a185c7ab1b921072585e2eba57",
+    "images":  [
+                   "apache/hadoop:3.4.2",
+                   "apache/spark:3.5.8-scala2.12-java17-python3-ubuntu",
+                   "mongo:7.0.37",
+                   "cassandra:4.1.12",
+                   "docker-app ",
+                   "sha256:4a72c711e05e20f1881e8f28309f17758b3a558d3a433c6ac3e32d24e6eb6faf"
+               ],
+    "vm":  {
+               "mem_bytes":  8183877632,
+               "cpus":  12,
+               "swap_kb":  2097152,
+               "kernel":  "6.18.58.1-microsoft-standard-WSL2"
+           },
+    "command":  "(docker run --rm --name ais_nosql_client --network docker_ais_net -v \"D:\\Code\\Projects\\School\\baltimore-maritime-bigdata\\src:/workspace/src\" -v \"D:\\Code\\Projects\\School\\baltimore-maritime-bigdata\\configs:/workspace/configs\" -v \"D:\\Code\\Projects\\School\\baltimore-maritime-bigdata\\data:/workspace/data\" -v ais_duckdb_work:/work docker-app python -m src.modeling.nosql_benchmark load --engine cassandra --run-dir data/simulation/runs/31d_nosql_cassandra_r3 \u0026\u0026 docker exec ais_cassandra nodetool flush ais_bench \u0026\u0026 docker exec ais_cassandra nodetool clearsnapshot --all ais_bench \u0026\u0026 docker exec ais_cassandra nodetool tablestats -F json ais_bench \u003e data\\simulation\\runs\\31d_nosql_cassandra_r3\\tablestats.json \u0026\u0026 docker run --rm --name ais_nosql_client --network docker_ais_net -v \"D:\\Code\\Projects\\School\\baltimore-maritime-bigdata\\src:/workspace/src\" -v \"D:\\Code\\Projects\\School\\baltimore-maritime-bigdata\\configs:/workspace/configs\" -v \"D:\\Code\\Projects\\School\\baltimore-maritime-bigdata\\data:/workspace/data\" -v ais_duckdb_work:/work docker-app python -m src.modeling.nosql_benchmark query --engine cassandra --run-dir data/simulation/runs/31d_nosql_cassandra_r3)",
+    "started_at":  "2026-12-18T10:23:53.9322658Z",
+    "ended_at":  "2026-12-18T10:26:26.3389807Z",
+    "exit_code":  0
+}

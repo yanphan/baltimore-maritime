@@ -1,0 +1,38 @@
+{
+  "run_id": "7d_e1_r2",
+  "warmup": false,
+  "app_id": "app-20261218071707-0049",
+  "dates": [
+    "2024-01-01",
+    "2024-01-02",
+    "2024-01-03",
+    "2024-01-04",
+    "2024-01-05",
+    "2024-01-06",
+    "2024-01-07"
+  ],
+  "executors_requested": 1,
+  "executors_active": 1,
+  "executor_cores": 2,
+  "executor_memory": "1536m",
+  "total_cores": 2,
+  "host_info": {
+    "physical_machines": 1,
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H (8C/12T)",
+    "ram_gb": 15.73
+  },
+  "input_rows": 50873091,
+  "clean_rows": 285540,
+  "trajectory_rows": 148,
+  "event_rows": 1557,
+  "spark_init_sec": 1.886,
+  "steps_sec": {
+    "count_input": 11.189,
+    "read_filter_dedup": 28.706,
+    "segment_events": 4.68,
+    "write_parquet": 19.517
+  },
+  "duration_sec": 64.094,
+  "rows_per_sec": 793727.75,
+  "output_path": "hdfs://namenode:9000/ais/processed/7d_e1"
+}

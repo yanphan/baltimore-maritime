@@ -1,257 +1,173 @@
-"""Load exported Parquet into MongoDB and Cassandra using deterministic IDs and benchmark queries."""
+"""Load the cleaned AIS Parquet into MongoDB or Cassandra and time the shared queries; DuckDB reads the Parquet directly.
+
+Phases: workload (write the query list), load (fresh database, then timed writes), query (after Cassandra was flushed).
+"""
 
 import argparse
+import glob
 import hashlib
 import json
 import os
-import statistics
 import time
-import pyarrow.parquet as pq
+from typing import Iterator
+
+import duckdb
+import pyarrow.dataset as ds
 from cassandra.cluster import Cluster
 from cassandra.concurrent import execute_concurrent_with_args
 from pymongo import ASCENDING, MongoClient, ReplaceOne
 
+from src.modeling.query_workload import run_workload, sample_workload, write_json
 
-def stable_point_id(mmsi: str, base_date_time: str) -> str:
-    return hashlib.sha1(f"{mmsi}|{base_date_time}".encode("utf-8")).hexdigest()
-
-
-def stable_event_id(mmsi: str, segment_id: str, event_type: str, event_time: str, zone_id: str) -> str:
-    return hashlib.sha1(f"{mmsi}|{segment_id}|{event_type}|{event_time}|{zone_id}".encode("utf-8")).hexdigest()
-
-
-def _percentile(values: list[float], p: float) -> float:
-    if not values:
-        return 0.0
-    s = sorted(values)
-    idx = min(len(s) - 1, max(0, int(round((p / 100.0) * (len(s) - 1)))))
-    return s[idx]
+BENCH_DB = "ais_bench"  # dropped before every load; the older ais_baltimore data is left alone
+POINT_COLS = ["mmsi", "event_date", "base_date_time", "latitude", "longitude", "sog", "zone_id"]
+EVENT_COLS = ["zone_id", "event_date", "event_time", "mmsi", "segment_id", "event_type"]
+POINT_KEY = ["mmsi", "base_date_time"]
+EVENT_KEY = ["mmsi", "segment_id", "event_type", "event_time", "zone_id"]
 
 
-def _hash_pairs(pairs: list[tuple]) -> str:
-    h = hashlib.sha1()
-    for p in pairs:
-        h.update(("|".join(str(x) for x in p) + "\n").encode("utf-8"))
-    return h.hexdigest()
+def stable_id(*parts: str) -> str:
+    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
 
 
-def prepare_records(parquet_dir: str) -> tuple[list[dict], list[dict], float]:
-    t0 = time.perf_counter()
-    clean_df = pq.read_table(os.path.join(parquet_dir, "ais_clean")).to_pandas()
-    events_df = pq.read_table(os.path.join(parquet_dir, "events")).to_pandas()
-
-    points = []
-    for row in clean_df[["mmsi", "base_date_time", "event_date", "latitude", "longitude", "sog", "zone_id"]].to_dict("records"):
-        row["_id"] = stable_point_id(str(row["mmsi"]), str(row["base_date_time"]))
-        row["mmsi"] = str(row["mmsi"])
-        row["event_date"] = str(row["event_date"])
-        points.append(row)
-
-    events = []
-    for row in events_df[["mmsi", "segment_id", "event_type", "zone_id", "event_time", "event_date", "latitude", "longitude", "sog"]].to_dict("records"):
-        row["event_time"] = str(row["event_time"])
-        row["event_date"] = str(row["event_date"])
-        row["mmsi"] = str(row["mmsi"])
-        row["_id"] = stable_event_id(row["mmsi"], str(row["segment_id"]), str(row["event_type"]), row["event_time"], str(row["zone_id"]))
-        events.append(row)
-
-    return points, events, round(time.perf_counter() - t0, 3)
+def batches(parquet_dir: str, table: str, cols: list[str], key: list[str], size: int = 5000) -> Iterator[list[dict]]:
+    data = ds.dataset(os.path.join(parquet_dir, table), partitioning=ds.partitioning(flavor="hive"))
+    for batch in data.to_batches(columns=cols, batch_size=size):
+        rows = batch.to_pylist()
+        for r in rows:
+            if "event_time" in r:
+                r["event_time"] = str(r["event_time"])
+            r["_id"] = stable_id(*(str(r[k]) for k in key))
+        if rows:
+            yield rows
 
 
-def benchmark_mongodb(cfg: dict, points: list[dict], events: list[dict], workload: dict) -> dict:
-    ncfg = cfg["nosql"]
-    client = MongoClient(ncfg["mongo_uri"])
-    db = client[ncfg["mongo_db"]]
-
-    t0 = time.perf_counter()
-    db.ais_clean.create_index([("mmsi", ASCENDING), ("event_date", ASCENDING), ("base_date_time", ASCENDING)])
+def load_mongodb(cfg: dict, parquet_dir: str) -> dict:
+    client = MongoClient(cfg["mongo_uri"])
+    client.drop_database(BENCH_DB)
+    db = client[BENCH_DB]
+    db.points.create_index([("mmsi", ASCENDING), ("event_date", ASCENDING), ("base_date_time", ASCENDING)])
     db.events.create_index([("zone_id", ASCENDING), ("event_date", ASCENDING), ("event_time", ASCENDING)])
-
-    batch_size = 5000
-    for i in range(0, len(points), batch_size):
-        ops = [ReplaceOne({"_id": d["_id"]}, d, upsert=True) for d in points[i : i + batch_size]]
-        if ops:
-            db.ais_clean.bulk_write(ops, ordered=False)
-    for i in range(0, len(events), batch_size):
-        ops = [ReplaceOne({"_id": d["_id"]}, d, upsert=True) for d in events[i : i + batch_size]]
-        if ops:
-            db.events.bulk_write(ops, ordered=False)
-    load_sec = round(time.perf_counter() - t0, 3)
-
-    stats_pts = db.command("collStats", "ais_clean")
-    stats_ev = db.command("collStats", "events")
-    storage_mb = round((stats_pts.get("storageSize", 0) + stats_ev.get("storageSize", 0)) / (1024 * 1024), 2)
-
-    q1_lat, q2_lat = [], []
-    for mmsi, day in workload["q1"][: ncfg["warmup_queries"]]:
-        list(db.ais_clean.find({"mmsi": mmsi, "event_date": day}).sort("base_date_time", ASCENDING))
-    for zone_id, day in workload["q2"][: ncfg["warmup_queries"]]:
-        list(db.events.find({"zone_id": zone_id, "event_date": day}).sort("event_time", ASCENDING))
-
-    q1_counts = []
-    for mmsi, day in workload["q1"]:
-        tq = time.perf_counter()
-        docs = list(db.ais_clean.find({"mmsi": mmsi, "event_date": day}, {"mmsi": 1, "base_date_time": 1}).sort("base_date_time", ASCENDING))
-        q1_lat.append((time.perf_counter() - tq) * 1000.0)
-        q1_counts.append(len(docs))
-
-    q2_counts = []
-    for zone_id, day in workload["q2"]:
-        tq = time.perf_counter()
-        docs = list(db.events.find({"zone_id": zone_id, "event_date": day}, {"mmsi": 1, "event_time": 1}).sort("event_time", ASCENDING))
-        q2_lat.append((time.perf_counter() - tq) * 1000.0)
-        q2_counts.append(len(docs))
-
-    client.close()
-    return {
-        "engine": "mongodb_7_0_37",
-        "load_sec": load_sec,
-        "storage_mb": storage_mb,
-        "q1_median_ms": round(statistics.median(q1_lat), 2),
-        "q1_p95_ms": round(_percentile(q1_lat, 95), 2),
-        "q2_median_ms": round(statistics.median(q2_lat), 2),
-        "q2_p95_ms": round(_percentile(q2_lat, 95), 2),
-        "q1_counts": q1_counts,
-        "q2_counts": q2_counts,
-    }
+    sec = 0.0
+    for name, table, cols, key in (("points", "ais_clean", POINT_COLS, POINT_KEY), ("events", "events", EVENT_COLS, EVENT_KEY)):
+        for rows in batches(parquet_dir, table, cols, key):
+            t0 = time.perf_counter()
+            db[name].bulk_write([ReplaceOne({"_id": r["_id"]}, r, upsert=True) for r in rows], ordered=False)
+            sec += time.perf_counter() - t0
+    client.admin.command("fsync")
+    stats = [db.command("collStats", c) for c in ("points", "events")]
+    return {"load_sec": round(sec, 3), "rows_loaded": [s["count"] for s in stats],
+            "data_bytes": sum(s["storageSize"] for s in stats), "index_bytes": sum(s["totalIndexSize"] for s in stats)}
 
 
-def benchmark_cassandra(cfg: dict, points: list[dict], events: list[dict], workload: dict) -> dict:
-    ncfg = cfg["nosql"]
-    cluster = Cluster([ncfg["cassandra_host"]], port=ncfg["cassandra_port"])
+def load_cassandra(cfg: dict, parquet_dir: str) -> dict:
+    cluster = Cluster([cfg["cassandra_host"]], port=cfg["cassandra_port"])
     session = cluster.connect()
-    ks = ncfg["cassandra_keyspace"]
-
+    session.default_timeout = 60
+    session.execute(f"DROP KEYSPACE IF EXISTS {BENCH_DB}")
+    session.execute(f"CREATE KEYSPACE {BENCH_DB} WITH replication = {{'class': 'SimpleStrategy', 'replication_factor': 1}}")
+    session.set_keyspace(BENCH_DB)
     session.execute(
-        f"CREATE KEYSPACE IF NOT EXISTS {ks} WITH replication = {{'class': 'SimpleStrategy', 'replication_factor': 1}}"
-    )
-    session.set_keyspace(ks)
+        "CREATE TABLE points (mmsi text, event_date text, base_date_time text, id text, latitude double, longitude double, "
+        "sog double, zone_id text, PRIMARY KEY ((mmsi, event_date), base_date_time, id))")
     session.execute(
-        """
-        CREATE TABLE IF NOT EXISTS ais_points_by_mmsi_day (
-            mmsi text,
-            event_date text,
-            base_date_time text,
-            point_id text,
-            latitude double,
-            longitude double,
-            sog double,
-            zone_id text,
-            PRIMARY KEY ((mmsi, event_date), base_date_time, point_id)
-        ) WITH CLUSTERING ORDER BY (base_date_time ASC, point_id ASC)
-        """
-    )
-    session.execute(
-        """
-        CREATE TABLE IF NOT EXISTS events_by_zone_day (
-            zone_id text,
-            event_date text,
-            event_time text,
-            event_id text,
-            mmsi text,
-            segment_id text,
-            event_type text,
-            PRIMARY KEY ((zone_id, event_date), event_time, event_id)
-        ) WITH CLUSTERING ORDER BY (event_time ASC, event_id ASC)
-        """
-    )
-
-    ins_pt = session.prepare(
-        "INSERT INTO ais_points_by_mmsi_day (mmsi, event_date, base_date_time, point_id, latitude, longitude, sog, zone_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-    )
-    ins_ev = session.prepare(
-        "INSERT INTO events_by_zone_day (zone_id, event_date, event_time, event_id, mmsi, segment_id, event_type) VALUES (?, ?, ?, ?, ?, ?, ?)"
-    )
-
-    t0 = time.perf_counter()
-    pt_args = [
-        (p["mmsi"], p["event_date"], str(p["base_date_time"]), p["_id"], float(p["latitude"]), float(p["longitude"]), float(p["sog"]) if p["sog"] is not None else None, str(p["zone_id"]))
-        for p in points
-    ]
-    ev_args = [
-        (str(e["zone_id"]), e["event_date"], e["event_time"], e["_id"], e["mmsi"], str(e["segment_id"]), str(e["event_type"]))
-        for e in events
-    ]
-    if pt_args:
-        for i in range(0, len(pt_args), 50000):
-            execute_concurrent_with_args(session, ins_pt, pt_args[i : i + 50000], concurrency=32)
-    del pt_args
-    if ev_args:
-        execute_concurrent_with_args(session, ins_ev, ev_args, concurrency=32)
-    del ev_args
-    load_sec = round(time.perf_counter() - t0, 3)
-
-    q1_stmt = session.prepare("SELECT mmsi, base_date_time FROM ais_points_by_mmsi_day WHERE mmsi = ? AND event_date = ?")
-    q2_stmt = session.prepare("SELECT mmsi, event_time FROM events_by_zone_day WHERE zone_id = ? AND event_date = ?")
-
-    for mmsi, day in workload["q1"][: ncfg["warmup_queries"]]:
-        list(session.execute(q1_stmt, (mmsi, day)))
-    for zone_id, day in workload["q2"][: ncfg["warmup_queries"]]:
-        list(session.execute(q2_stmt, (zone_id, day)))
-
-    q1_lat, q1_counts = [], []
-    for mmsi, day in workload["q1"]:
-        tq = time.perf_counter()
-        rows = list(session.execute(q1_stmt, (mmsi, day)))
-        q1_lat.append((time.perf_counter() - tq) * 1000.0)
-        q1_counts.append(len(rows))
-
-    q2_lat, q2_counts = [], []
-    for zone_id, day in workload["q2"]:
-        tq = time.perf_counter()
-        rows = list(session.execute(q2_stmt, (zone_id, day)))
-        q2_lat.append((time.perf_counter() - tq) * 1000.0)
-        q2_counts.append(len(rows))
-
+        "CREATE TABLE events (zone_id text, event_date text, event_time text, id text, mmsi text, segment_id text, "
+        "event_type text, PRIMARY KEY ((zone_id, event_date), event_time, id))")
+    sec, loaded = 0.0, []
+    for name, table, cols, key in (("points", "ais_clean", POINT_COLS, POINT_KEY), ("events", "events", EVENT_COLS, EVENT_KEY)):
+        stmt = session.prepare(f"INSERT INTO {name} ({', '.join(cols)}, id) VALUES ({', '.join('?' * (len(cols) + 1))})")
+        n = 0
+        for rows in batches(parquet_dir, table, cols, key):
+            args = [(*(r[c] for c in cols), r["_id"]) for r in rows]
+            t0 = time.perf_counter()
+            execute_concurrent_with_args(session, stmt, args, concurrency=32)  # raises on the first failed insert
+            sec += time.perf_counter() - t0
+            n += len(args)
+        loaded.append(n)
     cluster.shutdown()
-    return {
-        "engine": "cassandra_4_1_12",
-        "load_sec": load_sec,
-        "storage_mb": "chua_do_nodetool",
-        "q1_median_ms": round(statistics.median(q1_lat), 2),
-        "q1_p95_ms": round(_percentile(q1_lat, 95), 2),
-        "q2_median_ms": round(statistics.median(q2_lat), 2),
-        "q2_p95_ms": round(_percentile(q2_lat, 95), 2),
-        "q1_counts": q1_counts,
-        "q2_counts": q2_counts,
-    }
+    return {"load_sec": round(sec, 3), "rows_loaded": loaded}
+
+
+def cassandra_storage(path: str) -> dict:
+    with open(path, encoding="utf-8") as fh:
+        tables = json.load(fh)[BENCH_DB]["tables"]
+    return {"data_bytes": sum(int(t["space_used_live"]) for t in tables.values()), "index_bytes": 0,
+            "sstables": {k: t["sstable_count"] for k, t in tables.items()}}
+
+
+def query_mongodb(cfg: dict, run) -> dict:
+    db = MongoClient(cfg["mongo_uri"])[BENCH_DB]
+
+    def find(coll: str, where: dict, order: str, cols: list[str]) -> list[tuple]:
+        return [tuple(d[c] for c in cols) for d in db[coll].find(where, {"_id": 0, **{c: 1 for c in cols}}).sort(order, ASCENDING)]
+
+    return run({
+        "q1": lambda mmsi, day: find("points", {"mmsi": mmsi, "event_date": day}, "base_date_time", ["mmsi", "base_date_time", "latitude", "longitude"]),
+        "q2": lambda zone, day: find("events", {"zone_id": zone, "event_date": day}, "event_time", ["mmsi", "segment_id", "event_type", "event_time"]),
+    })
+
+
+def query_cassandra(cfg: dict, run) -> dict:
+    cluster = Cluster([cfg["cassandra_host"]], port=cfg["cassandra_port"])
+    session = cluster.connect(BENCH_DB)
+    s1 = session.prepare("SELECT mmsi, base_date_time, latitude, longitude FROM points WHERE mmsi = ? AND event_date = ?")
+    s2 = session.prepare("SELECT mmsi, segment_id, event_type, event_time FROM events WHERE zone_id = ? AND event_date = ?")
+    result = run({"q1": lambda *k: [tuple(r) for r in session.execute(s1, k)], "q2": lambda *k: [tuple(r) for r in session.execute(s2, k)]})
+    cluster.shutdown()
+    return result
+
+
+def parquet_sql(parquet_dir: str, table: str) -> str:
+    return f"read_parquet('{parquet_dir}/{table}/*/*.parquet', hive_partitioning = true)"
+
+
+def query_duckdb(parquet_dir: str, run) -> dict:
+    con = duckdb.connect()
+    q1 = f"SELECT mmsi, base_date_time, latitude, longitude FROM {parquet_sql(parquet_dir, 'ais_clean')} WHERE mmsi = ? AND event_date = ?::DATE ORDER BY base_date_time"
+    q2 = f"SELECT mmsi, segment_id, event_type, event_time::VARCHAR FROM {parquet_sql(parquet_dir, 'events')} WHERE zone_id = ? AND event_date = ?::DATE ORDER BY event_time"
+    result = run({"q1": lambda *k: con.execute(q1, k).fetchall(), "q2": lambda *k: con.execute(q2, k).fetchall()})
+    files = [f for t in ("ais_clean", "events") for f in glob.glob(f"{parquet_dir}/{t}/*/*.parquet")]
+    return {"load_sec": None, "data_bytes": sum(map(os.path.getsize, files)), "index_bytes": 0, **result}
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Benchmark MongoDB and Cassandra against Parquet workload")
+    parser = argparse.ArgumentParser(description="NoSQL versus Parquet on the same two queries")
+    parser.add_argument("phase", choices=["workload", "load", "query"])
+    parser.add_argument("--engine", choices=["mongodb", "cassandra", "parquet_duckdb"])
     parser.add_argument("--config", default="configs/pipeline.json")
-    parser.add_argument("--parquet-dir", default="data/interim/parquet_export")
-    parser.add_argument("--workload", default="data/simulation/nosql_workload.json")
-    parser.add_argument("--out", default="data/simulation/nosql_benchmarks/nosql_comparison.json")
+    parser.add_argument("--parquet-dir", default="/work/parquet_31d")
+    parser.add_argument("--workload", default="data/simulation/nosql_workload_31d.json")
+    parser.add_argument("--run-dir")
     args = parser.parse_args()
+    with open(args.config, encoding="utf-8") as fh:
+        cfg = json.load(fh)["nosql"]
 
-    with open(args.config, "r", encoding="utf-8") as fh:
-        cfg = json.load(fh)
-    with open(args.workload, "r", encoding="utf-8") as fh:
+    if args.phase == "workload":
+        keys = [duckdb.sql(f"SELECT DISTINCT {c}, event_date::VARCHAR FROM {parquet_sql(args.parquet_dir, t)}").fetchall()
+                for c, t in (("mmsi", "ais_clean"), ("zone_id", "events"))]
+        write_json(args.workload, sample_workload(*keys, cfg["num_queries"], cfg["seed"]))
+        return
+
+    load_path = os.path.join(args.run_dir, "load.json")
+    if args.phase == "load":
+        write_json(load_path, {"mongodb": load_mongodb, "cassandra": load_cassandra}[args.engine](cfg, args.parquet_dir))
+        return
+
+    with open(args.workload, encoding="utf-8") as fh:
         workload = json.load(fh)
 
-    points, events, prep_sec = prepare_records(args.parquet_dir)
-    mongo_res = benchmark_mongodb(cfg, points, events, workload)
-    cass_res = benchmark_cassandra(cfg, points, events, workload)
+    def run(queries: dict) -> dict:
+        return run_workload(workload, cfg["warmup_queries"], queries)
 
-    equivalence = {
-        "q1_counts_match": mongo_res["q1_counts"] == cass_res["q1_counts"],
-        "q2_counts_match": mongo_res["q2_counts"] == cass_res["q2_counts"],
-    }
-
-    output = {
-        "prep_sec": prep_sec,
-        "point_count": len(points),
-        "event_count": len(events),
-        "equivalence": equivalence,
-        "mongodb": mongo_res,
-        "cassandra": cass_res,
-    }
-
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(output, fh, indent=2)
-    print(json.dumps({"prep_sec": prep_sec, "equivalence": equivalence}, indent=2))
+    if args.engine == "parquet_duckdb":
+        result = query_duckdb(args.parquet_dir, run)
+    else:
+        with open(load_path, encoding="utf-8") as fh:
+            result = json.load(fh)
+        if args.engine == "cassandra":
+            result.update(cassandra_storage(os.path.join(args.run_dir, "tablestats.json")))
+        result.update((query_mongodb if args.engine == "mongodb" else query_cassandra)(cfg, run))
+    write_json(os.path.join(args.run_dir, "metrics.json"), {"engine": args.engine, **result})
 
 
 if __name__ == "__main__":

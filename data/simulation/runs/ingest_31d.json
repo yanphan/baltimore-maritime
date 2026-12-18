@@ -1,0 +1,226 @@
+{
+  "dates": [
+    "2024-01-01",
+    "2024-01-02",
+    "2024-01-03",
+    "2024-01-04",
+    "2024-01-05",
+    "2024-01-06",
+    "2024-01-07",
+    "2024-01-08",
+    "2024-01-09",
+    "2024-01-10",
+    "2024-01-11",
+    "2024-01-12",
+    "2024-01-13",
+    "2024-01-14",
+    "2024-01-15",
+    "2024-01-16",
+    "2024-01-17",
+    "2024-01-18",
+    "2024-01-19",
+    "2024-01-20",
+    "2024-01-21",
+    "2024-01-22",
+    "2024-01-23",
+    "2024-01-24",
+    "2024-01-25",
+    "2024-01-26",
+    "2024-01-27",
+    "2024-01-28",
+    "2024-01-29",
+    "2024-01-30",
+    "2024-01-31"
+  ],
+  "sample_every": 1,
+  "days": [
+    {
+      "date": "2024-01-01",
+      "csv_bytes": 747439638,
+      "decompress_sec": 3.28,
+      "hdfs_upload_sec": 7.334
+    },
+    {
+      "date": "2024-01-02",
+      "csv_bytes": 749422127,
+      "decompress_sec": 3.813,
+      "hdfs_upload_sec": 2.717
+    },
+    {
+      "date": "2024-01-03",
+      "csv_bytes": 749875981,
+      "decompress_sec": 2.955,
+      "hdfs_upload_sec": 2.86
+    },
+    {
+      "date": "2024-01-04",
+      "csv_bytes": 727795455,
+      "decompress_sec": 2.771,
+      "hdfs_upload_sec": 3.585
+    },
+    {
+      "date": "2024-01-05",
+      "csv_bytes": 759558612,
+      "decompress_sec": 4.179,
+      "hdfs_upload_sec": 2.924
+    },
+    {
+      "date": "2024-01-06",
+      "csv_bytes": 749889320,
+      "decompress_sec": 2.825,
+      "hdfs_upload_sec": 3.888
+    },
+    {
+      "date": "2024-01-07",
+      "csv_bytes": 744365524,
+      "decompress_sec": 2.531,
+      "hdfs_upload_sec": 2.103
+    },
+    {
+      "date": "2024-01-08",
+      "csv_bytes": 741525250,
+      "decompress_sec": 2.58,
+      "hdfs_upload_sec": 2.09
+    },
+    {
+      "date": "2024-01-09",
+      "csv_bytes": 724444815,
+      "decompress_sec": 2.203,
+      "hdfs_upload_sec": 2.281
+    },
+    {
+      "date": "2024-01-10",
+      "csv_bytes": 722531747,
+      "decompress_sec": 2.443,
+      "hdfs_upload_sec": 2.107
+    },
+    {
+      "date": "2024-01-11",
+      "csv_bytes": 695043475,
+      "decompress_sec": 2.26,
+      "hdfs_upload_sec": 1.825
+    },
+    {
+      "date": "2024-01-12",
+      "csv_bytes": 721637132,
+      "decompress_sec": 2.218,
+      "hdfs_upload_sec": 2.002
+    },
+    {
+      "date": "2024-01-13",
+      "csv_bytes": 749165305,
+      "decompress_sec": 2.465,
+      "hdfs_upload_sec": 1.949
+    },
+    {
+      "date": "2024-01-14",
+      "csv_bytes": 589324414,
+      "decompress_sec": 1.751,
+      "hdfs_upload_sec": 1.452
+    },
+    {
+      "date": "2024-01-15",
+      "csv_bytes": 748052858,
+      "decompress_sec": 2.48,
+      "hdfs_upload_sec": 2.668
+    },
+    {
+      "date": "2024-01-16",
+      "csv_bytes": 738015766,
+      "decompress_sec": 2.211,
+      "hdfs_upload_sec": 2.682
+    },
+    {
+      "date": "2024-01-17",
+      "csv_bytes": 700991534,
+      "decompress_sec": 2.199,
+      "hdfs_upload_sec": 2.634
+    },
+    {
+      "date": "2024-01-18",
+      "csv_bytes": 715984577,
+      "decompress_sec": 2.207,
+      "hdfs_upload_sec": 3.582
+    },
+    {
+      "date": "2024-01-19",
+      "csv_bytes": 763181941,
+      "decompress_sec": 2.475,
+      "hdfs_upload_sec": 3.622
+    },
+    {
+      "date": "2024-01-20",
+      "csv_bytes": 762846887,
+      "decompress_sec": 4.233,
+      "hdfs_upload_sec": 3.092
+    },
+    {
+      "date": "2024-01-21",
+      "csv_bytes": 737539055,
+      "decompress_sec": 2.375,
+      "hdfs_upload_sec": 4.747
+    },
+    {
+      "date": "2024-01-22",
+      "csv_bytes": 715137539,
+      "decompress_sec": 2.734,
+      "hdfs_upload_sec": 5.387
+    },
+    {
+      "date": "2024-01-23",
+      "csv_bytes": 737088782,
+      "decompress_sec": 2.47,
+      "hdfs_upload_sec": 4.999
+    },
+    {
+      "date": "2024-01-24",
+      "csv_bytes": 762064665,
+      "decompress_sec": 2.772,
+      "hdfs_upload_sec": 4.119
+    },
+    {
+      "date": "2024-01-25",
+      "csv_bytes": 750792636,
+      "decompress_sec": 2.747,
+      "hdfs_upload_sec": 3.884
+    },
+    {
+      "date": "2024-01-26",
+      "csv_bytes": 716212347,
+      "decompress_sec": 2.24,
+      "hdfs_upload_sec": 5.453
+    },
+    {
+      "date": "2024-01-27",
+      "csv_bytes": 743046918,
+      "decompress_sec": 2.87,
+      "hdfs_upload_sec": 5.181
+    },
+    {
+      "date": "2024-01-28",
+      "csv_bytes": 750555009,
+      "decompress_sec": 2.8,
+      "hdfs_upload_sec": 6.095
+    },
+    {
+      "date": "2024-01-29",
+      "csv_bytes": 725328965,
+      "decompress_sec": 3.056,
+      "hdfs_upload_sec": 5.253
+    },
+    {
+      "date": "2024-01-30",
+      "csv_bytes": 785092643,
+      "decompress_sec": 5.277,
+      "hdfs_upload_sec": 5.665
+    },
+    {
+      "date": "2024-01-31",
+      "csv_bytes": 786018532,
+      "decompress_sec": 4.779,
+      "hdfs_upload_sec": 4.937
+    }
+  ],
+  "decompress_sec": 88.199,
+  "hdfs_upload_sec": 113.117
+}

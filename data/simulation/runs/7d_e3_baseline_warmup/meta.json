@@ -1,0 +1,27 @@
+{
+    "run_id":  "7d_e3_baseline_warmup",
+    "engine":  "spark",
+    "subset":  "7d",
+    "executors":  3,
+    "variant":  "baseline",
+    "warmup":  true,
+    "repeat":  null,
+    "seq_in_batch":  1,
+    "git_commit":  "7a8630f5c21d72f74fbe0aebcf9f9972c9811fa0",
+    "git_dirty":  false,
+    "config_sha256":  "3f6b32699305dba9a62a312622e1942a9069ab905e032ae2b7662e3a6c2ae90d",
+    "images":  [
+                   "apache/hadoop:3.4.2",
+                   "apache/spark:3.5.8-scala2.12-java17-python3-ubuntu"
+               ],
+    "vm":  {
+               "mem_bytes":  8183877632,
+               "cpus":  12,
+               "swap_kb":  2097152,
+               "kernel":  "6.18.58.1-microsoft-standard-WSL2"
+           },
+    "command":  "docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master spark://spark-master:7077 src/processing/ais_etl.py --subset 7d --run-id 7d_e3_baseline_warmup --executors 3 --variant baseline --output-subdir 7d_e3_baseline --warmup",
+    "started_at":  "2026-12-18T08:50:30.2335107Z",
+    "ended_at":  "2026-12-18T08:51:30.5126416Z",
+    "exit_code":  0
+}

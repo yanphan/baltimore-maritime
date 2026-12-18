@@ -4,19 +4,26 @@
 
 ## Cấu trúc dự án
 
-- `configs/pipeline.json` — Cấu hình tập dữ liệu 7 ngày, HDFS, khung tọa độ Baltimore–Virginia, vùng geofence, tham số Spark, NoSQL và mô phỏng chuyển cảng.
+- `configs/pipeline.json` — Cấu hình các tập dữ liệu (1, 3, 7, 31 ngày và mẫu tháng 03), HDFS, khung tọa độ Baltimore–Virginia, vùng geofence, tham số Spark, NoSQL và mô phỏng chuyển cảng.
 - `docker/` — `docker-compose.yml`, `hadoop.env`, `Dockerfile.python` (HDFS 3.4.2, Spark 3.5.8, MongoDB 7.0.37, Cassandra 4.1.12, Python 3.11.15).
 - `src/ingestion/upload_hdfs.py` — Giải nén `.csv.zst` tạm thời và nạp CSV theo ngày lên HDFS qua WebHDFS.
 - `src/processing/ais_etl.py` — PySpark ETL làm sạch, lọc Baltimore–Virginia và `vessel_type` 70–79, tái tạo hành trình, sự kiện và ghi Parquet lên HDFS.
+- `src/processing/duckdb_etl.py` & `compare_outputs.py` — Cùng quy tắc xử lý bằng DuckDB trên máy đơn và đối chiếu từng dòng với đầu ra Spark.
+- `src/processing/filter_funnel.py` & `audit_vessels.py` — Đếm dòng bị loại ở từng bước lọc; tính lại hành trình của bốn tàu để kiểm chứng.
+- `src/processing/build_run_index.py` — Dựng lại `data/simulation/runs/index.csv` từ các thư mục lượt đo.
 - `src/processing/parse_spark_events.py` — Đọc Spark event log từ HDFS để lấy timeline task và thông số stage.
-- `src/processing/audit_trajectory.py` — Đối chiếu 1 hành trình tàu thật giữa AIS gốc, Parquet sạch và sự kiện Spark.
-- `src/modeling/parquet_baseline.py` — Chạy mốc chuẩn truy vấn trên HDFS Parquet bằng một phiên Spark ấm.
-- `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95.
+- `src/processing/export_raw_profile.py` — Đếm giá trị khuyết theo cột và trích điểm AIS gốc của các tàu đã kiểm chứng, phục vụ notebook 01.
+- `src/processing/feed_gaps.py` — Tìm các khoảng trên 60 phút mà cả khu vực không có điểm AIS và đếm số hành trình bị cắt vì chúng.
+- `src/modeling/query_workload.py` — Hai truy vấn dùng chung: chọn mẫu truy vấn, đo độ trễ và đối chiếu kết quả.
+- `src/modeling/parquet_baseline.py` — Chạy hai truy vấn trên HDFS Parquet bằng một phiên Spark ấm.
+- `src/modeling/nosql_benchmark.py` — Nạp dữ liệu vào MongoDB và Cassandra bằng ID ổn định, đo thời gian nạp, dung lượng, độ trễ trung vị và P95; đo cả DuckDB đọc thẳng Parquet.
 - `src/simulation/diversion.py` — Mô phỏng quyết định chờ Baltimore hoặc chuyển Virginia với giao diện thuật toán tối ưu mở.
-- `src/visualization/server.py` & `static/index.html` — Dashboard web FastAPI + Plotly.js 4 màn hình (chạy bằng uvicorn, cổng 8501).
-- `scripts/` — Script PowerShell tự động chạy benchmark Spark (`run_spark_benchmark.ps1`) và NoSQL (`run_nosql_benchmark.ps1`).
-- `notebooks/data_overview.ipynb` — Tổng quan cấu trúc, thống kê dữ liệu thô 1 ngày, Parquet sạch, benchmark Spark và NoSQL. Output đã chạy sẵn, xem trực tiếp trên GitHub.
-- `tests/test_core_logic.py` — Kiểm thử logic thuần Python.
+- `src/visualization/server.py` & `static/index.html` — Dashboard FastAPI + Plotly.js (cổng 8501): chọn ngày và vùng, xem số tàu hàng theo giờ, bấm giờ ra danh sách tàu, bấm tàu ra hành trình và lần dừng. Đọc thẳng `data/interim/parquet_31d` bằng DuckDB.
+- `src/visualization/plot_*.py` & `build_report.py` — Vẽ các biểu đồ trong `docs/figures/` và dựng báo cáo HTML từ Markdown.
+- `scripts/` — Script PowerShell chạy các đợt đo: `run_spark_benchmark.ps1`, `run_duckdb_benchmark.ps1`, `run_spark_improvement.ps1`, `run_nosql_benchmark.ps1`.
+- `docs/report/` — Báo cáo. Đọc `baltimore_ais_full_report_ver1` để xem toàn bộ công việc, kết quả và biểu đồ; các tệp `_ver2` trình bày riêng từng phần. Các tệp `_ver1` giữ lại để tra cứu, số liệu đã cũ.
+- `notebooks/` — Ba notebook có output chạy sẵn, xem trực tiếp trên GitHub: `01_ais_data_and_quality.ipynb` (dữ liệu, lọc, kiểm chứng hành trình), `02_scaling_and_bottlenecks.ipynb` (Spark, tài nguyên, DuckDB), `03_ais_analysis_and_serving.ipynb` (tàu theo giờ, lần dừng, NoSQL và Parquet).
+- `tests/` — `test_core_logic.py` (Python thuần), `test_spark_logic.py` (cần container Spark), `test_dashboard.py` (cần image `docker-app`).
 
 ## Yêu cầu môi trường
 
@@ -31,7 +38,27 @@ Thư mục `data/raw/` không được commit lên Git (xem `.gitignore`). Cần
 - 7 ngày `ais-2024-01-01` đến `ais-2024-01-07` cho tập con `7d` (đủ để chạy toàn bộ các bước bên dưới).
 - Tùy chọn: `ais-2024-01-08` đến `ais-2024-01-31` cho tập `31d`, và `ais-2024-03-25` đến `ais-2024-03-27` cho tập `mar_sample`.
 
-Tên tệp khớp định dạng dữ liệu AIS công khai của NOAA theo ngày, nhưng nguồn tải chính xác cần được nhóm xác nhận. CẦN BỔ SUNG: đường dẫn tải.
+Nguồn tải: dữ liệu AIS công khai theo ngày của NOAA, danh mục năm 2024 tại https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/index.html. Mỗi tệp tải trực tiếp theo mẫu `https://noaaocm.blob.core.windows.net/ais/csv2/csv2024/ais-YYYY-MM-DD.csv.zst`. Đã đối chiếu tệp `ais-2024-01-01.csv.zst`: dung lượng trên máy chủ và trong `data/raw/` cùng là 196.492.824 byte.
+
+Vai trò của từng tập dữ liệu:
+
+- Tháng 01/2024 (`1d`, `3d`, `7d`, `31d`) dùng để đo khả năng xử lý.
+- Mẫu 25 đến 27/03/2024 (`mar_sample`) dùng để minh họa hành trình quanh thời điểm cầu Francis Scott Key sập (26/03/2024). Ba ngày này không đủ để kết luận lưu lượng thay đổi trước và sau sự cố, vì chưa có các khoảng so sánh cùng phạm vi thu thập.
+
+Sự kiện `stop` là lần dừng suy ra từ tốc độ AIS (SOG không quá 1 hải lý/giờ, kéo dài từ 15 phút), không phải neo đậu đã được xác nhận.
+
+Kiểm tra chất lượng dữ liệu, kết quả ghi vào `data/simulation/quality/`:
+
+```powershell
+# Dung lượng, số dòng, sha256 và đối chiếu MD5 với NOAA
+docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app python src/ingestion/build_manifest.py --check-remote
+# Số dòng bị loại ở từng bước lọc
+docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master spark://spark-master:7077 src/processing/filter_funnel.py --subset 31d
+# Tính lại hành trình của vài tàu từ dữ liệu thô và so với đầu ra Spark
+docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master spark://spark-master:7077 src/processing/audit_vessels.py --subset 31d --output-subdir 31d_e3
+# Kiểm thử logic Spark
+docker compose -f docker/docker-compose.yml --profile tools run --rm spark-submit /opt/spark/bin/spark-submit --master "local[2]" tests/test_spark_logic.py
+```
 
 ## Chạy nhanh từ đầu (Windows PowerShell)
 
@@ -47,6 +74,8 @@ docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app
 
 # 3. Chạy Spark ETL và benchmark 1, 2, 3 executor
 .\scripts\run_spark_benchmark.ps1 -Subset 7d -MeasuredRuns 3
+# Bước 4 cần đầu ra 31 ngày: nạp subset 31d lên HDFS rồi chạy
+.\scripts\run_spark_improvement.ps1 -Subset "31d" -MeasuredRuns 3
 
 # 4. Khởi động MongoDB, Cassandra và chạy benchmark NoSQL
 docker compose -f docker/docker-compose.yml --profile nosql up -d
@@ -91,18 +120,70 @@ docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app
 .\scripts\run_spark_benchmark.ps1 -Subset 3d -MeasuredRuns 3
 .\scripts\run_spark_benchmark.ps1 -Subset 7d -MeasuredRuns 3
 ```
-Script chỉ nhận `-Subset` là `1d`, `3d` hoặc `7d`, và cần nạp đúng tập con tương ứng lên HDFS ở bước 2 trước.
+Script nhận `-Subset` là `1d`, `3d`, `7d`, `31d`, và cần nạp đúng tập con tương ứng lên HDFS ở bước 2 trước. Chạy nhiều tập một lần thì phải có dấu nháy: `-Subset "1d","3d","7d","31d"`. Nếu bị gián đoạn, thêm `-Resume` để bỏ qua các lượt đã xong. Script tự tắt MongoDB và Cassandra khi đo rồi bật lại. Log và số đo của từng lượt nằm ở `data/simulation/runs/<run_id>/`, bảng tổng hợp ở `data/simulation/runs/index.csv`.
+
+Đối chứng máy đơn bằng DuckDB, cùng 6 nhân và 4,5 GB RAM như Spark 3 executor. Cần có sẵn đầu ra `<tập>_e3` của Spark để đối chiếu, và khoảng 23 GB đĩa trống cho CSV giải nén trong volume `ais_duckdb_work`:
+```powershell
+.\scripts\run_duckdb_benchmark.ps1 -Subset "1d","3d","7d","31d" -MeasuredRuns 3
+python src/visualization/plot_engines.py
+```
+Biểu đồ so sánh nằm ở `docs/figures/duckdb_vs_spark_ver1.html`.
+
+So sánh Spark trước và sau cải tiến (bỏ lượt quét CSV chỉ để đếm dòng, ghi mỗi ngày một tệp Parquet):
+```powershell
+.\scripts\run_spark_improvement.ps1 -Subset "7d","31d" -MeasuredRuns 3
+python -m src.visualization.plot_improvement
+```
+Biểu đồ nằm ở `docs/figures/spark_improvement_ver1.html`. Chạy riêng bản cải tiến bằng `ais_etl.py --variant compact`.
 
 ### 4. Khởi động MongoDB & Cassandra và chạy benchmark NoSQL
 ```powershell
 docker compose -f docker/docker-compose.yml --profile nosql up -d
 .\scripts\run_nosql_benchmark.ps1
+python -m src.visualization.plot_nosql
+```
+Script cần đầu ra `/ais/processed/31d_e3_compact` trên HDFS, do `run_spark_improvement.ps1 -Subset "31d"` tạo ra. Dữ liệu được nạp vào cơ sở dữ liệu riêng `ais_bench`, bị xóa và tạo lại ở mỗi lượt. Kết quả từng lượt nằm ở `data/simulation/runs/31d_nosql_*`, biểu đồ ở `docs/figures/nosql_vs_parquet_ver1.html`.
+
+### 5. Mở Dashboard
+```powershell
+docker compose -f docker/docker-compose.yml --profile app up -d app
 ```
 
-### 5. Đối chiếu 1 hành trình thật và mở Dashboard
+### Ma trận benchmark và cấu trúc `runs/`
+
+Toàn bộ số đo trong báo cáo đến từ bốn lệnh dưới đây, chạy lần lượt, không chạy cùng lúc với việc nặng khác. Cần nạp sẵn tập 31 ngày lên HDFS (`upload_hdfs.py --subset 31d`).
 ```powershell
-docker compose -f docker/docker-compose.yml --profile app run --rm --no-deps app python src/processing/audit_trajectory.py
-docker compose -f docker/docker-compose.yml --profile app up -d app
+.\scripts\run_spark_benchmark.ps1 -Subset "1d","3d","7d","31d" -MeasuredRuns 3
+.\scripts\run_duckdb_benchmark.ps1 -Subset "1d","3d","7d","31d" -MeasuredRuns 3
+.\scripts\run_spark_improvement.ps1 -Subset "7d","31d" -MeasuredRuns 3
+.\scripts\run_nosql_benchmark.ps1 -MeasuredRuns 3
+```
+Script dừng lại nếu thư mục của lượt đo đã tồn tại. Thêm `-Resume` để bỏ qua các lượt đã xong, hoặc `-Tag <tên>` để đo một bộ mới mà không đụng bộ cũ.
+
+Mỗi lượt là một thư mục `data/simulation/runs/<run_id>/`, ví dụ `31d_e3_r1`, `31d_duckdb_csv_r1`, `31d_e3_compact_r1`, `31d_nosql_mongodb_r1`. Lượt làm nóng có hậu tố `_warmup` và không tính vào kết quả.
+
+| Tệp | Nội dung |
+| :--- | :--- |
+| `meta.json` | Cấu hình, phiên bản git, image, tài nguyên máy ảo, lệnh đã chạy, thời điểm, mã thoát |
+| `metrics.json` | Thời gian tổng và từng bước, số dòng; với NoSQL là thời gian nạp, dung lượng, độ trễ từng truy vấn |
+| `output_check.json` | Mã tổng kiểm hoặc kết quả đối chiếu đầu ra (Spark và DuckDB) |
+| `eventlog.json` | Stage và task rút từ Spark event log (chỉ Spark ETL) |
+| `resources.csv`, `vm.csv` | Tài nguyên từng container và bộ đếm CPU, đĩa, swap của máy ảo, khoảng 2 giây một mẫu |
+| `stdout.log` | Log của lượt chạy |
+
+`index.csv` tổng hợp mọi lượt, tạo lại bằng `python src/processing/build_run_index.py`. Ô trống nghĩa là chưa đo, không phải bằng 0.
+
+### 6. Chạy lại notebook
+Mỗi notebook có ô cấu hình ở đầu trang. Notebook chỉ đọc kết quả đã lưu, không chạy lại Spark hay cơ sở dữ liệu:
+```powershell
+docker run --rm -v "${PWD}:/workspace" docker-app sh -c "pip install -q -r notebooks/requirements.txt && cd notebooks && jupyter nbconvert --to notebook --execute --inplace 0*.ipynb"
+```
+
+### 7. Dựng lại báo cáo HTML
+Sửa tệp Markdown trong `docs/report/` (các tệp `_ver2` và `baltimore_ais_full_report_ver1.md`) rồi chạy lệnh thứ hai. Lệnh đầu vẽ lại biểu đồ của báo cáo tổng hợp, chỉ cần khi số liệu thay đổi. HTML mở được khi không có mạng:
+```powershell
+docker run --rm -v "${PWD}:/workspace" docker-app python -m src.visualization.plot_report
+python -m src.visualization.build_report
 ```
 
 ### Kiểm thử logic thuần Python

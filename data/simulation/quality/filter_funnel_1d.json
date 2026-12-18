@@ -1,0 +1,67 @@
+{
+  "subset": "1d",
+  "dates": [
+    "2024-01-01"
+  ],
+  "input_rows": 7293408,
+  "manifest_rows": null,
+  "manifest_matches_spark": null,
+  "steps": [
+    {
+      "step": "missing_mmsi",
+      "group": "error",
+      "dropped": 0,
+      "remaining": 7293408
+    },
+    {
+      "step": "bad_timestamp",
+      "group": "error",
+      "dropped": 0,
+      "remaining": 7293408
+    },
+    {
+      "step": "invalid_coords",
+      "group": "error",
+      "dropped": 0,
+      "remaining": 7293408
+    },
+    {
+      "step": "sog_out_of_range",
+      "group": "error",
+      "dropped": 72,
+      "remaining": 7293336
+    },
+    {
+      "step": "outside_bbox",
+      "group": "out_of_scope",
+      "dropped": 7023409,
+      "remaining": 269927
+    },
+    {
+      "step": "vessel_type_out_of_scope",
+      "group": "out_of_scope",
+      "dropped": 232964,
+      "remaining": 36963
+    },
+    {
+      "step": "duplicate_mmsi_timestamp",
+      "group": "error",
+      "dropped": 2,
+      "remaining": 36961
+    }
+  ],
+  "dropped_error": 74,
+  "dropped_out_of_scope": 7256373,
+  "kept_rows": 36961,
+  "kept_pct": 0.5068,
+  "duplicates": {
+    "groups": 36961,
+    "rows": 36963,
+    "rows_removed": 2,
+    "dup_groups": 2,
+    "identical_groups": 2,
+    "position_conflict_groups": 0,
+    "max_conflict_m": null,
+    "median_conflict_m": null
+  }
+}
